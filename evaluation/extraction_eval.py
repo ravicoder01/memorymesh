@@ -1,0 +1,92 @@
+import json
+import re
+import time
+from pathlib import Path
+
+from src.ingestion.extractor import extract_facts
+from src.schema import ConflictCase, Fact
+
+ROOT = Path(__file__).parent.parent
+CASES_FILE = ROOT / "data" / "conflict_cases.json"
+RESULTS_FILE = ROOT / "evaluation" / "results" / "extraction_v1.json"
+
+METRICS = ["key_ok", "subject_ok", "attribute_ok", "context_ok", "value_ok"]
+
+
+def norm(text) -> str:
+    """Keep only lowercase letters and digits, so formatting differences don't count."""
+    if text is None:
+        return ""
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def pick_prediction(predicted: list[Fact], expected: Fact):
+    """If the extractor returned several facts, pick the one about the expected thing."""
+    for fact in predicted:
+        if fact.subject == expected.subject and fact.attribute == expected.attribute:
+            return fact
+    return predicted[0] if predicted else None
+
+
+def describe(fact) -> str:
+    if fact is None:
+        return "NOTHING EXTRACTED"
+    return f"{fact.subject} | {fact.attribute} | {fact.value} | context={fact.context}"
+
+
+def main():
+    cases = [ConflictCase(**item) for item in json.loads(CASES_FILE.read_text())]
+    rows = []
+
+    for case in cases:
+        known_attributes = [fact.attribute for fact in case.existing_facts]
+
+        start = time.perf_counter()
+        predicted = extract_facts(
+            case.new_message,
+            case.new_message_source,
+            case.new_message_time,
+            known_attributes=known_attributes,
+        )
+        latency = time.perf_counter() - start
+
+        expected = case.expected_fact
+        got = pick_prediction(predicted, expected)
+
+        row = {
+            "case_id": case.case_id,
+            "message": case.new_message,
+            "expected": describe(expected),
+            "got": describe(got),
+            "subject_ok": got is not None and got.subject == expected.subject,
+            "attribute_ok": got is not None and got.attribute == expected.attribute,
+            "context_ok": got is not None and norm(got.context) == norm(expected.context),
+            "value_ok": got is not None and norm(got.value) == norm(expected.value),
+            "latency_s": round(latency, 2),
+        }
+        row["key_ok"] = row["subject_ok"] and row["attribute_ok"] and row["context_ok"]
+        rows.append(row)
+
+        status = "PASS" if row["key_ok"] and row["value_ok"] else "FAIL"
+        print(f"[{status}] {case.case_id}")
+        if status == "FAIL":
+            print(f"        expected: {row['expected']}")
+            print(f"        got:      {row['got']}")
+
+    total = len(rows)
+    summary = {metric: round(100 * sum(r[metric] for r in rows) / total, 1) for metric in METRICS}
+    summary["avg_latency_s"] = round(sum(r["latency_s"] for r in rows) / total, 2)
+    summary["cases"] = total
+
+    print("\n===== Extraction v1 summary =====")
+    for name, value in summary.items():
+        unit = "%" if name in METRICS else ""
+        print(f"{name:15} {value}{unit}")
+
+    RESULTS_FILE.parent.mkdir(parents=True, exist_ok=True)
+    RESULTS_FILE.write_text(json.dumps({"summary": summary, "cases": rows}, indent=2))
+    print(f"\nSaved to {RESULTS_FILE.relative_to(ROOT)}")
+
+
+if __name__ == "__main__":
+    main()
