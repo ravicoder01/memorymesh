@@ -64,7 +64,6 @@ class Fact(BaseModel):
 
     @field_validator("subject", "attribute")
     @classmethod
-
     def clean_keys(cls, v:str) -> str:
         key= normalize_key(v)
         if not key:
@@ -81,7 +80,6 @@ class Fact(BaseModel):
 
     @field_validator("context")
     @classmethod
-
     def clean_context(cls, v: Optional[str]) -> Optional[str]:
         if v is None:
             return None
@@ -101,3 +99,21 @@ class Fact(BaseModel):
         return (self.subject, self.attribute, self.context)
 
 
+class ConflictCase(BaseModel):
+    """test case: old memory + new memory -> finding out a right decision"""
+
+    case_id: str
+    description: str
+    existing_facts: list[Fact]
+    new_message: str
+    new_message_source: SourceType
+    new_message_time: datetime
+    expected_fact: Fact
+    expected_decision: Decision
+    expected_current_values: list[str]
+
+    @model_validator(mode="after")
+    def check_case_id(self) -> "ConflictCase":
+        if not self.case_id.startswith(self.expected_decision.value):
+            raise ValueError(F"{self.case_id}: case_id '{self.expected_decision.value}_' should be starting point")
+        return self

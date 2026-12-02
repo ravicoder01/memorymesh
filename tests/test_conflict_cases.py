@@ -1,0 +1,25 @@
+import json
+from collections import Counter
+from pathlib import Path
+
+from src.schema import ConflictCase, Decision
+
+DATA_FILE = Path(__file__).parent.parent / "data" / "conflict_cases.json"
+
+def load_cases() -> list[ConflictCase]:
+    raw = json.loads(DATA_FILE.read_text())
+    return [ConflictCase(**item) for item in raw]
+
+def test_all_cases_are_valid():
+    cases = load_cases()
+    assert len(cases) >= 20
+
+def test_cases_ids_Are_unique():
+    ids = [c.case_id for c in load_cases()]
+    assert len(ids) == len(set(ids))
+
+def test_each_decision_has_enough_csaes():
+    counts = Counter(c.expected_decision for c in load_cases())
+    for decision in Decision:
+        assert counts[decision] >= 5, f"{decision.value}: only {counts[decision]} cases"
+

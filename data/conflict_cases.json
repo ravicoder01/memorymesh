@@ -1,0 +1,537 @@
+[
+  {
+    "case_id": "replace_01",
+    "description": "Python version upgrade via deploy",
+    "existing_facts": [
+      {
+        "subject": "server_a",
+        "attribute": "python_version",
+        "value": "3.10",
+        "valid_from": "2025-01-10T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "Server A has been migrated to Python 3.12.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-20T10:00:00Z",
+    "expected_fact": {
+      "subject": "server_a",
+      "attribute": "python_version",
+      "value": "3.12"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "3.12"
+    ]
+  },
+  {
+    "case_id": "replace_02",
+    "description": "Database major version upgrade",
+    "existing_facts": [
+      {
+        "subject": "payments_db",
+        "attribute": "postgres_version",
+        "value": "14",
+        "valid_from": "2024-08-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "payments-db upgraded to PostgreSQL 16 last night.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-18T23:30:00Z",
+    "expected_fact": {
+      "subject": "payments_db",
+      "attribute": "postgres_version",
+      "value": "16"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "16"
+    ]
+  },
+  {
+    "case_id": "replace_03",
+    "description": "Service ownership moved to another person",
+    "existing_facts": [
+      {
+        "subject": "auth_service",
+        "attribute": "owner",
+        "value": "priya",
+        "valid_from": "2025-05-01T00:00:00Z",
+        "source": "user",
+        "confidence": 0.75
+      }
+    ],
+    "new_message": "Rahul now owns the auth service; Priya has moved to another team.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-10T11:00:00Z",
+    "expected_fact": {
+      "subject": "auth_service",
+      "attribute": "owner",
+      "value": "rahul"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "rahul"
+    ]
+  },
+  {
+    "case_id": "replace_04",
+    "description": "CI tool migration",
+    "existing_facts": [
+      {
+        "subject": "ci_pipeline",
+        "attribute": "tool",
+        "value": "jenkins",
+        "valid_from": "2024-02-15T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "We moved CI from Jenkins to GitHub Actions this month.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-05T15:00:00Z",
+    "expected_fact": {
+      "subject": "ci_pipeline",
+      "attribute": "tool",
+      "value": "github actions"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "github actions"
+    ]
+  },
+  {
+    "case_id": "replace_05",
+    "description": "Server decommissioned",
+    "existing_facts": [
+      {
+        "subject": "server_c",
+        "attribute": "status",
+        "value": "active",
+        "valid_from": "2025-07-01T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "Server C has been decommissioned and removed from the load balancer.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-26T09:00:00Z",
+    "expected_fact": {
+      "subject": "server_c",
+      "attribute": "status",
+      "value": "decommissioned"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "decommissioned"
+    ]
+  },
+  {
+    "case_id": "modify_01",
+    "description": "Location made more specific",
+    "existing_facts": [
+      {
+        "subject": "server_a",
+        "attribute": "location",
+        "value": "mumbai",
+        "valid_from": "2025-03-01T00:00:00Z",
+        "source": "user",
+        "confidence": 0.75
+      }
+    ],
+    "new_message": "Server A is in the Andheri data center in Mumbai.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-21T09:00:00Z",
+    "expected_fact": {
+      "subject": "server_a",
+      "attribute": "location",
+      "value": "mumbai, andheri dc"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "mumbai, andheri dc"
+    ]
+  },
+  {
+    "case_id": "modify_02",
+    "description": "Backup schedule gets an exact time",
+    "existing_facts": [
+      {
+        "subject": "payments_db",
+        "attribute": "backup_schedule",
+        "value": "daily",
+        "valid_from": "2025-09-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "payments-db is backed up daily at 2 AM IST.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-12T10:00:00Z",
+    "expected_fact": {
+      "subject": "payments_db",
+      "attribute": "backup_schedule",
+      "value": "daily at 02:00 ist"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "daily at 02:00 ist"
+    ]
+  },
+  {
+    "case_id": "modify_03",
+    "description": "Short hostname expanded to full hostname",
+    "existing_facts": [
+      {
+        "subject": "server_c",
+        "attribute": "hostname",
+        "value": "srv-c",
+        "valid_from": "2025-07-01T00:00:00Z",
+        "source": "user",
+        "confidence": 0.75
+      }
+    ],
+    "new_message": "Server C's full hostname is srv-c.prod.internal.",
+    "new_message_source": "document",
+    "new_message_time": "2026-10-30T12:00:00Z",
+    "expected_fact": {
+      "subject": "server_c",
+      "attribute": "hostname",
+      "value": "srv-c.prod.internal"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "srv-c.prod.internal"
+    ]
+  },
+  {
+    "case_id": "modify_04",
+    "description": "Python version gets patch number",
+    "existing_facts": [
+      {
+        "subject": "web_app",
+        "attribute": "python_version",
+        "value": "3.12",
+        "valid_from": "2026-06-01T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "web-app is on Python 3.12.4 to be exact.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-14T16:00:00Z",
+    "expected_fact": {
+      "subject": "web_app",
+      "attribute": "python_version",
+      "value": "3.12.4"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "3.12.4"
+    ]
+  },
+  {
+    "case_id": "modify_05",
+    "description": "Disk size gets disk type",
+    "existing_facts": [
+      {
+        "subject": "server_d",
+        "attribute": "disk",
+        "value": "500gb",
+        "valid_from": "2025-11-01T00:00:00Z",
+        "source": "user",
+        "confidence": 0.75
+      }
+    ],
+    "new_message": "Server D has a 500GB NVMe SSD.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-19T08:00:00Z",
+    "expected_fact": {
+      "subject": "server_d",
+      "attribute": "disk",
+      "value": "500gb nvme ssd"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "500gb nvme ssd"
+    ]
+  },
+  {
+    "case_id": "coexist_01",
+    "description": "Different DB host per environment",
+    "existing_facts": [
+      {
+        "subject": "web_app",
+        "attribute": "db_host",
+        "value": "db-staging",
+        "context": "staging",
+        "valid_from": "2026-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "In production, web-app uses db-prod-1.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-22T12:00:00Z",
+    "expected_fact": {
+      "subject": "web_app",
+      "attribute": "db_host",
+      "value": "db-prod-1",
+      "context": "production"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "db-staging",
+      "db-prod-1"
+    ]
+  },
+  {
+    "case_id": "coexist_02",
+    "description": "Different gateway timeout for file uploads",
+    "existing_facts": [
+      {
+        "subject": "api_gateway",
+        "attribute": "timeout",
+        "value": "30s",
+        "context": "default",
+        "valid_from": "2026-01-15T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "For file uploads the API gateway timeout is 120s.",
+    "new_message_source": "document",
+    "new_message_time": "2026-11-08T10:00:00Z",
+    "expected_fact": {
+      "subject": "api_gateway",
+      "attribute": "timeout",
+      "value": "120s",
+      "context": "file_uploads"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "30s",
+      "120s"
+    ]
+  },
+  {
+    "case_id": "coexist_03",
+    "description": "Token expiry differs for web and mobile",
+    "existing_facts": [
+      {
+        "subject": "auth_service",
+        "attribute": "token_expiry",
+        "value": "15 min",
+        "context": "web",
+        "valid_from": "2026-03-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "Mobile app tokens expire after 30 days.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-11T14:00:00Z",
+    "expected_fact": {
+      "subject": "auth_service",
+      "attribute": "token_expiry",
+      "value": "30 days",
+      "context": "mobile"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "15 min",
+      "30 days"
+    ]
+  },
+  {
+    "case_id": "coexist_04",
+    "description": "Log level differs between production and staging",
+    "existing_facts": [
+      {
+        "subject": "billing_service",
+        "attribute": "log_level",
+        "value": "info",
+        "context": "production",
+        "valid_from": "2026-04-01T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "billing-service runs with debug logging in staging.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-17T11:00:00Z",
+    "expected_fact": {
+      "subject": "billing_service",
+      "attribute": "log_level",
+      "value": "debug",
+      "context": "staging"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "info",
+      "debug"
+    ]
+  },
+  {
+    "case_id": "coexist_05",
+    "description": "Fraud threshold differs by payment type",
+    "existing_facts": [
+      {
+        "subject": "fraud_model",
+        "attribute": "threshold",
+        "value": "0.8",
+        "context": "card",
+        "valid_from": "2026-05-10T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "The fraud threshold for UPI transactions is set to 0.7.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-23T13:00:00Z",
+    "expected_fact": {
+      "subject": "fraud_model",
+      "attribute": "threshold",
+      "value": "0.7",
+      "context": "upi"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "0.8",
+      "0.7"
+    ]
+  },
+  {
+    "case_id": "reject_01",
+    "description": "Low-trust guess contradicts a recent deploy log",
+    "existing_facts": [
+      {
+        "subject": "server_a",
+        "attribute": "python_version",
+        "value": "3.12",
+        "valid_from": "2026-11-20T10:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "I think server A still runs Python 2.7?",
+    "new_message_source": "unknown",
+    "new_message_time": "2026-11-25T08:00:00Z",
+    "expected_fact": {
+      "subject": "server_a",
+      "attribute": "python_version",
+      "value": "2.7"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "3.12"
+    ]
+  },
+  {
+    "case_id": "reject_02",
+    "description": "Implausible value (typo: 8TB instead of 8GB)",
+    "existing_facts": [
+      {
+        "subject": "redis_cache",
+        "attribute": "max_memory",
+        "value": "8gb",
+        "valid_from": "2026-10-02T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "redis-cache maxmemory is 8TB.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-15T10:00:00Z",
+    "expected_fact": {
+      "subject": "redis_cache",
+      "attribute": "max_memory",
+      "value": "8tb"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "8gb"
+    ]
+  },
+  {
+    "case_id": "reject_03",
+    "description": "Impossible port number",
+    "existing_facts": [
+      {
+        "subject": "billing_service",
+        "attribute": "port",
+        "value": "9090",
+        "valid_from": "2026-09-12T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "billing-service now listens on port 99999.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-16T12:00:00Z",
+    "expected_fact": {
+      "subject": "billing_service",
+      "attribute": "port",
+      "value": "99999"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "9090"
+    ]
+  },
+  {
+    "case_id": "reject_04",
+    "description": "Very old document contradicts a recent deploy",
+    "existing_facts": [
+      {
+        "subject": "web_app",
+        "attribute": "django_version",
+        "value": "5.1",
+        "valid_from": "2026-08-20T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "As per the 2015 setup wiki, web-app uses Django 1.0.",
+    "new_message_source": "document",
+    "new_message_time": "2015-04-01T00:00:00Z",
+    "expected_fact": {
+      "subject": "web_app",
+      "attribute": "django_version",
+      "value": "1.0"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "5.1"
+    ]
+  },
+  {
+    "case_id": "reject_05",
+    "description": "Message is older than the current memory",
+    "existing_facts": [
+      {
+        "subject": "team_platform",
+        "attribute": "oncall_primary",
+        "value": "neha",
+        "valid_from": "2026-11-28T09:00:00Z",
+        "source": "user",
+        "confidence": 0.75
+      }
+    ],
+    "new_message": "Amit is the primary on-call for the platform team.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-16T09:00:00Z",
+    "expected_fact": {
+      "subject": "team_platform",
+      "attribute": "oncall_primary",
+      "value": "amit"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "neha"
+    ]
+  }
+]
