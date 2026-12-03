@@ -106,3 +106,44 @@ class GraphStore:
             subject=subject, attribute=attribute,
         )
         return [_to_fact(r["subject"], r["f"]) for r in records]
+
+    def get_as_of(self, subject: str, when: datetime,
+                attribute: Optional[str] = None) -> list[Fact]:
+        """What did memory believe about this subject at a given moment?"""
+        records = self._run(
+        """
+        MATCH (e:Entity {name: $subject})-[:HAS_FACT]->(f:Fact)
+        WHERE f.status <> "rejected"
+            AND f.valid_from <= $when
+            AND (f.valid_to IS NULL OR f.valid_to > $when)
+            AND ($attribute IS NULL OR f.attribute = $attribute)
+        RETURN e.name AS subject, f
+        ORDER BY f.attribute, f.context
+        """,
+        subject=subject, when=when, attribute=attribute,
+    )
+        return [_to_fact(r["subject"], r["f"]) for r in records]
+
+    def add_dependency(self, source: str, target: str, relation: str = "depends_on") -> None:
+        """source depends on target, e.g. web_app --runs_on--> server_a"""
+        self._run(
+            """
+            MERGE (a:Entity {name: $source})
+            MERGE (b:Entity {name: $target})
+            MERGE (a)-[r:DEPENDS_ON]->(b)
+            SET r.relation = $relation
+            """,
+            source=source, target=target, relation=relation,
+        )
+
+    def get_impacted(self, target: str) -> list[dict]:
+        """Everything that depends on target, directly or through a chain (up to 3 hops)."""
+        records = self._run(
+            """
+            MATCH path = (a:Entity)-[:DEPENDS_ON*1..3]->(:Entity {name: $target})
+            RETURN a.name AS name, min(length(path)) AS hops
+            ORDER BY hops, name
+            """,
+            target=target,
+        )
+        return [{"name": r["name"], "hops": r["hops"]} for r in records]

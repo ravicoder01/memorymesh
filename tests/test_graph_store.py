@@ -56,3 +56,39 @@ def test_entity_is_created_only_once(store):
     store.add_fact(Fact(subject="server_a", attribute="os", value="ubuntu 24.04"))
     records = store._run("MATCH (e:Entity {name: 'server_a'}) RETURN count(e) AS n")
     assert records[0]["n"] == 1
+
+def test_time_travel_returns_old_value(store):
+    old = make_fact("3.10", utc(2025, 1, 10))
+    new = make_fact("3.12", utc(2026, 11, 20))
+    store.add_fact(old)
+    store.close_fact(old.fact_id, valid_to=new.valid_from)
+    store.add_fact(new)
+
+    on_oct_1 = store.get_as_of("server_a", utc(2026, 10, 1), "python_version")
+    on_dec_1 = store.get_as_of("server_a", utc(2026, 12, 1), "python_version")
+    before_anything = store.get_as_of("server_a", utc(2024, 1, 1), "python_version")
+
+    assert [f.value for f in on_oct_1] == ["3.10"]
+    assert [f.value for f in on_dec_1] == ["3.12"]
+    assert before_anything == []
+
+
+def test_time_travel_ignores_rejected_facts(store):
+    store.add_fact(make_fact("3.12", utc(2026, 11, 20)))
+    store.add_fact(Fact(subject="server_a", attribute="python_version", value="2.7",
+                        valid_from=utc(2026, 11, 25), status=FactStatus.REJECTED))
+
+    result = store.get_as_of("server_a", utc(2026, 12, 1), "python_version")
+    assert [f.value for f in result] == ["3.12"]
+
+
+def test_impact_follows_dependency_chain(store):
+    store.add_dependency("web_app", "server_a", "runs_on")
+    store.add_dependency("checkout_page", "web_app", "uses")
+    store.add_dependency("billing_service", "payments_db", "uses")
+
+    impacted = store.get_impacted("server_a")
+    assert impacted == [
+        {"name": "web_app", "hops": 1},
+        {"name": "checkout_page", "hops": 2},
+    ]
