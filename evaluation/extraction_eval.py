@@ -3,12 +3,13 @@ import re
 import time
 from pathlib import Path
 
+from src.ingestion.resolver import resolve_fact
 from src.ingestion.extractor import extract_facts
 from src.schema import ConflictCase, Fact
 
 ROOT = Path(__file__).parent.parent
 CASES_FILE = ROOT / "data" / "conflict_cases.json"
-VERSION = "v2"
+VERSION = "v3"
 RESULTS_FILE = ROOT / "evaluation" / "results" / f"extraction_{VERSION}.json"
 METRICS = ["key_ok", "subject_ok", "attribute_ok", "context_ok", "value_ok"]
 
@@ -38,6 +39,7 @@ def main():
     cases = [ConflictCase(**item) for item in json.loads(CASES_FILE.read_text())]
     all_subjects = sorted({f.subject for c in cases for f in c.existing_facts})
     all_attributes = sorted({f.attribute for c in cases for f in c.existing_facts})
+    all_contexts = sorted({f.context for c in cases for f in c.existing_facts if f.context})
     rows = []
 
     for case in cases:
@@ -50,6 +52,7 @@ def main():
             known_subjects=all_subjects,
             known_attributes=all_attributes,
         )
+        predicted = [resolve_fact(f, all_subjects, all_attributes, all_contexts) for f in predicted]
         latency = time.perf_counter() - start
 
         expected = case.expected_fact
