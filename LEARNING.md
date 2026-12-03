@@ -75,3 +75,48 @@ Simple notes on what I learned while building this project.
 - **A wrong match is worse than a missed match.** So `server_a` and `server_b` are never merged, and if two names could fit, don't guess.
 - Write tests for "should NOT match" cases too.
 - I chose simple word matching instead of embeddings: fast, no heavy libraries, and enough for this size. Embeddings would make sense for millions of names.
+
+---
+
+## Day 3 – Memory graph (Neo4j)
+
+### Graph basics
+- A **graph** has **nodes** (things) and **relationships** (links between things).
+- **Cypher** is Neo4j's query language. `CREATE` makes data, `MATCH` finds data, `SET` changes data, `DETACH DELETE` removes a node with its links.
+- **My design:** `(:Entity)-[:HAS_FACT]->(:Fact)`. Entity and Fact are separate nodes because one entity has many facts, and dependencies connect entities, not facts.
+- **Facts are never deleted.** An old fact becomes `historical` and gets a `valid_to` date. That is what makes history and time travel possible.
+
+### Roles in the system
+- **Neo4j remembers** (stores and finds data, makes no decisions).
+- **The decision engine thinks** (decides replace / modify / coexist / reject).
+- **The UI shows** (displays memory, history and reasons).
+- Keeping these separate makes each part easy to test and easy to swap.
+
+### GraphStore class
+- All database code lives in one class (**separation of concerns**). The rest of the project calls `store.add_fact(...)` and never writes Cypher.
+- **Always pass values as `$parameters`, never with f-strings.** f-strings allow injection attacks that could delete the whole database.
+- **MERGE** = find it, or create it if missing (used for Entity, so `server_a` exists only once). **CREATE** = always make a new one (used for Fact).
+- **Constraints** keep names and ids unique. **Indexes** make lookups fast as memory grows.
+- **Fixture** (pytest) = setup before a test (clean database) and cleanup after it.
+
+### Time travel and dependencies
+- **Time travel rule:** a fact was true on a date if `valid_from <= date < valid_to` (or `valid_to` is empty), and it was never rejected.
+- **Dependencies:** one relationship type `DEPENDS_ON`, with the kind (`runs_on`, `uses`) stored as a property, because Cypher can't take a relationship type as a parameter.
+- **`*1..3`** finds chains of 1 to 3 steps in one query (`checkout_page → web_app → server_a`). This multi-hop search is the main reason to use a graph database.
+
+### Event log (audit trail)
+- Every decision is saved as an **Event** node: what came in, what was decided, why, and by which method (rule or LLM judge).
+- Events link to facts with `CREATED` and `AFFECTED`, so any fact can be traced back to the decision that made it.
+- **UNWIND** = loop over a list inside the query. **OPTIONAL MATCH** = return null instead of dropping the row. **collect()** = gather values into a list.
+
+### Demo data
+- `demo_seed.json` is the starting memory of **ShopKart**, a made-up online shop: 12 facts and 7 dependencies.
+- Each seed fact is set up so a demo message can challenge it and show one of the four decisions.
+- Seed dates are old on purpose, so demo messages are clearly newer.
+- Running `pytest` wipes the database, so run `python -m scripts.seed_demo` again afterwards.
+
+### Debugging lessons from Day 3
+- **Indentation decides ownership.** A method at 8 spaces instead of 4 ends up inside another method and disappears from the class. `grep -n "def "` shows all indentation at once.
+- **`missing 1 required positional argument: 'self'`** = I used the class (`GraphStore`) instead of an object (`GraphStore()`).
+- **`KeyError: 'x'`** = the dictionary has no key `x`.
+- **Where the error shows is not always where the bug is.** The error was on `dep["target"]`, but the bug was the loop above it (`data["facts"]` instead of `data["dependencies"]`). Rule out suspects one by one.
