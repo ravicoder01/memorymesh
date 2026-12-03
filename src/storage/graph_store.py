@@ -1,6 +1,7 @@
 import os
 from datetime import datetime
 from typing import Optional
+from src.schema import DecisionEvent, Fact, FactStatus
 
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
@@ -147,3 +148,56 @@ class GraphStore:
             target=target,
         )
         return [{"name": r["name"], "hops": r["hops"]} for r in records]
+
+    def log_event(self, event: DecisionEvent) -> None:
+        """Store a decision and link it to the facts it touched"""
+        self._run(
+            """
+            CREATE (:Event {
+                event_id: $event_id, time: $time, message: $message, source: $source,
+                decision: $decision, reason: $reason, method: $method
+            })
+            """,
+            event_id= event.event_id, time= event.time, message= event.message,
+            source= event.source.value, decision= event.decision.value,
+            reason= event.reason, method=event.method,
+        )
+        if event.new_fact_id:
+            self._run(
+                """
+                MATCH (ev:Event {event_id: $event_id}), (f:Fact {fact_id: $fact_id})
+                MERGE (ev)-[:CREATED]->(f)
+                """,
+                event_id=event.event_id, fact_id=event.new_fact_id,
+            )
+        if event.old_fact_ids:
+            self._run(
+                """
+                MATCH (ev:Event {event_id: $event_id})
+                UNWIND $fact_ids AS fid
+                MATCH (f:Fact {fact_id: fid})
+                MERGE (ev)-[:AFFECTED]->(f)
+                """,
+                event_id=event.event_id, fact_ids=event.old_fact_ids,
+            )
+
+    def get_events(self, limit: int = 50) -> list[DecisionEvent]:
+        """Most recent decisions first."""
+        records = self._run(
+            """
+            MATCH (ev:Event)
+            OPTIONAL MATCH (ev)-[:CREATED]->(new:Fact)
+            OPTIONAL MATCH (ev)-[:AFFECTED]->(old:Fact)
+            RETURN ev, new.fact_id AS new_fact_id, collect(old.fact_id) AS old_fact_ids
+            ORDER BY ev.time DESC
+            LIMIT $limit
+            """,
+            limit=limit,
+        )
+        events = []
+        for r in records:
+            props = dict(r["ev"])
+            props["time"] = props["time"].to_native()
+            events.append(DecisionEvent(**props, new_fact_id=r["new_fact_id"],
+                                        old_fact_ids=r["old_fact_ids"]))
+        return events

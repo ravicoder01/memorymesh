@@ -1,0 +1,25 @@
+{
+  "facts": [
+    {"subject": "server_a", "attribute": "python_version", "value": "3.10", "valid_from": "2025-01-10T00:00:00Z", "source": "document"},
+    {"subject": "server_a", "attribute": "os", "value": "ubuntu 22.04", "valid_from": "2025-01-10T00:00:00Z", "source": "monitoring"},
+    {"subject": "server_a", "attribute": "location", "value": "mumbai", "valid_from": "2025-03-01T00:00:00Z", "source": "user"},
+    {"subject": "server_b", "attribute": "python_version", "value": "3.11", "valid_from": "2025-06-01T00:00:00Z", "source": "deploy_log"},
+    {"subject": "payments_db", "attribute": "postgres_version", "value": "14", "valid_from": "2024-08-01T00:00:00Z", "source": "document"},
+    {"subject": "payments_db", "attribute": "backup_schedule", "value": "daily", "valid_from": "2025-09-01T00:00:00Z", "source": "document"},
+    {"subject": "auth_service", "attribute": "owner", "value": "priya", "valid_from": "2025-05-01T00:00:00Z", "source": "user"},
+    {"subject": "auth_service", "attribute": "token_expiry", "value": "15 min", "context": "web", "valid_from": "2026-03-01T00:00:00Z", "source": "document"},
+    {"subject": "web_app", "attribute": "db_host", "value": "db-staging", "context": "staging", "valid_from": "2026-06-01T00:00:00Z", "source": "document"},
+    {"subject": "ci_pipeline", "attribute": "tool", "value": "jenkins", "valid_from": "2024-02-15T00:00:00Z", "source": "document"},
+    {"subject": "redis_cache", "attribute": "max_memory", "value": "8gb", "valid_from": "2026-10-02T00:00:00Z", "source": "deploy_log"},
+    {"subject": "team_platform", "attribute": "oncall_primary", "value": "neha", "valid_from": "2026-11-28T09:00:00Z", "source": "user"}
+  ],
+  "dependencies": [
+    {"source": "web_app", "target": "server_a", "relation": "runs_on"},
+    {"source": "checkout_page", "target": "web_app", "relation": "uses"},
+    {"source": "web_app", "target": "payments_db", "relation": "uses"},
+    {"source": "web_app", "target": "redis_cache", "relation": "uses"},
+    {"source": "web_app", "target": "auth_service", "relation": "uses"},
+    {"source": "auth_service", "target": "server_b", "relation": "runs_on"},
+    {"source": "billing_service", "target": "payments_db", "relation": "uses"}
+  ]
+}

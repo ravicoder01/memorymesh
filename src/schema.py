@@ -117,3 +117,16 @@ class ConflictCase(BaseModel):
         if not self.case_id.startswith(self.expected_decision.value):
             raise ValueError(F"{self.case_id}: case_id '{self.expected_decision.value}_' should be starting point")
         return self
+
+class DecisionEvent(BaseModel):
+    """A record of one decision, for the audit trail."""
+
+    event_id: str = Field(default_factory= lambda: uuid.uuid4().hex[:12])
+    time : datetime = Field(default_factory=now_utc)
+    message: str
+    source: SourceType
+    decision: Decision
+    reason: str
+    method: str = Field(..., description="'rule' or 'llm_judge'")
+    new_fact_id: Optional[str] = None
+    old_fact_ids: list[str] = Field(default_factory=list) 

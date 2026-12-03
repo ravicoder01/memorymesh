@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 
 import pytest
 
+from src.schema import Decision, DecisionEvent, Fact, FactStatus, SourceType
 from src.schema import Fact, FactStatus, SourceType
 from src.storage.graph_store import GraphStore
 
@@ -92,3 +93,26 @@ def test_impact_follows_dependency_chain(store):
         {"name": "web_app", "hops": 1},
         {"name": "checkout_page", "hops": 2},
     ]
+
+def test_event_log_links_facts(store):
+    old = make_fact("3.10", utc(2025, 1, 10))
+    new = make_fact("3.12", utc(2026, 11, 20))
+    store.add_fact(old)
+    store.close_fact(old.fact_id, valid_to=new.valid_from)
+    store.add_fact(new)
+
+    store.log_event(DecisionEvent(
+        message="Server A has been migrated to Python 3.12.",
+        source=SourceType.DEPLOY_LOG,
+        decision=Decision.REPLACE,
+        reason="Newer value from a more trusted source",
+        method="rule",
+        new_fact_id=new.fact_id,
+        old_fact_ids=[old.fact_id],
+    ))
+
+    events = store.get_events()
+    assert len(events) == 1
+    assert events[0].decision == Decision.REPLACE
+    assert events[0].new_fact_id == new.fact_id
+    assert events[0].old_fact_ids == [old.fact_id]
