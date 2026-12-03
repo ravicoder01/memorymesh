@@ -8,8 +8,8 @@ from src.schema import ConflictCase, Fact
 
 ROOT = Path(__file__).parent.parent
 CASES_FILE = ROOT / "data" / "conflict_cases.json"
-RESULTS_FILE = ROOT / "evaluation" / "results" / "extraction_v1.json"
-
+VERSION = "v2"
+RESULTS_FILE = ROOT / "evaluation" / "results" / f"extraction_{VERSION}.json"
 METRICS = ["key_ok", "subject_ok", "attribute_ok", "context_ok", "value_ok"]
 
 
@@ -36,17 +36,19 @@ def describe(fact) -> str:
 
 def main():
     cases = [ConflictCase(**item) for item in json.loads(CASES_FILE.read_text())]
+    all_subjects = sorted({f.subject for c in cases for f in c.existing_facts})
+    all_attributes = sorted({f.attribute for c in cases for f in c.existing_facts})
     rows = []
 
     for case in cases:
-        known_attributes = [fact.attribute for fact in case.existing_facts]
 
         start = time.perf_counter()
         predicted = extract_facts(
             case.new_message,
             case.new_message_source,
             case.new_message_time,
-            known_attributes=known_attributes,
+            known_subjects=all_subjects,
+            known_attributes=all_attributes,
         )
         latency = time.perf_counter() - start
 
@@ -78,7 +80,7 @@ def main():
     summary["avg_latency_s"] = round(sum(r["latency_s"] for r in rows) / total, 2)
     summary["cases"] = total
 
-    print("\n===== Extraction v1 summary =====")
+    print(f"\n===== Extraction {VERSION} summary =====")
     for name, value in summary.items():
         unit = "%" if name in METRICS else ""
         print(f"{name:15} {value}{unit}")
