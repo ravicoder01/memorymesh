@@ -130,3 +130,12 @@ class DecisionEvent(BaseModel):
     method: str = Field(..., description="'rule' or 'llm_judge'")
     new_fact_id: Optional[str] = None
     old_fact_ids: list[str] = Field(default_factory=list) 
+
+class Decision(str,Enum):
+    ADD = "add"
+    REPLACE = "replace"
+    MODIFY = "modify"
+    COEXIST = "coexist"
+    REJECT = "reject"
+
+    

@@ -1,0 +1,150 @@
+{
+  "summary": {
+    "cases": 20,
+    "decided_by_rules": 18,
+    "sent_to_judge": 2,
+    "rule_accuracy_pct": 100.0
+  },
+  "cases": [
+    {
+      "case_id": "replace_01",
+      "expected": "replace",
+      "got": "replace",
+      "rule": "newer_and_trusted",
+      "status": "PASS"
+    },
+    {
+      "case_id": "replace_02",
+      "expected": "replace",
+      "got": "replace",
+      "rule": "newer_and_trusted",
+      "status": "PASS"
+    },
+    {
+      "case_id": "replace_03",
+      "expected": "replace",
+      "got": "replace",
+      "rule": "newer_and_trusted",
+      "status": "PASS"
+    },
+    {
+      "case_id": "replace_04",
+      "expected": "replace",
+      "got": "replace",
+      "rule": "newer_and_trusted",
+      "status": "PASS"
+    },
+    {
+      "case_id": "replace_05",
+      "expected": "replace",
+      "got": "replace",
+      "rule": "newer_and_trusted",
+      "status": "PASS"
+    },
+    {
+      "case_id": "modify_01",
+      "expected": "modify",
+      "got": "modify",
+      "rule": "refines_old_value",
+      "status": "PASS"
+    },
+    {
+      "case_id": "modify_02",
+      "expected": "modify",
+      "got": "modify",
+      "rule": "refines_old_value",
+      "status": "PASS"
+    },
+    {
+      "case_id": "modify_03",
+      "expected": "modify",
+      "got": "modify",
+      "rule": "refines_old_value",
+      "status": "PASS"
+    },
+    {
+      "case_id": "modify_04",
+      "expected": "modify",
+      "got": "modify",
+      "rule": "refines_old_value",
+      "status": "PASS"
+    },
+    {
+      "case_id": "modify_05",
+      "expected": "modify",
+      "got": "modify",
+      "rule": "refines_old_value",
+      "status": "PASS"
+    },
+    {
+      "case_id": "coexist_01",
+      "expected": "coexist",
+      "got": "coexist",
+      "rule": "different_context",
+      "status": "PASS"
+    },
+    {
+      "case_id": "coexist_02",
+      "expected": "coexist",
+      "got": "coexist",
+      "rule": "different_context",
+      "status": "PASS"
+    },
+    {
+      "case_id": "coexist_03",
+      "expected": "coexist",
+      "got": "coexist",
+      "rule": "different_context",
+      "status": "PASS"
+    },
+    {
+      "case_id": "coexist_04",
+      "expected": "coexist",
+      "got": "coexist",
+      "rule": "different_context",
+      "status": "PASS"
+    },
+    {
+      "case_id": "coexist_05",
+      "expected": "coexist",
+      "got": "coexist",
+      "rule": "different_context",
+      "status": "PASS"
+    },
+    {
+      "case_id": "reject_01",
+      "expected": "reject",
+      "got": "reject",
+      "rule": "much_less_trusted",
+      "status": "PASS"
+    },
+    {
+      "case_id": "reject_02",
+      "expected": "reject",
+      "got": "-",
+      "rule": "-",
+      "status": "JUDGE"
+    },
+    {
+      "case_id": "reject_03",
+      "expected": "reject",
+      "got": "-",
+      "rule": "-",
+      "status": "JUDGE"
+    },
+    {
+      "case_id": "reject_04",
+      "expected": "reject",
+      "got": "reject",
+      "rule": "older_than_memory",
+      "status": "PASS"
+    },
+    {
+      "case_id": "reject_05",
+      "expected": "reject",
+      "got": "reject",
+      "rule": "older_than_memory",
+      "status": "PASS"
+    }
+  ]
+}
