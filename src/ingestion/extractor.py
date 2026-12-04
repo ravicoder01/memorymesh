@@ -1,17 +1,11 @@
-import os
+from src.llm import MODEL, client
 from datetime import datetime
 from typing import Optional
 
-from dotenv import load_dotenv
-from groq import Groq
 from pydantic import BaseModel, ValidationError
 
 from src.schema import SOURCE_TRUST, Fact,SourceType
 
-load_dotenv()
-
-client = Groq()
-MODEL = os.getenv("GROQ_MODEL")
 
 SYSTEM_PROMPT = """You extract facts about IT systems from a single message.
 

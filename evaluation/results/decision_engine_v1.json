@@ -1,0 +1,213 @@
+{
+  "summary": {
+    "cases": 20,
+    "accuracy_pct": 100.0,
+    "decided_by_rules": 18,
+    "decided_by_judge": 2,
+    "fallbacks": 0,
+    "avg_rule_latency_s": 0.0,
+    "avg_judge_latency_s": 0.78
+  },
+  "cases": [
+    {
+      "case_id": "replace_01",
+      "expected": "replace",
+      "got": "replace",
+      "method": "rule",
+      "rule": "newer_and_trusted",
+      "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "replace_02",
+      "expected": "replace",
+      "got": "replace",
+      "method": "rule",
+      "rule": "newer_and_trusted",
+      "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "replace_03",
+      "expected": "replace",
+      "got": "replace",
+      "method": "rule",
+      "rule": "newer_and_trusted",
+      "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "replace_04",
+      "expected": "replace",
+      "got": "replace",
+      "method": "rule",
+      "rule": "newer_and_trusted",
+      "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "replace_05",
+      "expected": "replace",
+      "got": "replace",
+      "method": "rule",
+      "rule": "newer_and_trusted",
+      "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs monitoring 0.9).",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "modify_01",
+      "expected": "modify",
+      "got": "modify",
+      "method": "rule",
+      "rule": "refines_old_value",
+      "reason": "'mumbai, andheri dc' adds detail to 'mumbai'.",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "modify_02",
+      "expected": "modify",
+      "got": "modify",
+      "method": "rule",
+      "rule": "refines_old_value",
+      "reason": "'daily at 02:00 ist' adds detail to 'daily'.",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "modify_03",
+      "expected": "modify",
+      "got": "modify",
+      "method": "rule",
+      "rule": "refines_old_value",
+      "reason": "'srv-c.prod.internal' adds detail to 'srv-c'.",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "modify_04",
+      "expected": "modify",
+      "got": "modify",
+      "method": "rule",
+      "rule": "refines_old_value",
+      "reason": "'3.12.4' adds detail to '3.12'.",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "modify_05",
+      "expected": "modify",
+      "got": "modify",
+      "method": "rule",
+      "rule": "refines_old_value",
+      "reason": "'500gb nvme ssd' adds detail to '500gb'.",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "coexist_01",
+      "expected": "coexist",
+      "got": "coexist",
+      "method": "rule",
+      "rule": "different_context",
+      "reason": "Holds in 'production', existing facts are for: staging.",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "coexist_02",
+      "expected": "coexist",
+      "got": "coexist",
+      "method": "rule",
+      "rule": "different_context",
+      "reason": "Holds in 'file_uploads', existing facts are for: default.",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "coexist_03",
+      "expected": "coexist",
+      "got": "coexist",
+      "method": "rule",
+      "rule": "different_context",
+      "reason": "Holds in 'mobile', existing facts are for: web.",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "coexist_04",
+      "expected": "coexist",
+      "got": "coexist",
+      "method": "rule",
+      "rule": "different_context",
+      "reason": "Holds in 'staging', existing facts are for: production.",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "coexist_05",
+      "expected": "coexist",
+      "got": "coexist",
+      "method": "rule",
+      "rule": "different_context",
+      "reason": "Holds in 'upi', existing facts are for: card.",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "reject_01",
+      "expected": "reject",
+      "got": "reject",
+      "method": "rule",
+      "rule": "much_less_trusted",
+      "reason": "Source trust 0.3 is far below memory's 0.95 (deploy_log).",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "reject_02",
+      "expected": "reject",
+      "got": "reject",
+      "method": "llm_judge",
+      "rule": "llm_judge",
+      "reason": "8TB exceeds typical Redis cache sizes and is likely a typo for GB",
+      "ok": true,
+      "latency_s": 1.217
+    },
+    {
+      "case_id": "reject_03",
+      "expected": "reject",
+      "got": "reject",
+      "method": "llm_judge",
+      "rule": "llm_judge",
+      "reason": "Port 99999 exceeds the valid TCP/UDP port range (0-65535).",
+      "ok": true,
+      "latency_s": 0.338
+    },
+    {
+      "case_id": "reject_04",
+      "expected": "reject",
+      "got": "reject",
+      "method": "rule",
+      "rule": "older_than_memory",
+      "reason": "Message is dated 2015-04-01, but memory has newer info from 2026-08-20.",
+      "ok": true,
+      "latency_s": 0.0
+    },
+    {
+      "case_id": "reject_05",
+      "expected": "reject",
+      "got": "reject",
+      "method": "rule",
+      "rule": "older_than_memory",
+      "reason": "Message is dated 2026-11-16, but memory has newer info from 2026-11-28.",
+      "ok": true,
+      "latency_s": 0.0
+    }
+  ]
+}
