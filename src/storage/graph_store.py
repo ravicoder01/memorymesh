@@ -233,3 +233,17 @@ class GraphStore:
             """
         )
         return {r["subject"]: r["attributes"] for r in records}
+    def get_all_as_of(self, when: datetime) -> list[Fact]:
+        """Every fact that memory believed at a given moment (all subjects). Used by the UI."""
+        records = self._run(
+            """
+            MATCH (e:Entity)-[:HAS_FACT]->(f:Fact)
+            WHERE f.status <> "rejected"
+              AND f.valid_from <= $when
+              AND (f.valid_to IS NULL OR f.valid_to > $when)
+            RETURN e.name AS subject, f
+            ORDER BY subject, f.attribute, f.context
+            """,
+            when=when,
+        )
+        return [_to_fact(r["subject"], r["f"]) for r in records]

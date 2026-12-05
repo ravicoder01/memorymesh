@@ -7,6 +7,7 @@ from src.ingestion.extractor import extract_facts
 from src.ingestion.resolver import resolve_fact, resolve_name
 from src.reasoning.engine import decide
 from src.reasoning.rules import DecisionResult
+from src.retrieval import Answer, answer_question
 from src.schema import Decision, DecisionEvent, Fact, FactStatus, SourceType, normalize_key, now_utc
 from src.storage.graph_store import GraphStore
 
@@ -60,6 +61,10 @@ class MemoryMesh:
             processed.append(ProcessedFact(fact=stored, result=result,
                                            impacted=impacted, event_id=event.event_id))
         return processed
+
+    def ask(self, question: str) -> Answer:
+        """Answer a question from memory: current facts, a past moment, or the full history."""
+        return answer_question(self.store, question)
 
     def _apply(self, fact: Fact, result: DecisionResult) -> Fact:
         """Turn a decision into graph changes. Returns the fact as it was stored."""
