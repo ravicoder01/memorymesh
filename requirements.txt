@@ -3,3 +3,6 @@ pydantic>=2.7
 groq>=0.9
 neo4j>=5.20
 pytest>=8.0
+streamlit>=1.40
+pandas>=2.0
+pyvis>=0.3

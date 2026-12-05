@@ -247,3 +247,9 @@ class GraphStore:
             when=when,
         )
         return [_to_fact(r["subject"], r["f"]) for r in records]
+
+    def get_first_date(self) -> Optional[datetime]:
+        """The earliest valid_from in memory (start of the time-travel slider)."""
+        records = self._run("MATCH (f:Fact) RETURN min(f.valid_from) AS first")
+        first = records[0]["first"] if records else None
+        return first.to_native() if first is not None else None
