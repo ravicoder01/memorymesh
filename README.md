@@ -1,5 +1,7 @@
 # 🧠 MemoryMesh
 
+### 🔴 Live demo: **[memorymesh-ravi.streamlit.app](https://memorymesh-ravi.streamlit.app/)**
+
 **Conflict-aware long-term memory for AI agents.**
 MemoryMesh knows what is true now, what was true before, what to reject, and why.
 
@@ -7,7 +9,7 @@ MemoryMesh knows what is true now, what was true before, what to reject, and why
 
 | | |
 |---|---|
-| 🔴 **Live demo** | **[memorymesh-ravi.streamlit.app](https://memorymesh-ravi.streamlit.app/)** — click "Reset demo memory", then the demo story buttons in order |
+| 🔴 **Live demo** | **[memorymesh-ravi.streamlit.app](https://memorymesh-ravi.streamlit.app/)** — click "Reset demo memory" (takes ~30 s), then the demo story buttons in order |
 | 🎬 **Demo video (3 min)** | _add video link here_ |
 | 📊 **Headline result** | **93% decision accuracy on 100 held-out cases** (83% on 30 deliberately hard cases) |
 
