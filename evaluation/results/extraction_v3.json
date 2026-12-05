@@ -1,11 +1,11 @@
 {
   "summary": {
-    "key_ok": 90.0,
-    "subject_ok": 95.0,
+    "key_ok": 95.0,
+    "subject_ok": 100.0,
     "attribute_ok": 100.0,
     "context_ok": 95.0,
     "value_ok": 90.0,
-    "avg_latency_s": 2.54,
+    "avg_latency_s": 1.98,
     "cases": 20
   },
   "cases": [
@@ -18,7 +18,7 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 0.74,
+      "latency_s": 0.8,
       "key_ok": true
     },
     {
@@ -30,7 +30,7 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 0.5,
+      "latency_s": 0.56,
       "key_ok": true
     },
     {
@@ -42,7 +42,7 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 0.66,
+      "latency_s": 0.64,
       "key_ok": true
     },
     {
@@ -54,7 +54,7 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 0.59,
+      "latency_s": 0.64,
       "key_ok": true
     },
     {
@@ -66,19 +66,19 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 0.55,
+      "latency_s": 0.52,
       "key_ok": true
     },
     {
       "case_id": "modify_01",
       "message": "Server A is in the Andheri data center in Mumbai.",
       "expected": "server_a | location | mumbai, andheri dc | context=None",
-      "got": "server_a | location | andheri data center, mumbai | context=None",
+      "got": "server_a | location | andheri data center in mumbai | context=None",
       "subject_ok": true,
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": false,
-      "latency_s": 0.46,
+      "latency_s": 0.44,
       "key_ok": true
     },
     {
@@ -90,7 +90,7 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": false,
-      "latency_s": 0.71,
+      "latency_s": 0.58,
       "key_ok": true
     },
     {
@@ -102,7 +102,7 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 0.4,
+      "latency_s": 0.44,
       "key_ok": true
     },
     {
@@ -114,7 +114,7 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 1.27,
+      "latency_s": 0.62,
       "key_ok": true
     },
     {
@@ -126,7 +126,7 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 1.69,
+      "latency_s": 0.58,
       "key_ok": true
     },
     {
@@ -138,7 +138,7 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 0.73,
+      "latency_s": 0.64,
       "key_ok": true
     },
     {
@@ -150,20 +150,20 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 1.64,
+      "latency_s": 0.54,
       "key_ok": true
     },
     {
       "case_id": "coexist_03",
       "message": "Mobile app tokens expire after 30 days.",
       "expected": "auth_service | token_expiry | 30 days | context=mobile",
-      "got": "web_app | token_expiry | 30 days | context=mobile",
-      "subject_ok": false,
+      "got": "auth_service | token_expiry | 30 days | context=mobile",
+      "subject_ok": true,
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 1.76,
-      "key_ok": false
+      "latency_s": 1.61,
+      "key_ok": true
     },
     {
       "case_id": "coexist_04",
@@ -174,7 +174,7 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 6.73,
+      "latency_s": 0.61,
       "key_ok": true
     },
     {
@@ -186,7 +186,7 @@
       "attribute_ok": true,
       "context_ok": false,
       "value_ok": true,
-      "latency_s": 7.51,
+      "latency_s": 5.84,
       "key_ok": false
     },
     {
@@ -198,7 +198,7 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 1.74,
+      "latency_s": 1.64,
       "key_ok": true
     },
     {
@@ -210,7 +210,7 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 8.31,
+      "latency_s": 5.74,
       "key_ok": true
     },
     {
@@ -222,7 +222,7 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 5.74,
+      "latency_s": 5.63,
       "key_ok": true
     },
     {
@@ -234,7 +234,7 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 7.36,
+      "latency_s": 5.93,
       "key_ok": true
     },
     {
@@ -246,7 +246,7 @@
       "attribute_ok": true,
       "context_ok": true,
       "value_ok": true,
-      "latency_s": 1.7,
+      "latency_s": 5.61,
       "key_ok": true
     }
   ]
