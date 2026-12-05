@@ -6,8 +6,6 @@ from src.schema import DecisionEvent, Fact, FactStatus
 from dotenv import load_dotenv
 from neo4j import GraphDatabase
 
-from src.schema import Fact, FactStatus
-
 load_dotenv()
 
 
@@ -27,6 +25,7 @@ class GraphStore:
         self.driver = GraphDatabase.driver(
             os.getenv("NEO4J_URI"),
             auth=(os.getenv("NEO4J_USERNAME"), os.getenv("NEO4J_PASSWORD")),
+            max_connection_lifetime=200,
         )
 
     def close(self) -> None:
@@ -201,3 +200,36 @@ class GraphStore:
             events.append(DecisionEvent(**props, new_fact_id=r["new_fact_id"],
                                         old_fact_ids=r["old_fact_ids"]))
         return events
+
+    def get_known_names(self) -> dict:
+        """All subject, attribute and context names in memory (for the extractor and resolver)."""
+        records = self._run(
+            """
+            MATCH (e:Entity)
+            OPTIONAL MATCH (e)-[:HAS_FACT]->(f:Fact)
+            RETURN collect(DISTINCT e.name) AS subjects,
+                collect(DISTINCT f.attribute) AS attributes,
+                collect(DISTINCT f.context) AS contexts
+            """
+        )
+        r = records[0]
+        return {"subjects": r["subjects"], "attributes": r["attributes"], "contexts": r["contexts"]}
+
+    def remove_dependency(self, source: str, target: str) -> None:
+        self._run(
+            """
+            MATCH (:Entity {name: $source})-[r:DEPENDS_ON]->(:Entity {name: $target})
+            DELETE r
+            """,
+            source=source, target=target,
+        )
+
+    def get_facts_by_subject(self) -> dict[str, list[str]]:
+        """Which attributes each subject currently has, e.g. {'auth_service': ['owner', 'token_expiry']}."""
+        records = self._run(
+            """
+            MATCH (e:Entity)-[:HAS_FACT]->(f:Fact {status: "current"})
+            RETURN e.name AS subject, collect(DISTINCT f.attribute) AS attributes
+            """
+        )
+        return {r["subject"]: r["attributes"] for r in records}

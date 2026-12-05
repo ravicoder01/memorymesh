@@ -29,11 +29,11 @@ class SourceType(str,Enum):
     UNKNOWN= "unknown"
 
 class Decision(str, Enum):
-    REPLACE= "replace"
-    MODIFY= "modify"
-    COEXIST="coexist"
-    REJECT= "reject"
-
+    ADD = "add"
+    REPLACE = "replace"
+    MODIFY = "modify"
+    COEXIST = "coexist"
+    REJECT = "reject"
 
 
 SOURCE_TRUST= {
@@ -131,11 +131,5 @@ class DecisionEvent(BaseModel):
     new_fact_id: Optional[str] = None
     old_fact_ids: list[str] = Field(default_factory=list) 
 
-class Decision(str,Enum):
-    ADD = "add"
-    REPLACE = "replace"
-    MODIFY = "modify"
-    COEXIST = "coexist"
-    REJECT = "reject"
 
     

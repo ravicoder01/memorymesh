@@ -25,6 +25,10 @@ Subject vs context:
 Naming rules:
 - If one of the existing subject names refers to the same thing, reuse it exactly.
 - If one of the existing attribute names fits, reuse it exactly.
+- Use attribute "runs_on" only when the value is a server, host, machine, VM or cluster that the service runs on (e.g. "moved to server B"). Never use "location" for this; "location" is only for a physical place such as a city or data center.
+- Switching from one tool, product or provider to another is NOT "runs_on". Keep the existing attribute for that kind of thing (e.g. "tool", "platform", "provider").
+- If a service uses or calls another service or database, use attribute "uses" with that service as the value.
+- Use the list of existing subjects with their attributes to find the owner. If the message describes an attribute that an existing subject already has, that subject is usually the owner.
 
 Other rules:
 - Extract the stated value even if the message sounds unsure or wrong. Judging it is not your job.
@@ -44,6 +48,17 @@ Example 3
 Message: "Desktop users of search get 20 results per page."
 Existing subject names: job_worker, search_service
 Output: {"facts": [{"subject": "search_service", "attribute": "results_per_page", "value": "20", "context": "desktop"}]}
+
+Example 4
+Message: "The reporting job now runs on worker-3."
+Existing subject names: reporting_job, worker_3
+Output: {"facts": [{"subject": "reporting_job", "attribute": "runs_on", "value": "worker_3", "context": null}]}
+
+Example 5
+Message: "The marketing site moved from WordPress to Webflow."
+Existing subject names: marketing_site
+Existing attribute names: platform, runs_on
+Output: {"facts": [{"subject": "marketing_site", "attribute": "platform", "value": "webflow", "context": null}]}
 """
 
 class RawFact(BaseModel):
@@ -63,6 +78,7 @@ def extract_facts(
     message_time: datetime,
     known_subjects: Optional[list[str]] = None,
     known_attributes: Optional[list[str]] = None,
+    known_facts_by_subject: Optional[dict[str, list[str]]] = None,
     max_retries: int= 2,
 ) -> list[Fact]:
     """Turn one message into a list of validated Facts."""
@@ -71,7 +87,11 @@ def extract_facts(
         user_prompt += f"\nExisting subject names: {', '.join(sorted(set(known_subjects)))}"
     if known_attributes:
         user_prompt += f"\nExisting attribute names: {', '.join(sorted(set(known_attributes)))}"
-        
+    if known_facts_by_subject:
+        summary = "; ".join(f"{s} ({', '.join(sorted(set(attrs)))})"
+        for s, attrs in sorted(known_facts_by_subject.items()))
+        user_prompt += f"\nExisting subjects with their attributes: {summary}"
+
     last_error = None
     for attempt in range(max_retries + 1):
         response = client.chat.completions.create(
