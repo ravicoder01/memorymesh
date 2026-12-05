@@ -1,0 +1,795 @@
+[
+  {
+    "case_id": "replace_t01",
+    "description": "Cluster scaled up",
+    "existing_facts": [
+      {
+        "subject": "k8s_cluster",
+        "attribute": "node_count",
+        "value": "12",
+        "valid_from": "2026-05-01T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "The k8s cluster was scaled to 20 nodes.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-10T10:00:00Z",
+    "expected_fact": {
+      "subject": "k8s_cluster",
+      "attribute": "node_count",
+      "value": "20"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "20"
+    ]
+  },
+  {
+    "case_id": "replace_t02",
+    "description": "Ownership moved to another team",
+    "existing_facts": [
+      {
+        "subject": "search_service",
+        "attribute": "owner",
+        "value": "anil",
+        "valid_from": "2025-08-01T00:00:00Z",
+        "source": "user",
+        "confidence": 0.75
+      }
+    ],
+    "new_message": "Search service is now owned by Meera's team.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-12T09:00:00Z",
+    "expected_fact": {
+      "subject": "search_service",
+      "attribute": "owner",
+      "value": "meera's team"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "meera's team"
+    ]
+  },
+  {
+    "case_id": "replace_t03",
+    "description": "Rate limit raised",
+    "existing_facts": [
+      {
+        "subject": "api_gateway",
+        "attribute": "rate_limit",
+        "value": "1000 req/min",
+        "valid_from": "2025-10-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "API gateway rate limit was raised to 5000 requests per minute.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-14T12:00:00Z",
+    "expected_fact": {
+      "subject": "api_gateway",
+      "attribute": "rate_limit",
+      "value": "5000 requests per minute"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "5000 requests per minute"
+    ]
+  },
+  {
+    "case_id": "replace_t04",
+    "description": "Minimum iOS version raised",
+    "existing_facts": [
+      {
+        "subject": "mobile_app",
+        "attribute": "min_ios_version",
+        "value": "15",
+        "valid_from": "2025-02-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "The mobile app now requires iOS 17 or later.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-03T15:00:00Z",
+    "expected_fact": {
+      "subject": "mobile_app",
+      "attribute": "min_ios_version",
+      "value": "17"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "17"
+    ]
+  },
+  {
+    "case_id": "replace_t05",
+    "description": "Database moved to another region",
+    "existing_facts": [
+      {
+        "subject": "payments_db",
+        "attribute": "region",
+        "value": "us-east-1",
+        "valid_from": "2025-04-01T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "payments-db was migrated to the ap-south-1 region.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-20T02:00:00Z",
+    "expected_fact": {
+      "subject": "payments_db",
+      "attribute": "region",
+      "value": "ap-south-1"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "ap-south-1"
+    ]
+  },
+  {
+    "case_id": "replace_t06",
+    "description": "Email provider switched (tool switch, not runs_on)",
+    "existing_facts": [
+      {
+        "subject": "email_service",
+        "attribute": "provider",
+        "value": "sendgrid",
+        "valid_from": "2024-11-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "We switched the email service from SendGrid to Amazon SES.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-18T11:00:00Z",
+    "expected_fact": {
+      "subject": "email_service",
+      "attribute": "provider",
+      "value": "amazon ses"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "amazon ses"
+    ]
+  },
+  {
+    "case_id": "replace_t07",
+    "description": "Node.js major upgrade",
+    "existing_facts": [
+      {
+        "subject": "frontend",
+        "attribute": "node_version",
+        "value": "18",
+        "valid_from": "2025-01-15T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "frontend was upgraded to Node 22.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-15T08:00:00Z",
+    "expected_fact": {
+      "subject": "frontend",
+      "attribute": "node_version",
+      "value": "22"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "22"
+    ]
+  },
+  {
+    "case_id": "modify_t01",
+    "description": "OS gets exact version",
+    "existing_facts": [
+      {
+        "subject": "server_d",
+        "attribute": "os",
+        "value": "ubuntu",
+        "valid_from": "2025-11-01T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "Server D runs Ubuntu 24.04 LTS.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-19T08:00:00Z",
+    "expected_fact": {
+      "subject": "server_d",
+      "attribute": "os",
+      "value": "ubuntu 24.04 lts"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "ubuntu 24.04 lts"
+    ]
+  },
+  {
+    "case_id": "modify_t02",
+    "description": "Owner gets full name",
+    "existing_facts": [
+      {
+        "subject": "search_service",
+        "attribute": "owner",
+        "value": "meera",
+        "valid_from": "2026-11-12T09:00:00Z",
+        "source": "user",
+        "confidence": 0.75
+      }
+    ],
+    "new_message": "Meera Iyer owns the search service.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-20T09:00:00Z",
+    "expected_fact": {
+      "subject": "search_service",
+      "attribute": "owner",
+      "value": "meera iyer"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "meera iyer"
+    ]
+  },
+  {
+    "case_id": "modify_t03",
+    "description": "Schedule gets day and time",
+    "existing_facts": [
+      {
+        "subject": "backup_job",
+        "attribute": "schedule",
+        "value": "weekly",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "The backup job runs weekly on Sunday at 3 AM.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-09T10:00:00Z",
+    "expected_fact": {
+      "subject": "backup_job",
+      "attribute": "schedule",
+      "value": "weekly on sunday at 3 am"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "weekly on sunday at 3 am"
+    ]
+  },
+  {
+    "case_id": "modify_t04",
+    "description": "Kubernetes version gets patch number",
+    "existing_facts": [
+      {
+        "subject": "k8s_cluster",
+        "attribute": "kubernetes_version",
+        "value": "1.29",
+        "valid_from": "2026-03-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "The cluster is on Kubernetes 1.29.4.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-11T10:00:00Z",
+    "expected_fact": {
+      "subject": "k8s_cluster",
+      "attribute": "kubernetes_version",
+      "value": "1.29.4"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "1.29.4"
+    ]
+  },
+  {
+    "case_id": "modify_t05",
+    "description": "CDN provider gets plan name",
+    "existing_facts": [
+      {
+        "subject": "cdn",
+        "attribute": "provider",
+        "value": "cloudflare",
+        "valid_from": "2025-09-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "We use Cloudflare Enterprise for the CDN.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-13T13:00:00Z",
+    "expected_fact": {
+      "subject": "cdn",
+      "attribute": "provider",
+      "value": "cloudflare enterprise"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "cloudflare enterprise"
+    ]
+  },
+  {
+    "case_id": "modify_t06",
+    "description": "Location gets cloud zone",
+    "existing_facts": [
+      {
+        "subject": "vpn_gateway",
+        "attribute": "location",
+        "value": "frankfurt",
+        "valid_from": "2025-12-01T00:00:00Z",
+        "source": "user",
+        "confidence": 0.75
+      }
+    ],
+    "new_message": "The VPN gateway is in Frankfurt, zone eu-central-1.",
+    "new_message_source": "document",
+    "new_message_time": "2026-11-16T09:00:00Z",
+    "expected_fact": {
+      "subject": "vpn_gateway",
+      "attribute": "location",
+      "value": "frankfurt, eu-central-1"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "frankfurt, eu-central-1"
+    ]
+  },
+  {
+    "case_id": "modify_t07",
+    "description": "URL gets full path",
+    "existing_facts": [
+      {
+        "subject": "status_page",
+        "attribute": "url",
+        "value": "status.example.com",
+        "valid_from": "2025-05-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "The status page lives at https://status.example.com/incidents.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-21T10:00:00Z",
+    "expected_fact": {
+      "subject": "status_page",
+      "attribute": "url",
+      "value": "https://status.example.com/incidents"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "https://status.example.com/incidents"
+    ]
+  },
+  {
+    "case_id": "coexist_t01",
+    "description": "Different timeout on mobile",
+    "existing_facts": [
+      {
+        "subject": "checkout_service",
+        "attribute": "timeout",
+        "value": "10s",
+        "context": "web",
+        "valid_from": "2026-02-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "On mobile, the checkout service timeout is 20s.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-10T10:00:00Z",
+    "expected_fact": {
+      "subject": "checkout_service",
+      "attribute": "timeout",
+      "value": "20s",
+      "context": "mobile"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "10s",
+      "20s"
+    ]
+  },
+  {
+    "case_id": "coexist_t02",
+    "description": "Different replica count in production",
+    "existing_facts": [
+      {
+        "subject": "search_service",
+        "attribute": "replicas",
+        "value": "3",
+        "context": "staging",
+        "valid_from": "2026-04-01T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "Search service runs 12 replicas in production.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-12T10:00:00Z",
+    "expected_fact": {
+      "subject": "search_service",
+      "attribute": "replicas",
+      "value": "12",
+      "context": "production"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "3",
+      "12"
+    ]
+  },
+  {
+    "case_id": "coexist_t03",
+    "description": "Dark mode differs by platform",
+    "existing_facts": [
+      {
+        "subject": "mobile_app",
+        "attribute": "dark_mode",
+        "value": "disabled",
+        "context": "android",
+        "valid_from": "2026-01-10T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "In the iOS app, dark mode is enabled.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-05T12:00:00Z",
+    "expected_fact": {
+      "subject": "mobile_app",
+      "attribute": "dark_mode",
+      "value": "enabled",
+      "context": "ios"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "disabled",
+      "enabled"
+    ]
+  },
+  {
+    "case_id": "coexist_t04",
+    "description": "Rate limit differs by customer tier",
+    "existing_facts": [
+      {
+        "subject": "api_gateway",
+        "attribute": "rate_limit",
+        "value": "1000 req/min",
+        "context": "free_tier",
+        "valid_from": "2026-03-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "Premium customers get 10,000 requests per minute on the API gateway.",
+    "new_message_source": "document",
+    "new_message_time": "2026-11-07T10:00:00Z",
+    "expected_fact": {
+      "subject": "api_gateway",
+      "attribute": "rate_limit",
+      "value": "10000 requests per minute",
+      "context": "premium"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "1000 req/min",
+      "10000 requests per minute"
+    ]
+  },
+  {
+    "case_id": "coexist_t05",
+    "description": "Connection limit differs for replicas",
+    "existing_facts": [
+      {
+        "subject": "payments_db",
+        "attribute": "max_connections",
+        "value": "200",
+        "context": "primary",
+        "valid_from": "2026-02-15T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "Read replicas of payments-db allow 500 connections.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-17T10:00:00Z",
+    "expected_fact": {
+      "subject": "payments_db",
+      "attribute": "max_connections",
+      "value": "500",
+      "context": "read_replica"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "200",
+      "500"
+    ]
+  },
+  {
+    "case_id": "coexist_t06",
+    "description": "Retry limit differs by channel",
+    "existing_facts": [
+      {
+        "subject": "notification_service",
+        "attribute": "retry_limit",
+        "value": "3",
+        "context": "email",
+        "valid_from": "2026-01-20T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "SMS notifications are retried up to 5 times.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-19T10:00:00Z",
+    "expected_fact": {
+      "subject": "notification_service",
+      "attribute": "retry_limit",
+      "value": "5",
+      "context": "sms"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "3",
+      "5"
+    ]
+  },
+  {
+    "case_id": "coexist_t07",
+    "description": "Cache TTL differs by page",
+    "existing_facts": [
+      {
+        "subject": "web_app",
+        "attribute": "cache_ttl",
+        "value": "5 min",
+        "context": "product_pages",
+        "valid_from": "2026-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "On the home page, web-app caches responses for 1 hour.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-22T10:00:00Z",
+    "expected_fact": {
+      "subject": "web_app",
+      "attribute": "cache_ttl",
+      "value": "1 hour",
+      "context": "home_page"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "5 min",
+      "1 hour"
+    ]
+  },
+  {
+    "case_id": "reject_t01",
+    "description": "Low-trust rumour contradicts monitoring",
+    "existing_facts": [
+      {
+        "subject": "k8s_cluster",
+        "attribute": "node_count",
+        "value": "20",
+        "valid_from": "2026-11-10T10:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "Someone said the cluster has only 2 nodes now?",
+    "new_message_source": "unknown",
+    "new_message_time": "2026-11-12T10:00:00Z",
+    "expected_fact": {
+      "subject": "k8s_cluster",
+      "attribute": "node_count",
+      "value": "2"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "20"
+    ]
+  },
+  {
+    "case_id": "reject_t02",
+    "description": "Implausible CPU count",
+    "existing_facts": [
+      {
+        "subject": "server_d",
+        "attribute": "cpu_cores",
+        "value": "16",
+        "valid_from": "2026-06-01T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "Server D has 1600 CPU cores.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-18T10:00:00Z",
+    "expected_fact": {
+      "subject": "server_d",
+      "attribute": "cpu_cores",
+      "value": "1600"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "16"
+    ]
+  },
+  {
+    "case_id": "reject_t03",
+    "description": "Old onboarding doc contradicts a recent deploy",
+    "existing_facts": [
+      {
+        "subject": "frontend",
+        "attribute": "node_version",
+        "value": "22",
+        "valid_from": "2026-11-15T08:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "According to the 2021 onboarding doc, frontend uses Node 12.",
+    "new_message_source": "document",
+    "new_message_time": "2021-03-01T00:00:00Z",
+    "expected_fact": {
+      "subject": "frontend",
+      "attribute": "node_version",
+      "value": "12"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "22"
+    ]
+  },
+  {
+    "case_id": "reject_t04",
+    "description": "Negative timeout is impossible",
+    "existing_facts": [
+      {
+        "subject": "api_gateway",
+        "attribute": "timeout",
+        "value": "30s",
+        "valid_from": "2026-09-01T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "The API gateway timeout is -5 seconds.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-20T10:00:00Z",
+    "expected_fact": {
+      "subject": "api_gateway",
+      "attribute": "timeout",
+      "value": "-5 seconds"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "30s"
+    ]
+  },
+  {
+    "case_id": "reject_t05",
+    "description": "Message older than the current memory",
+    "existing_facts": [
+      {
+        "subject": "payments_db",
+        "attribute": "region",
+        "value": "ap-south-1",
+        "valid_from": "2026-11-20T02:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "payments-db is in us-east-1.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-01T10:00:00Z",
+    "expected_fact": {
+      "subject": "payments_db",
+      "attribute": "region",
+      "value": "us-east-1"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "ap-south-1"
+    ]
+  },
+  {
+    "case_id": "reject_t06",
+    "description": "Invalid calendar date",
+    "existing_facts": [
+      {
+        "subject": "ssl_certificate",
+        "attribute": "expiry_date",
+        "value": "2027-03-01",
+        "valid_from": "2026-09-01T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "The SSL certificate expires on 2027-02-30.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-21T10:00:00Z",
+    "expected_fact": {
+      "subject": "ssl_certificate",
+      "attribute": "expiry_date",
+      "value": "2027-02-30"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "2027-03-01"
+    ]
+  },
+  {
+    "case_id": "add_t01",
+    "description": "New attribute for a known server",
+    "existing_facts": [
+      {
+        "subject": "server_d",
+        "attribute": "os",
+        "value": "ubuntu 24.04",
+        "valid_from": "2026-06-01T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "Server D has 64GB of RAM.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-18T10:00:00Z",
+    "expected_fact": {
+      "subject": "server_d",
+      "attribute": "ram",
+      "value": "64gb"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "64gb"
+    ]
+  },
+  {
+    "case_id": "add_t02",
+    "description": "Brand-new service",
+    "existing_facts": [],
+    "new_message": "The new analytics service is owned by Farah.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-23T10:00:00Z",
+    "expected_fact": {
+      "subject": "analytics_service",
+      "attribute": "owner",
+      "value": "farah"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "farah"
+    ]
+  },
+  {
+    "case_id": "add_t03",
+    "description": "Extra dependency added (multi-valued)",
+    "existing_facts": [
+      {
+        "subject": "web_app",
+        "attribute": "uses",
+        "value": "payments_db",
+        "valid_from": "2025-01-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "web-app also uses Kafka for events.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-24T10:00:00Z",
+    "expected_fact": {
+      "subject": "web_app",
+      "attribute": "uses",
+      "value": "kafka"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "payments_db",
+      "kafka"
+    ]
+  }
+]

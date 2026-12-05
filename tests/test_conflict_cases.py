@@ -26,3 +26,14 @@ def test_each_decision_has_enough_csaes():
         assert counts[decision] >= 5, f"{decision.value}: only {counts[decision]} cases"
 
 
+
+TEST_FILE = Path(__file__).parent.parent / "data" / "test_cases.json"
+
+
+def test_test_set_is_valid_and_separate():
+    test_cases = [ConflictCase(**item) for item in json.loads(TEST_FILE.read_text())]
+    dev_ids = {c.case_id for c in load_cases()}
+    test_ids = {c.case_id for c in test_cases}
+    assert len(test_cases) == 30
+    assert len(test_ids) == 30
+    assert not (dev_ids & test_ids), "dev and test sets must not share cases"
