@@ -221,7 +221,29 @@ with st.sidebar:
 now = now_utc()
 current_facts = store.get_all_as_of(now)
 events = store.get_events(500)
-e2e = load_result("e2e_v1.json")
+e2e = load_result("e2e_v2.json") or load_result("e2e_v1.json")
+
+
+def combined_heldout(results):
+    """Test + stress cases together: the headline number reported in the README."""
+    if not results:
+        return None
+    rows = [r for name in ("test", "stress") if name in results for r in results[name]["cases"]]
+    if not rows:
+        return None
+    return {
+        "cases": len(rows),
+        "decision_accuracy_pct": round(100 * sum(r["decision_ok"] for r in rows) / len(rows), 1),
+        "state_accuracy_pct": round(100 * sum(r["state_ok"] for r in rows) / len(rows), 1),
+        "by_rules": sum(r["method"] == "rule" for r in rows),
+        "by_llm_judge": sum(r["method"] == "llm_judge" for r in rows),
+        "avg_latency_s": round(sum(r["latency_s"] for r in rows) / len(rows), 2),
+    }
+
+
+heldout = combined_heldout(e2e)
+heldout_pct = heldout["decision_accuracy_pct"] if heldout else None
+heldout_label = f"decision accuracy on {heldout['cases']} held-out cases" if heldout else "held-out accuracy"
 
 st.markdown("<div style='font-size:2.4rem;font-weight:700;line-height:1.2'>🧠 MemoryMesh</div>"
             "<div style='color:#9AA4B2;font-size:1.05rem;margin:0.3rem 0 1.2rem 0'>Memory that knows "
@@ -232,7 +254,7 @@ tiles = [
     (len(current_facts), "facts believed now"),
     (len({f.subject for f in current_facts}), "entities"),
     (len(events), "decisions logged"),
-    (f"{e2e['test']['summary']['decision_accuracy_pct']:.0f}%" if e2e else "–", "test-set decision accuracy"),
+    (f"{heldout_pct:.0f}%" if heldout_pct is not None else "–", heldout_label),
 ]
 for col, (value, label) in zip(st.columns(4), tiles):
     col.markdown(f"<div class='mm-tile'><div class='v'>{value}</div><div class='l'>{label}</div></div>",
@@ -389,12 +411,25 @@ with tab_eval:
     if e2e:
         st.markdown("#### End-to-end accuracy (extract → resolve → decide → graph)")
         rows = []
-        for name, label in [("dev", "Dev set (used to build the rules)"), ("test", "Held-out test set")]:
+        sets = [("dev", "Dev set (used to build the rules)"), ("test", "Held-out test set"),
+                ("stress", "Stress set (all 70)"), ("stress_normal", "  · stress: normal (40)"),
+                ("stress_hard", "  · stress: deliberately hard (30)")]
+        for name, label in sets:
+            if name not in e2e:
+                continue
             s = e2e[name]["summary"]
             rows.append({"set": label, "cases": s["cases"], "decision accuracy %": s["decision_accuracy_pct"],
                          "state accuracy %": s["state_accuracy_pct"], "by rules": s["by_rules"],
                          "by LLM judge": s["by_llm_judge"], "avg latency (s)": s["avg_latency_s"]})
+        if heldout and "stress" in e2e:
+            rows.append({"set": "All held-out (test + stress)", "cases": heldout["cases"],
+                         "decision accuracy %": heldout["decision_accuracy_pct"],
+                         "state accuracy %": heldout["state_accuracy_pct"], "by rules": heldout["by_rules"],
+                         "by LLM judge": heldout["by_llm_judge"], "avg latency (s)": heldout["avg_latency_s"]})
         st.dataframe(pd.DataFrame(rows), hide_index=True)
+        st.caption("State accuracy checks the memory itself after each decision, not only the decision label. "
+                   "The 30 hard stress cases were written to find the system's limits; see the README for the "
+                   "failure categories.")
 
     versions = []
     for v in ["v1", "v2", "v3", "v4"]:
@@ -407,6 +442,9 @@ with tab_eval:
         st.bar_chart(pd.DataFrame(versions).set_index("version"))
 
     if e2e:
-        st.markdown("#### Held-out test cases")
-        st.dataframe(pd.DataFrame(e2e["test"]["cases"])[
-            ["case_id", "expected", "got", "method", "decision_ok", "state_ok", "reason"]], hide_index=True)
+        for name, title in [("test", "Held-out test cases"), ("stress", "Stress test cases")]:
+            if name in e2e:
+                st.markdown(f"#### {title}")
+                st.dataframe(pd.DataFrame(e2e[name]["cases"])[
+                    ["case_id", "expected", "got", "method", "decision_ok", "state_ok", "reason"]],
+                    hide_index=True)

@@ -1,0 +1,1821 @@
+[
+  {
+    "case_id": "replace_s01",
+    "description": "Kernel update",
+    "existing_facts": [
+      {
+        "subject": "server_c",
+        "attribute": "kernel_version",
+        "value": "5.15",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "Server C kernel was updated to 6.8.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "server_c",
+      "attribute": "kernel_version",
+      "value": "6.8"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "6.8"
+    ]
+  },
+  {
+    "case_id": "replace_s02",
+    "description": "Service rewritten in another language",
+    "existing_facts": [
+      {
+        "subject": "search_service",
+        "attribute": "language",
+        "value": "java",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "The search service was rewritten in Go.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "search_service",
+      "attribute": "language",
+      "value": "go"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "go"
+    ]
+  },
+  {
+    "case_id": "replace_s03",
+    "description": "Backup retention changed",
+    "existing_facts": [
+      {
+        "subject": "payments_db",
+        "attribute": "backup_retention",
+        "value": "7 days",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "Backups of payments-db are now kept for 30 days.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "payments_db",
+      "attribute": "backup_retention",
+      "value": "30 days"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "30 days"
+    ]
+  },
+  {
+    "case_id": "replace_s04",
+    "description": "CI runner type changed",
+    "existing_facts": [
+      {
+        "subject": "ci_pipeline",
+        "attribute": "runner",
+        "value": "self-hosted",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "CI jobs now run on GitHub-hosted runners.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "ci_pipeline",
+      "attribute": "runner",
+      "value": "github-hosted"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "github-hosted"
+    ]
+  },
+  {
+    "case_id": "replace_s05",
+    "description": "New team lead",
+    "existing_facts": [
+      {
+        "subject": "team_security",
+        "attribute": "lead",
+        "value": "arjun",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "user",
+        "confidence": 0.75
+      }
+    ],
+    "new_message": "Kavya has taken over as the security team lead.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "team_security",
+      "attribute": "lead",
+      "value": "kavya"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "kavya"
+    ]
+  },
+  {
+    "case_id": "replace_s06",
+    "description": "TLS version raised",
+    "existing_facts": [
+      {
+        "subject": "api_gateway",
+        "attribute": "tls_version",
+        "value": "1.2",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "The API gateway now enforces TLS 1.3.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "api_gateway",
+      "attribute": "tls_version",
+      "value": "1.3"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "1.3"
+    ]
+  },
+  {
+    "case_id": "replace_s07",
+    "description": "Crash rate dropped",
+    "existing_facts": [
+      {
+        "subject": "mobile_app",
+        "attribute": "crash_rate",
+        "value": "2%",
+        "valid_from": "2026-10-01T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "The mobile app crash rate dropped to 0.5% this week.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "mobile_app",
+      "attribute": "crash_rate",
+      "value": "0.5%"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "0.5%"
+    ]
+  },
+  {
+    "case_id": "replace_s08",
+    "description": "Warehouse vendor migration",
+    "existing_facts": [
+      {
+        "subject": "data_warehouse",
+        "attribute": "vendor",
+        "value": "redshift",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "We migrated the data warehouse from Redshift to Snowflake.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "data_warehouse",
+      "attribute": "vendor",
+      "value": "snowflake"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "snowflake"
+    ]
+  },
+  {
+    "case_id": "modify_s01",
+    "description": "CPU model made exact",
+    "existing_facts": [
+      {
+        "subject": "server_c",
+        "attribute": "cpu",
+        "value": "intel xeon",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "Server C has an Intel Xeon Gold 6338 CPU.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "server_c",
+      "attribute": "cpu",
+      "value": "intel xeon gold 6338"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "intel xeon gold 6338"
+    ]
+  },
+  {
+    "case_id": "modify_s02",
+    "description": "Owner team gets location",
+    "existing_facts": [
+      {
+        "subject": "payments_db",
+        "attribute": "owner",
+        "value": "dba team",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "The DBA team in Bengaluru owns payments-db.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "payments_db",
+      "attribute": "owner",
+      "value": "dba team in bengaluru"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "dba team in bengaluru"
+    ]
+  },
+  {
+    "case_id": "modify_s03",
+    "description": "Software gets version",
+    "existing_facts": [
+      {
+        "subject": "api_gateway",
+        "attribute": "software",
+        "value": "nginx",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "The API gateway runs nginx 1.25.3.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "api_gateway",
+      "attribute": "software",
+      "value": "nginx 1.25.3"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "nginx 1.25.3"
+    ]
+  },
+  {
+    "case_id": "modify_s04",
+    "description": "Framework gets version",
+    "existing_facts": [
+      {
+        "subject": "web_app",
+        "attribute": "framework",
+        "value": "react",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "web-app is built with React 18.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "web_app",
+      "attribute": "framework",
+      "value": "react 18"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "react 18"
+    ]
+  },
+  {
+    "case_id": "modify_s05",
+    "description": "Backup destination gets bucket",
+    "existing_facts": [
+      {
+        "subject": "backup_job",
+        "attribute": "destination",
+        "value": "s3",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "The backup job writes to the S3 bucket shopkart-backups.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "backup_job",
+      "attribute": "destination",
+      "value": "s3 bucket shopkart-backups"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "s3 bucket shopkart-backups"
+    ]
+  },
+  {
+    "case_id": "modify_s06",
+    "description": "Monitoring tool gets companion",
+    "existing_facts": [
+      {
+        "subject": "monitoring_stack",
+        "attribute": "tool",
+        "value": "prometheus",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "We monitor with Prometheus and Grafana dashboards.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "monitoring_stack",
+      "attribute": "tool",
+      "value": "prometheus with grafana dashboards"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "prometheus with grafana dashboards"
+    ]
+  },
+  {
+    "case_id": "modify_s07",
+    "description": "VPN protocol gets port",
+    "existing_facts": [
+      {
+        "subject": "vpn_gateway",
+        "attribute": "protocol",
+        "value": "wireguard",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "The VPN gateway uses WireGuard on UDP port 51820.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "vpn_gateway",
+      "attribute": "protocol",
+      "value": "wireguard on udp port 51820"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "wireguard on udp port 51820"
+    ]
+  },
+  {
+    "case_id": "modify_s08",
+    "description": "Bot model gets size",
+    "existing_facts": [
+      {
+        "subject": "support_bot",
+        "attribute": "model",
+        "value": "gpt-oss",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "The support bot runs gpt-oss-120b.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "support_bot",
+      "attribute": "model",
+      "value": "gpt-oss-120b"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "gpt-oss-120b"
+    ]
+  },
+  {
+    "case_id": "coexist_s01",
+    "description": "Search timeout on mobile",
+    "existing_facts": [
+      {
+        "subject": "search_service",
+        "attribute": "timeout",
+        "value": "2s",
+        "context": "web",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "For the mobile app, search requests time out after 5 seconds.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "search_service",
+      "attribute": "timeout",
+      "value": "5 seconds",
+      "context": "mobile"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "2s",
+      "5 seconds"
+    ]
+  },
+  {
+    "case_id": "coexist_s02",
+    "description": "Backup schedule in staging",
+    "existing_facts": [
+      {
+        "subject": "payments_db",
+        "attribute": "backup_schedule",
+        "value": "daily",
+        "context": "production",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "In staging, payments-db is backed up weekly.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "payments_db",
+      "attribute": "backup_schedule",
+      "value": "weekly",
+      "context": "staging"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "daily",
+      "weekly"
+    ]
+  },
+  {
+    "case_id": "coexist_s03",
+    "description": "Feature flag per region",
+    "existing_facts": [
+      {
+        "subject": "web_app",
+        "attribute": "new_checkout",
+        "value": "enabled",
+        "context": "india",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "The new checkout is disabled for EU users of web-app.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "web_app",
+      "attribute": "new_checkout",
+      "value": "disabled",
+      "context": "eu"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "enabled",
+      "disabled"
+    ]
+  },
+  {
+    "case_id": "coexist_s04",
+    "description": "Rate limit for partners",
+    "existing_facts": [
+      {
+        "subject": "api_gateway",
+        "attribute": "rate_limit",
+        "value": "100 req/s",
+        "context": "internal",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "External partners are limited to 20 requests per second on the API gateway.",
+    "new_message_source": "document",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "api_gateway",
+      "attribute": "rate_limit",
+      "value": "20 requests per second",
+      "context": "external_partners"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "100 req/s",
+      "20 requests per second"
+    ]
+  },
+  {
+    "case_id": "coexist_s05",
+    "description": "Provider per channel",
+    "existing_facts": [
+      {
+        "subject": "notification_service",
+        "attribute": "provider",
+        "value": "twilio",
+        "context": "sms",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "Email notifications are sent through Amazon SES.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "notification_service",
+      "attribute": "provider",
+      "value": "amazon ses",
+      "context": "email"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "twilio",
+      "amazon ses"
+    ]
+  },
+  {
+    "case_id": "coexist_s06",
+    "description": "Node count per environment",
+    "existing_facts": [
+      {
+        "subject": "k8s_cluster",
+        "attribute": "node_count",
+        "value": "3",
+        "context": "staging",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "The production Kubernetes cluster has 40 nodes.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "k8s_cluster",
+      "attribute": "node_count",
+      "value": "40",
+      "context": "production"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "3",
+      "40"
+    ]
+  },
+  {
+    "case_id": "coexist_s07",
+    "description": "Session timeout on admin portal",
+    "existing_facts": [
+      {
+        "subject": "auth_service",
+        "attribute": "session_timeout",
+        "value": "30 min",
+        "context": "web",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "On the admin portal, auth-service sessions time out after 10 minutes.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "auth_service",
+      "attribute": "session_timeout",
+      "value": "10 minutes",
+      "context": "admin_portal"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "30 min",
+      "10 minutes"
+    ]
+  },
+  {
+    "case_id": "coexist_s08",
+    "description": "Fraud threshold for net banking",
+    "existing_facts": [
+      {
+        "subject": "fraud_model",
+        "attribute": "threshold",
+        "value": "0.8",
+        "context": "card",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "For net banking payments, the fraud threshold is 0.75.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "fraud_model",
+      "attribute": "threshold",
+      "value": "0.75",
+      "context": "net_banking"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "0.8",
+      "0.75"
+    ]
+  },
+  {
+    "case_id": "reject_s01",
+    "description": "Unsure rumour vs monitoring",
+    "existing_facts": [
+      {
+        "subject": "server_c",
+        "attribute": "kernel_version",
+        "value": "6.8",
+        "valid_from": "2026-11-01T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "Maybe server C is still on kernel 4.x?",
+    "new_message_source": "unknown",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "server_c",
+      "attribute": "kernel_version",
+      "value": "4.x"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "6.8"
+    ]
+  },
+  {
+    "case_id": "reject_s02",
+    "description": "Implausible connection count",
+    "existing_facts": [
+      {
+        "subject": "payments_db",
+        "attribute": "max_connections",
+        "value": "500",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "payments-db allows 5 million connections.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "payments_db",
+      "attribute": "max_connections",
+      "value": "5 million"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "500"
+    ]
+  },
+  {
+    "case_id": "reject_s03",
+    "description": "Very old security doc",
+    "existing_facts": [
+      {
+        "subject": "api_gateway",
+        "attribute": "tls_version",
+        "value": "1.3",
+        "valid_from": "2026-11-20T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "Per the 2019 security doc, the API gateway uses TLS 1.0.",
+    "new_message_source": "document",
+    "new_message_time": "2019-05-01T00:00:00Z",
+    "expected_fact": {
+      "subject": "api_gateway",
+      "attribute": "tls_version",
+      "value": "1.0"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "1.3"
+    ]
+  },
+  {
+    "case_id": "reject_s04",
+    "description": "Chat rumour",
+    "existing_facts": [
+      {
+        "subject": "mobile_app",
+        "attribute": "min_android_version",
+        "value": "10",
+        "valid_from": "2026-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "someone in chat says the mobile app's minimum android version is 2",
+    "new_message_source": "unknown",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "mobile_app",
+      "attribute": "min_android_version",
+      "value": "2"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "10"
+    ]
+  },
+  {
+    "case_id": "reject_s05",
+    "description": "Negative node count",
+    "existing_facts": [
+      {
+        "subject": "k8s_cluster",
+        "attribute": "node_count",
+        "value": "40",
+        "valid_from": "2026-11-20T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "The k8s cluster has -3 nodes.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "k8s_cluster",
+      "attribute": "node_count",
+      "value": "-3"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "40"
+    ]
+  },
+  {
+    "case_id": "reject_s06",
+    "description": "SLA above 100%",
+    "existing_facts": [
+      {
+        "subject": "web_app",
+        "attribute": "uptime_sla",
+        "value": "99.9%",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "web-app's uptime SLA is 140%.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "web_app",
+      "attribute": "uptime_sla",
+      "value": "140%"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "99.9%"
+    ]
+  },
+  {
+    "case_id": "reject_s07",
+    "description": "Message older than memory",
+    "existing_facts": [
+      {
+        "subject": "team_platform",
+        "attribute": "oncall_primary",
+        "value": "neha",
+        "valid_from": "2026-12-01T09:00:00Z",
+        "source": "user",
+        "confidence": 0.75
+      }
+    ],
+    "new_message": "Rohan is the primary on-call for the platform team.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-20T09:00:00Z",
+    "expected_fact": {
+      "subject": "team_platform",
+      "attribute": "oncall_primary",
+      "value": "rohan"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "neha"
+    ]
+  },
+  {
+    "case_id": "reject_s08",
+    "description": "Nonsense value",
+    "existing_facts": [
+      {
+        "subject": "redis_cache",
+        "attribute": "eviction_policy",
+        "value": "allkeys-lru",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "The redis-cache eviction policy is banana.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "redis_cache",
+      "attribute": "eviction_policy",
+      "value": "banana"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "allkeys-lru"
+    ]
+  },
+  {
+    "case_id": "add_s01",
+    "description": "New attribute for known server",
+    "existing_facts": [
+      {
+        "subject": "server_c",
+        "attribute": "kernel_version",
+        "value": "6.8",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "Server C has 128GB of RAM.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "server_c",
+      "attribute": "ram",
+      "value": "128gb"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "128gb"
+    ]
+  },
+  {
+    "case_id": "add_s02",
+    "description": "Brand-new service owner",
+    "existing_facts": [],
+    "new_message": "The recommendation service is owned by Ishaan.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "recommendation_service",
+      "attribute": "owner",
+      "value": "ishaan"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "ishaan"
+    ]
+  },
+  {
+    "case_id": "add_s03",
+    "description": "Brand-new dashboard tool",
+    "existing_facts": [],
+    "new_message": "The analytics dashboard is built with Metabase.",
+    "new_message_source": "document",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "analytics_dashboard",
+      "attribute": "tool",
+      "value": "metabase"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "metabase"
+    ]
+  },
+  {
+    "case_id": "add_s04",
+    "description": "Extra dependency",
+    "existing_facts": [
+      {
+        "subject": "web_app",
+        "attribute": "uses",
+        "value": "payments_db",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "web-app also uses Elasticsearch for search.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "web_app",
+      "attribute": "uses",
+      "value": "elasticsearch"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "payments_db",
+      "elasticsearch"
+    ]
+  },
+  {
+    "case_id": "add_s05",
+    "description": "New attribute for known database",
+    "existing_facts": [
+      {
+        "subject": "payments_db",
+        "attribute": "postgres_version",
+        "value": "16",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "payments-db runs in the ap-south-1 region.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "payments_db",
+      "attribute": "region",
+      "value": "ap-south-1"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "ap-south-1"
+    ]
+  },
+  {
+    "case_id": "add_s06",
+    "description": "New service placed on a server",
+    "existing_facts": [],
+    "new_message": "The new inventory service runs on server D.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "inventory_service",
+      "attribute": "runs_on",
+      "value": "server_d"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "server_d"
+    ]
+  },
+  {
+    "case_id": "add_s07",
+    "description": "Language of a known service",
+    "existing_facts": [
+      {
+        "subject": "auth_service",
+        "attribute": "owner",
+        "value": "rahul",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "user",
+        "confidence": 0.75
+      }
+    ],
+    "new_message": "auth-service is written in Rust.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "auth_service",
+      "attribute": "language",
+      "value": "rust"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "rust"
+    ]
+  },
+  {
+    "case_id": "add_s08",
+    "description": "Brand-new team channel",
+    "existing_facts": [],
+    "new_message": "The payments team's Slack channel is #payments-eng.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "team_payments",
+      "attribute": "slack_channel",
+      "value": "#payments-eng"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "#payments-eng"
+    ]
+  },
+  {
+    "case_id": "replace_h01",
+    "description": "HARD multi-fact: location + version",
+    "existing_facts": [
+      {
+        "subject": "server_a",
+        "attribute": "python_version",
+        "value": "3.10",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "Server A moved to the Pune data center and now runs Python 3.13.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "server_a",
+      "attribute": "python_version",
+      "value": "3.13"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "3.13"
+    ]
+  },
+  {
+    "case_id": "add_h02",
+    "description": "HARD multi-fact: two new attributes",
+    "existing_facts": [
+      {
+        "subject": "server_b",
+        "attribute": "python_version",
+        "value": "3.11",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "Server B got 64GB RAM and Ubuntu 24.04.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "server_b",
+      "attribute": "ram",
+      "value": "64gb"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "64gb"
+    ]
+  },
+  {
+    "case_id": "coexist_h03",
+    "description": "HARD multi-fact: context + extra attribute",
+    "existing_facts": [
+      {
+        "subject": "checkout_service",
+        "attribute": "timeout",
+        "value": "10s",
+        "context": "web",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "On mobile, the checkout service timeout is 20s and it retries 3 times.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "checkout_service",
+      "attribute": "timeout",
+      "value": "20s",
+      "context": "mobile"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "10s",
+      "20s"
+    ]
+  },
+  {
+    "case_id": "reject_h04",
+    "description": "HARD multi-fact: one implausible value",
+    "existing_facts": [
+      {
+        "subject": "payments_db",
+        "attribute": "max_connections",
+        "value": "500",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "payments-db allows 9 billion connections and runs PostgreSQL 16.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "payments_db",
+      "attribute": "max_connections",
+      "value": "9 billion"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "500"
+    ]
+  },
+  {
+    "case_id": "modify_h05",
+    "description": "HARD multi-fact: refinement + rack",
+    "existing_facts": [
+      {
+        "subject": "server_d",
+        "attribute": "os",
+        "value": "ubuntu",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "Server D runs Ubuntu 24.04 LTS and sits in rack 12.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "server_d",
+      "attribute": "os",
+      "value": "ubuntu 24.04 lts"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "ubuntu 24.04 lts"
+    ]
+  },
+  {
+    "case_id": "replace_h06",
+    "description": "HARD multi-fact: tool switch + build time",
+    "existing_facts": [
+      {
+        "subject": "ci_pipeline",
+        "attribute": "tool",
+        "value": "jenkins",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "We dropped Jenkins for GitLab CI and builds now take 6 minutes.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "ci_pipeline",
+      "attribute": "tool",
+      "value": "gitlab ci"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "gitlab ci"
+    ]
+  },
+  {
+    "case_id": "coexist_h07",
+    "description": "HARD implicit subject: login tokens",
+    "existing_facts": [
+      {
+        "subject": "auth_service",
+        "attribute": "token_expiry",
+        "value": "15 min",
+        "context": "web",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "Login tokens on the smart TV app last 7 days.",
+    "new_message_source": "document",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "auth_service",
+      "attribute": "token_expiry",
+      "value": "7 days",
+      "context": "smart_tv"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "15 min",
+      "7 days"
+    ]
+  },
+  {
+    "case_id": "replace_h08",
+    "description": "HARD implicit subject: 'the payments database'",
+    "existing_facts": [
+      {
+        "subject": "payments_db",
+        "attribute": "postgres_version",
+        "value": "14",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "The payments database was upgraded to Postgres 17.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "payments_db",
+      "attribute": "postgres_version",
+      "value": "17"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "17"
+    ]
+  },
+  {
+    "case_id": "replace_h09",
+    "description": "HARD implicit subject: 'platform'",
+    "existing_facts": [
+      {
+        "subject": "team_platform",
+        "attribute": "oncall_primary",
+        "value": "neha",
+        "valid_from": "2026-11-28T09:00:00Z",
+        "source": "user",
+        "confidence": 0.75
+      }
+    ],
+    "new_message": "This week's primary on-call for platform is Vikram.",
+    "new_message_source": "user",
+    "new_message_time": "2026-12-03T09:00:00Z",
+    "expected_fact": {
+      "subject": "team_platform",
+      "attribute": "oncall_primary",
+      "value": "vikram"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "vikram"
+    ]
+  },
+  {
+    "case_id": "modify_h10",
+    "description": "HARD implicit subject: 'the cache'",
+    "existing_facts": [
+      {
+        "subject": "redis_cache",
+        "attribute": "eviction_policy",
+        "value": "lru",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "The cache evicts keys with the allkeys-lru policy.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "redis_cache",
+      "attribute": "eviction_policy",
+      "value": "allkeys-lru"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "allkeys-lru"
+    ]
+  },
+  {
+    "case_id": "reject_h11",
+    "description": "HARD implicit subject: 'the website'",
+    "existing_facts": [
+      {
+        "subject": "web_app",
+        "attribute": "runs_on",
+        "value": "server_b",
+        "valid_from": "2026-11-20T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "The website still runs on server A, I believe.",
+    "new_message_source": "unknown",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "web_app",
+      "attribute": "runs_on",
+      "value": "server_a"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "server_b"
+    ]
+  },
+  {
+    "case_id": "add_h12",
+    "description": "HARD implicit subject: 'the cert'",
+    "existing_facts": [
+      {
+        "subject": "ssl_certificate",
+        "attribute": "expiry_date",
+        "value": "2027-03-01",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "The cert was issued by Let's Encrypt.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "ssl_certificate",
+      "attribute": "issuer",
+      "value": "let's encrypt"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "let's encrypt"
+    ]
+  },
+  {
+    "case_id": "replace_h13",
+    "description": "HARD typos",
+    "existing_facts": [
+      {
+        "subject": "server_a",
+        "attribute": "python_version",
+        "value": "3.10",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "srvr-a upgrded to py 3.13",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "server_a",
+      "attribute": "python_version",
+      "value": "3.13"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "3.13"
+    ]
+  },
+  {
+    "case_id": "add_h14",
+    "description": "HARD informal: '4 events'",
+    "existing_facts": [
+      {
+        "subject": "web_app",
+        "attribute": "uses",
+        "value": "payments_db",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "webapp now uses kafka 4 events",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "web_app",
+      "attribute": "uses",
+      "value": "kafka"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "payments_db",
+      "kafka"
+    ]
+  },
+  {
+    "case_id": "reject_h15",
+    "description": "HARD informal rumour",
+    "existing_facts": [
+      {
+        "subject": "payments_db",
+        "attribute": "postgres_version",
+        "value": "16",
+        "valid_from": "2026-11-20T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "pmts db is on postgres 9 i think??",
+    "new_message_source": "unknown",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "payments_db",
+      "attribute": "postgres_version",
+      "value": "9"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "16"
+    ]
+  },
+  {
+    "case_id": "modify_h16",
+    "description": "HARD shorthand",
+    "existing_facts": [
+      {
+        "subject": "auth_service",
+        "attribute": "owner",
+        "value": "rahul",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "user",
+        "confidence": 0.75
+      }
+    ],
+    "new_message": "auth svc owner = Rahul Sharma",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "auth_service",
+      "attribute": "owner",
+      "value": "rahul sharma"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "rahul sharma"
+    ]
+  },
+  {
+    "case_id": "coexist_h17",
+    "description": "HARD abbreviation 'gw'",
+    "existing_facts": [
+      {
+        "subject": "api_gateway",
+        "attribute": "timeout",
+        "value": "30s",
+        "context": "default",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "gw timeout for uploads = 2 min",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "api_gateway",
+      "attribute": "timeout",
+      "value": "2 min",
+      "context": "uploads"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "30s",
+      "2 min"
+    ]
+  },
+  {
+    "case_id": "replace_h18",
+    "description": "HARD slang",
+    "existing_facts": [
+      {
+        "subject": "ci_pipeline",
+        "attribute": "tool",
+        "value": "github actions",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "user",
+        "confidence": 0.75
+      }
+    ],
+    "new_message": "ci moved to circleci lol",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "ci_pipeline",
+      "attribute": "tool",
+      "value": "circleci"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "circleci"
+    ]
+  },
+  {
+    "case_id": "replace_h19",
+    "description": "HARD boundary: 20.1 -> 20.11 is a new version, not more detail",
+    "existing_facts": [
+      {
+        "subject": "frontend",
+        "attribute": "node_version",
+        "value": "20.1",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "frontend was upgraded to Node 20.11.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "frontend",
+      "attribute": "node_version",
+      "value": "20.11"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "20.11"
+    ]
+  },
+  {
+    "case_id": "replace_h20",
+    "description": "HARD boundary: 6.1 -> 6.10",
+    "existing_facts": [
+      {
+        "subject": "server_c",
+        "attribute": "kernel_version",
+        "value": "6.1",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "Server C kernel is now 6.10.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "server_c",
+      "attribute": "kernel_version",
+      "value": "6.10"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "6.10"
+    ]
+  },
+  {
+    "case_id": "modify_h21",
+    "description": "HARD boundary: short old value refined (m5 -> m5.2xlarge)",
+    "existing_facts": [
+      {
+        "subject": "k8s_cluster",
+        "attribute": "node_type",
+        "value": "m5",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "Cluster nodes are m5.2xlarge instances.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "k8s_cluster",
+      "attribute": "node_type",
+      "value": "m5.2xlarge"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "m5.2xlarge"
+    ]
+  },
+  {
+    "case_id": "replace_h22",
+    "description": "HARD boundary: old name appears in message but role moved",
+    "existing_facts": [
+      {
+        "subject": "team_security",
+        "attribute": "lead",
+        "value": "kavya",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "user",
+        "confidence": 0.75
+      }
+    ],
+    "new_message": "Kavya Menon handed the security lead role to Aditya.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "team_security",
+      "attribute": "lead",
+      "value": "aditya"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "aditya"
+    ]
+  },
+  {
+    "case_id": "modify_h23",
+    "description": "HARD boundary: region gets zone suffix",
+    "existing_facts": [
+      {
+        "subject": "payments_db",
+        "attribute": "region",
+        "value": "ap-south",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "payments-db is in ap-south-1.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "payments_db",
+      "attribute": "region",
+      "value": "ap-south-1"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "ap-south-1"
+    ]
+  },
+  {
+    "case_id": "replace_h24",
+    "description": "HARD boundary: similar domain, different value",
+    "existing_facts": [
+      {
+        "subject": "web_app",
+        "attribute": "domain",
+        "value": "shop.example.com",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "web-app moved to shop.example.in.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "web_app",
+      "attribute": "domain",
+      "value": "shop.example.in"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "shop.example.in"
+    ]
+  },
+  {
+    "case_id": "reject_h25",
+    "description": "HARD same trust, invalid port 0",
+    "existing_facts": [
+      {
+        "subject": "api_gateway",
+        "attribute": "port",
+        "value": "443",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "The API gateway now listens on port 0.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "api_gateway",
+      "attribute": "port",
+      "value": "0"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "443"
+    ]
+  },
+  {
+    "case_id": "reject_h26",
+    "description": "HARD same trust, implausible disk size",
+    "existing_facts": [
+      {
+        "subject": "server_d",
+        "attribute": "disk",
+        "value": "500gb",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "Server D's disk is 500PB.",
+    "new_message_source": "monitoring",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "server_d",
+      "attribute": "disk",
+      "value": "500pb"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "500gb"
+    ]
+  },
+  {
+    "case_id": "replace_h27",
+    "description": "HARD slightly more trusted, plausible upgrade",
+    "existing_facts": [
+      {
+        "subject": "mobile_app",
+        "attribute": "version",
+        "value": "4.2",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "document",
+        "confidence": 0.6
+      }
+    ],
+    "new_message": "Mobile app 4.3 is now live in the Play Store.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "mobile_app",
+      "attribute": "version",
+      "value": "4.3"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "4.3"
+    ]
+  },
+  {
+    "case_id": "reject_h28",
+    "description": "HARD non-existent version",
+    "existing_facts": [
+      {
+        "subject": "payments_db",
+        "attribute": "postgres_version",
+        "value": "16",
+        "valid_from": "2026-11-20T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "payments-db runs PostgreSQL 99.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "payments_db",
+      "attribute": "postgres_version",
+      "value": "99"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "16"
+    ]
+  },
+  {
+    "case_id": "replace_h29",
+    "description": "HARD less trusted but plausible change",
+    "existing_facts": [
+      {
+        "subject": "redis_cache",
+        "attribute": "max_memory",
+        "value": "8gb",
+        "valid_from": "2025-06-01T00:00:00Z",
+        "source": "deploy_log",
+        "confidence": 0.95
+      }
+    ],
+    "new_message": "redis-cache maxmemory was raised to 16GB.",
+    "new_message_source": "user",
+    "new_message_time": "2026-11-25T10:00:00Z",
+    "expected_fact": {
+      "subject": "redis_cache",
+      "attribute": "max_memory",
+      "value": "16gb"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "16gb"
+    ]
+  },
+  {
+    "case_id": "reject_h30",
+    "description": "HARD implausible OS for a modern server",
+    "existing_facts": [
+      {
+        "subject": "server_a",
+        "attribute": "os",
+        "value": "ubuntu 22.04",
+        "valid_from": "2026-11-10T00:00:00Z",
+        "source": "monitoring",
+        "confidence": 0.9
+      }
+    ],
+    "new_message": "Server A runs Windows XP.",
+    "new_message_source": "document",
+    "new_message_time": "2026-11-15T00:00:00Z",
+    "expected_fact": {
+      "subject": "server_a",
+      "attribute": "os",
+      "value": "windows xp"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "ubuntu 22.04"
+    ]
+  }
+]

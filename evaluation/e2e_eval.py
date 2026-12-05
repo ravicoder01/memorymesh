@@ -12,8 +12,9 @@ ROOT = Path(__file__).parent.parent
 DATASETS = {
     "dev": ROOT / "data" / "conflict_cases.json",
     "test": ROOT / "data" / "test_cases.json",
+    "stress": ROOT / "data" / "stress_cases.json",
 }
-RESULTS_FILE = ROOT / "evaluation" / "results" / "e2e_v1.json"
+RESULTS_FILE = ROOT / "evaluation" / "results" / "e2e_v2.json"
 
 
 def norm(text) -> str:
@@ -102,6 +103,12 @@ def main():
                 print(f"        why: {row['reason']}")
                 print(f"        current: {row['current_values']}")
         results[name] = {"summary": summarize(rows), "cases": rows}
+        if name == "stress":
+            # Report the deliberately hard half on its own, so it can't hide inside the average
+            hard = [r for r in rows if "_h" in r["case_id"]]
+            normal = [r for r in rows if "_h" not in r["case_id"]]
+            results["stress_normal"] = {"summary": summarize(normal), "cases": normal}
+            results["stress_hard"] = {"summary": summarize(hard), "cases": hard}
 
     print("\n===== Summary =====")
     for name, data in results.items():

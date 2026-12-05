@@ -37,3 +37,16 @@ def test_test_set_is_valid_and_separate():
     assert len(test_cases) == 30
     assert len(test_ids) == 30
     assert not (dev_ids & test_ids), "dev and test sets must not share cases"
+
+
+STRESS_FILE = Path(__file__).parent.parent / "data" / "stress_cases.json"
+
+
+def test_stress_set_is_valid_and_separate():
+    stress = [ConflictCase(**item) for item in json.loads(STRESS_FILE.read_text())]
+    other_ids = {c.case_id for c in load_cases()} | {
+        item["case_id"] for item in json.loads(TEST_FILE.read_text())}
+    stress_ids = {c.case_id for c in stress}
+    assert len(stress) == 70
+    assert len(stress_ids) == 70
+    assert not (stress_ids & other_ids), "stress cases must be new"
