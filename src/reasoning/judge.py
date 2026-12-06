@@ -1,4 +1,4 @@
-from typing import Literal
+from typing import Literal, Optional
 
 from pydantic import BaseModel, ValidationError
 
@@ -38,13 +38,16 @@ def describe(fact: Fact) -> str:
             f"(source: {fact.source.value}, trust {fact.confidence}, since {fact.valid_from.date()})")
 
 
-def judge(new: Fact, existing: list[Fact], max_retries: int = 2) -> DecisionResult:
+def judge(new: Fact, existing: list[Fact], warning: Optional[str] = None,
+          max_retries: int = 2) -> DecisionResult:
     """Ask the LLM to decide when the rules can't. Falls back to REJECT if it fails."""
     affected = [f for f in existing if f.context == new.context]
     user_prompt = (
         "Existing:\n" + "\n".join(describe(f) for f in affected)
         + f"\nNew: {describe(new)}"
     )
+    if warning:
+        user_prompt += f"\nSanity check warning: {warning}"
 
     for _ in range(max_retries + 1):
         try:

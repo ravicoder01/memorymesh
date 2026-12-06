@@ -1,4 +1,5 @@
 from src.reasoning.judge import judge
+from src.reasoning.plausibility import check_plausibility
 from src.reasoning.rules import DecisionResult, decide_by_rules, norm
 from src.schema import Fact
 
@@ -15,4 +16,4 @@ def decide(new: Fact, existing: list[Fact]) -> DecisionResult:
     result = decide_by_rules(new, existing)
     if result is not None:
         return result
-    return judge(new, existing)
+    return judge(new, existing, warning=check_plausibility(new.attribute, new.value))

@@ -50,3 +50,19 @@ def test_stress_set_is_valid_and_separate():
     assert len(stress) == 70
     assert len(stress_ids) == 70
     assert not (stress_ids & other_ids), "stress cases must be new"
+
+
+FRESH_FILE = Path(__file__).parent.parent / "data" / "fresh_cases.json"
+
+
+def test_fresh_set_is_valid_and_separate():
+    fresh = [ConflictCase(**item) for item in json.loads(FRESH_FILE.read_text())]
+    other_ids = {c.case_id for c in load_cases()} | {
+        item["case_id"] for path in (TEST_FILE, STRESS_FILE)
+        for item in json.loads(path.read_text())}
+    fresh_ids = {c.case_id for c in fresh}
+    assert len(fresh) == 50
+    assert len(fresh_ids) == 50
+    assert not (fresh_ids & other_ids), "fresh cases must be new"
+    counts = Counter(c.expected_decision for c in fresh)
+    assert all(counts[d] == 10 for d in Decision)

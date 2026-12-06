@@ -1,0 +1,1268 @@
+[
+ {
+  "case_id": "replace_f01",
+  "description": "Mail server moved",
+  "existing_facts": [
+   {
+    "subject": "mail_server",
+    "attribute": "runs_on",
+    "value": "server_e",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "deploy_log",
+    "confidence": 0.95
+   }
+  ],
+  "new_message": "The mail server was moved to server F.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "mail_server",
+   "attribute": "runs_on",
+   "value": "server_f"
+  },
+  "expected_decision": "replace",
+  "expected_current_values": [
+   "server_f"
+  ]
+ },
+ {
+  "case_id": "replace_f02",
+  "description": "Valid new port (plausibility must not block it)",
+  "existing_facts": [
+   {
+    "subject": "admin_api",
+    "attribute": "port",
+    "value": "8080",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "deploy_log",
+    "confidence": 0.95
+   }
+  ],
+  "new_message": "The admin API now listens on port 8443.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "admin_api",
+   "attribute": "port",
+   "value": "8443"
+  },
+  "expected_decision": "replace",
+  "expected_current_values": [
+   "8443"
+  ]
+ },
+ {
+  "case_id": "replace_f03",
+  "description": "Owner changed",
+  "existing_facts": [
+   {
+    "subject": "invoice_service",
+    "attribute": "owner",
+    "value": "payments team",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "The finance platform team owns the invoice service now.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "invoice_service",
+   "attribute": "owner",
+   "value": "finance platform team"
+  },
+  "expected_decision": "replace",
+  "expected_current_values": [
+   "finance platform team"
+  ]
+ },
+ {
+  "case_id": "replace_f04",
+  "description": "CI tool switch",
+  "existing_facts": [
+   {
+    "subject": "android_app",
+    "attribute": "ci_tool",
+    "value": "bitrise",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "The Android app builds moved from Bitrise to GitHub Actions.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "android_app",
+   "attribute": "ci_tool",
+   "value": "github actions"
+  },
+  "expected_decision": "replace",
+  "expected_current_values": [
+   "github actions"
+  ]
+ },
+ {
+  "case_id": "replace_f05",
+  "description": "Replica count change",
+  "existing_facts": [
+   {
+    "subject": "orders_db",
+    "attribute": "replicas",
+    "value": "2",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "deploy_log",
+    "confidence": 0.95
+   }
+  ],
+  "new_message": "The orders database now runs with 4 replicas.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "orders_db",
+   "attribute": "replicas",
+   "value": "4"
+  },
+  "expected_decision": "replace",
+  "expected_current_values": [
+   "4"
+  ]
+ },
+ {
+  "case_id": "replace_f06",
+  "description": "DNS provider switch",
+  "existing_facts": [
+   {
+    "subject": "company_domain",
+    "attribute": "dns_provider",
+    "value": "godaddy",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "Our domain DNS is now managed by Cloudflare.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "company_domain",
+   "attribute": "dns_provider",
+   "value": "cloudflare"
+  },
+  "expected_decision": "replace",
+  "expected_current_values": [
+   "cloudflare"
+  ]
+ },
+ {
+  "case_id": "replace_f07",
+  "description": "Memory size upgrade",
+  "existing_facts": [
+   {
+    "subject": "cache_node",
+    "attribute": "memory",
+    "value": "16gb",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "monitoring",
+    "confidence": 0.9
+   }
+  ],
+  "new_message": "Cache node memory was upgraded to 64GB.",
+  "new_message_source": "monitoring",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "cache_node",
+   "attribute": "memory",
+   "value": "64gb"
+  },
+  "expected_decision": "replace",
+  "expected_current_values": [
+   "64gb"
+  ]
+ },
+ {
+  "case_id": "replace_fh08",
+  "description": "HARD version boundary (1.2 -> 1.22 is a new version)",
+  "existing_facts": [
+   {
+    "subject": "build_server",
+    "attribute": "go_version",
+    "value": "1.2",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "The build server now uses Go 1.22.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "build_server",
+   "attribute": "go_version",
+   "value": "1.22"
+  },
+  "expected_decision": "replace",
+  "expected_current_values": [
+   "1.22"
+  ]
+ },
+ {
+  "case_id": "replace_fh09",
+  "description": "HARD less trusted but plausible (goes to judge)",
+  "existing_facts": [
+   {
+    "subject": "k8s_cluster_eu",
+    "attribute": "monitoring_tool",
+    "value": "nagios",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "deploy_log",
+    "confidence": 0.95
+   }
+  ],
+  "new_message": "We replaced Nagios with Prometheus for the EU cluster.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "k8s_cluster_eu",
+   "attribute": "monitoring_tool",
+   "value": "prometheus"
+  },
+  "expected_decision": "replace",
+  "expected_current_values": [
+   "prometheus"
+  ]
+ },
+ {
+  "case_id": "replace_fh10",
+  "description": "HARD multi-fact message",
+  "existing_facts": [
+   {
+    "subject": "search_api",
+    "attribute": "runs_on",
+    "value": "server_g",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "deploy_log",
+    "confidence": 0.95
+   }
+  ],
+  "new_message": "The search API was moved to server H and its memory limit is now 32GB.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "search_api",
+   "attribute": "runs_on",
+   "value": "server_h"
+  },
+  "expected_decision": "replace",
+  "expected_current_values": [
+   "server_h"
+  ]
+ },
+ {
+  "case_id": "modify_f01",
+  "description": "Location detail",
+  "existing_facts": [
+   {
+    "subject": "backup_server",
+    "attribute": "location",
+    "value": "pune",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "The backup server is in Pune, Hinjewadi data center.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "backup_server",
+   "attribute": "location",
+   "value": "pune, hinjewadi data center"
+  },
+  "expected_decision": "modify",
+  "expected_current_values": [
+   "pune, hinjewadi data center"
+  ]
+ },
+ {
+  "case_id": "modify_f02",
+  "description": "Schedule detail",
+  "existing_facts": [
+   {
+    "subject": "log_rotation",
+    "attribute": "schedule",
+    "value": "weekly",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "Log rotation runs weekly on Sunday at 03:00.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "log_rotation",
+   "attribute": "schedule",
+   "value": "weekly on sunday at 03:00"
+  },
+  "expected_decision": "modify",
+  "expected_current_values": [
+   "weekly on sunday at 03:00"
+  ]
+ },
+ {
+  "case_id": "modify_f03",
+  "description": "Hostname detail",
+  "existing_facts": [
+   {
+    "subject": "orders_db",
+    "attribute": "hostname",
+    "value": "db-2",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "The orders database hostname is db-2.prod.internal.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "orders_db",
+   "attribute": "hostname",
+   "value": "db-2.prod.internal"
+  },
+  "expected_decision": "modify",
+  "expected_current_values": [
+   "db-2.prod.internal"
+  ]
+ },
+ {
+  "case_id": "modify_f04",
+  "description": "Patch version added",
+  "existing_facts": [
+   {
+    "subject": "etl_service",
+    "attribute": "python_version",
+    "value": "3.11",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "The ETL service runs Python 3.11.9.",
+  "new_message_source": "monitoring",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "etl_service",
+   "attribute": "python_version",
+   "value": "3.11.9"
+  },
+  "expected_decision": "modify",
+  "expected_current_values": [
+   "3.11.9"
+  ]
+ },
+ {
+  "case_id": "modify_f05",
+  "description": "OS version added",
+  "existing_facts": [
+   {
+    "subject": "jump_host",
+    "attribute": "os",
+    "value": "ubuntu",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "The jump host runs Ubuntu 22.04.",
+  "new_message_source": "monitoring",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "jump_host",
+   "attribute": "os",
+   "value": "ubuntu 22.04"
+  },
+  "expected_decision": "modify",
+  "expected_current_values": [
+   "ubuntu 22.04"
+  ]
+ },
+ {
+  "case_id": "modify_f06",
+  "description": "Disk type added",
+  "existing_facts": [
+   {
+    "subject": "media_server",
+    "attribute": "disk",
+    "value": "2tb",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "The media server has a 2TB NVMe SSD.",
+  "new_message_source": "monitoring",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "media_server",
+   "attribute": "disk",
+   "value": "2tb nvme ssd"
+  },
+  "expected_decision": "modify",
+  "expected_current_values": [
+   "2tb nvme ssd"
+  ]
+ },
+ {
+  "case_id": "modify_f07",
+  "description": "Instance size added",
+  "existing_facts": [
+   {
+    "subject": "worker_pool",
+    "attribute": "instance_type",
+    "value": "r6g",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "The worker pool uses r6g.large instances.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "worker_pool",
+   "attribute": "instance_type",
+   "value": "r6g.large"
+  },
+  "expected_decision": "modify",
+  "expected_current_values": [
+   "r6g.large"
+  ]
+ },
+ {
+  "case_id": "modify_fh08",
+  "description": "HARD region code detail",
+  "existing_facts": [
+   {
+    "subject": "object_storage",
+    "attribute": "region",
+    "value": "ap-south",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "Object storage is in region ap-south-1.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "object_storage",
+   "attribute": "region",
+   "value": "ap-south-1"
+  },
+  "expected_decision": "modify",
+  "expected_current_values": [
+   "ap-south-1"
+  ]
+ },
+ {
+  "case_id": "modify_fh09",
+  "description": "HARD less trusted source adds detail",
+  "existing_facts": [
+   {
+    "subject": "reports_db",
+    "attribute": "engine",
+    "value": "postgres",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "deploy_log",
+    "confidence": 0.95
+   }
+  ],
+  "new_message": "The reports database is Postgres 16.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "reports_db",
+   "attribute": "engine",
+   "value": "postgres 16"
+  },
+  "expected_decision": "modify",
+  "expected_current_values": [
+   "postgres 16"
+  ]
+ },
+ {
+  "case_id": "modify_fh10",
+  "description": "HARD indirect wording",
+  "existing_facts": [
+   {
+    "subject": "payment_queue",
+    "attribute": "broker",
+    "value": "rabbitmq",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "To be precise, the payment queue runs RabbitMQ 3.13, not just RabbitMQ.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "payment_queue",
+   "attribute": "broker",
+   "value": "rabbitmq 3.13"
+  },
+  "expected_decision": "modify",
+  "expected_current_values": [
+   "rabbitmq 3.13"
+  ]
+ },
+ {
+  "case_id": "coexist_f01",
+  "description": "Staging vs production",
+  "existing_facts": [
+   {
+    "subject": "analytics_api",
+    "attribute": "database",
+    "value": "db-prod-3",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "deploy_log",
+    "confidence": 0.95,
+    "context": "production"
+   }
+  ],
+  "new_message": "In staging, the analytics API uses db-stage-1.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "analytics_api",
+   "attribute": "database",
+   "value": "db-stage-1",
+   "context": "staging"
+  },
+  "expected_decision": "coexist",
+  "expected_current_values": [
+   "db-prod-3",
+   "db-stage-1"
+  ]
+ },
+ {
+  "case_id": "coexist_f02",
+  "description": "Domestic vs international",
+  "existing_facts": [
+   {
+    "subject": "payment_gateway",
+    "attribute": "provider",
+    "value": "razorpay",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6,
+    "context": "domestic"
+   }
+  ],
+  "new_message": "For international payments we use Stripe.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "payment_gateway",
+   "attribute": "provider",
+   "value": "stripe",
+   "context": "international"
+  },
+  "expected_decision": "coexist",
+  "expected_current_values": [
+   "razorpay",
+   "stripe"
+  ]
+ },
+ {
+  "case_id": "coexist_f03",
+  "description": "Images vs videos CDN",
+  "existing_facts": [
+   {
+    "subject": "media_cdn",
+    "attribute": "provider",
+    "value": "cloudfront",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6,
+    "context": "images"
+   }
+  ],
+  "new_message": "Videos are served through Akamai.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "media_cdn",
+   "attribute": "provider",
+   "value": "akamai",
+   "context": "videos"
+  },
+  "expected_decision": "coexist",
+  "expected_current_values": [
+   "cloudfront",
+   "akamai"
+  ]
+ },
+ {
+  "case_id": "coexist_f04",
+  "description": "Web vs mobile timeout",
+  "existing_facts": [
+   {
+    "subject": "login_api",
+    "attribute": "timeout",
+    "value": "30s",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6,
+    "context": "web"
+   }
+  ],
+  "new_message": "For mobile clients the login API timeout is 60s.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "login_api",
+   "attribute": "timeout",
+   "value": "60s",
+   "context": "mobile"
+  },
+  "expected_decision": "coexist",
+  "expected_current_values": [
+   "30s",
+   "60s"
+  ]
+ },
+ {
+  "case_id": "coexist_f05",
+  "description": "Primary vs DR region",
+  "existing_facts": [
+   {
+    "subject": "core_db",
+    "attribute": "region",
+    "value": "mumbai",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6,
+    "context": "primary"
+   }
+  ],
+  "new_message": "The disaster recovery copy of the core database is in Hyderabad.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "core_db",
+   "attribute": "region",
+   "value": "hyderabad",
+   "context": "disaster_recovery"
+  },
+  "expected_decision": "coexist",
+  "expected_current_values": [
+   "mumbai",
+   "hyderabad"
+  ]
+ },
+ {
+  "case_id": "coexist_f06",
+  "description": "Log level per environment",
+  "existing_facts": [
+   {
+    "subject": "checkout_api",
+    "attribute": "log_level",
+    "value": "info",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "deploy_log",
+    "confidence": 0.95,
+    "context": "production"
+   }
+  ],
+  "new_message": "Checkout API log level is debug in staging.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "checkout_api",
+   "attribute": "log_level",
+   "value": "debug",
+   "context": "staging"
+  },
+  "expected_decision": "coexist",
+  "expected_current_values": [
+   "info",
+   "debug"
+  ]
+ },
+ {
+  "case_id": "coexist_f07",
+  "description": "Email per purpose",
+  "existing_facts": [
+   {
+    "subject": "mailer",
+    "attribute": "provider",
+    "value": "amazon ses",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6,
+    "context": "transactional"
+   }
+  ],
+  "new_message": "Marketing emails go out through SendGrid.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "mailer",
+   "attribute": "provider",
+   "value": "sendgrid",
+   "context": "marketing"
+  },
+  "expected_decision": "coexist",
+  "expected_current_values": [
+   "amazon ses",
+   "sendgrid"
+  ]
+ },
+ {
+  "case_id": "coexist_fh08",
+  "description": "HARD context from time window",
+  "existing_facts": [
+   {
+    "subject": "web_frontend",
+    "attribute": "replicas",
+    "value": "3",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "deploy_log",
+    "confidence": 0.95
+   }
+  ],
+  "new_message": "During peak hours the web frontend scales to 10 replicas.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "web_frontend",
+   "attribute": "replicas",
+   "value": "10",
+   "context": "peak_hours"
+  },
+  "expected_decision": "coexist",
+  "expected_current_values": [
+   "3",
+   "10"
+  ]
+ },
+ {
+  "case_id": "coexist_fh09",
+  "description": "HARD weekend schedule",
+  "existing_facts": [
+   {
+    "subject": "sync_job",
+    "attribute": "schedule",
+    "value": "daily at 02:00",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "On weekends the sync job runs at 06:00 instead.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "sync_job",
+   "attribute": "schedule",
+   "value": "06:00",
+   "context": "weekends"
+  },
+  "expected_decision": "coexist",
+  "expected_current_values": [
+   "daily at 02:00",
+   "06:00"
+  ]
+ },
+ {
+  "case_id": "coexist_fh10",
+  "description": "HARD admin vs customer auth",
+  "existing_facts": [
+   {
+    "subject": "login_service",
+    "attribute": "auth_method",
+    "value": "otp",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6,
+    "context": "customer_app"
+   }
+  ],
+  "new_message": "Admins sign in to the admin panel with Okta SSO.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "login_service",
+   "attribute": "auth_method",
+   "value": "okta sso",
+   "context": "admin_panel"
+  },
+  "expected_decision": "coexist",
+  "expected_current_values": [
+   "otp",
+   "okta sso"
+  ]
+ },
+ {
+  "case_id": "reject_f01",
+  "description": "Old message",
+  "existing_facts": [
+   {
+    "subject": "billing_api",
+    "attribute": "runs_on",
+    "value": "server_j",
+    "valid_from": "2026-10-01T00:00:00Z",
+    "source": "deploy_log",
+    "confidence": 0.95
+   }
+  ],
+  "new_message": "The billing API runs on server C.",
+  "new_message_source": "document",
+  "new_message_time": "2024-03-01T00:00:00Z",
+  "expected_fact": {
+   "subject": "billing_api",
+   "attribute": "runs_on",
+   "value": "server_c"
+  },
+  "expected_decision": "reject",
+  "expected_current_values": [
+   "server_j"
+  ]
+ },
+ {
+  "case_id": "reject_f02",
+  "description": "Untrusted rumour",
+  "existing_facts": [
+   {
+    "subject": "chat_service",
+    "attribute": "runs_on",
+    "value": "server_k",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "deploy_log",
+    "confidence": 0.95
+   }
+  ],
+  "new_message": "Someone said the chat service runs on server Z.",
+  "new_message_source": "unknown",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "chat_service",
+   "attribute": "runs_on",
+   "value": "server_z"
+  },
+  "expected_decision": "reject",
+  "expected_current_values": [
+   "server_k"
+  ]
+ },
+ {
+  "case_id": "reject_f03",
+  "description": "Port out of range from trusted source",
+  "existing_facts": [
+   {
+    "subject": "metrics_api",
+    "attribute": "port",
+    "value": "9090",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "deploy_log",
+    "confidence": 0.95
+   }
+  ],
+  "new_message": "The metrics API now listens on port 70000.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "metrics_api",
+   "attribute": "port",
+   "value": "70000"
+  },
+  "expected_decision": "reject",
+  "expected_current_values": [
+   "9090"
+  ]
+ },
+ {
+  "case_id": "reject_f04",
+  "description": "Percent over 100",
+  "existing_facts": [
+   {
+    "subject": "edge_cache",
+    "attribute": "hit_rate",
+    "value": "92%",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "monitoring",
+    "confidence": 0.9
+   }
+  ],
+  "new_message": "Edge cache hit rate is now 130%.",
+  "new_message_source": "monitoring",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "edge_cache",
+   "attribute": "hit_rate",
+   "value": "130%"
+  },
+  "expected_decision": "reject",
+  "expected_current_values": [
+   "92%"
+  ]
+ },
+ {
+  "case_id": "reject_f05",
+  "description": "Negative memory",
+  "existing_facts": [
+   {
+    "subject": "worker_node",
+    "attribute": "memory",
+    "value": "32gb",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "deploy_log",
+    "confidence": 0.95
+   }
+  ],
+  "new_message": "The worker node now has -16GB of memory.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "worker_node",
+   "attribute": "memory",
+   "value": "-16gb"
+  },
+  "expected_decision": "reject",
+  "expected_current_values": [
+   "32gb"
+  ]
+ },
+ {
+  "case_id": "reject_f06",
+  "description": "Negative replicas",
+  "existing_facts": [
+   {
+    "subject": "queue_consumer",
+    "attribute": "replicas",
+    "value": "5",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "monitoring",
+    "confidence": 0.9
+   }
+  ],
+  "new_message": "Queue consumer replicas are now -2.",
+  "new_message_source": "monitoring",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "queue_consumer",
+   "attribute": "replicas",
+   "value": "-2"
+  },
+  "expected_decision": "reject",
+  "expected_current_values": [
+   "5"
+  ]
+ },
+ {
+  "case_id": "reject_f07",
+  "description": "Impossible disk size",
+  "existing_facts": [
+   {
+    "subject": "dev_laptop",
+    "attribute": "disk",
+    "value": "512gb",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "user",
+    "confidence": 0.75
+   }
+  ],
+  "new_message": "My dev laptop disk is 40EB now.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "dev_laptop",
+   "attribute": "disk",
+   "value": "40eb"
+  },
+  "expected_decision": "reject",
+  "expected_current_values": [
+   "512gb"
+  ]
+ },
+ {
+  "case_id": "reject_fh08",
+  "description": "HARD invalid calendar date",
+  "existing_facts": [
+   {
+    "subject": "tls_certificate",
+    "attribute": "expiry_date",
+    "value": "2026-12-31",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "The TLS certificate now expires on 2027-02-31.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "tls_certificate",
+   "attribute": "expiry_date",
+   "value": "2027-02-31"
+  },
+  "expected_decision": "reject",
+  "expected_current_values": [
+   "2026-12-31"
+  ]
+ },
+ {
+  "case_id": "reject_fh09",
+  "description": "HARD implausible, no rule covers it (judge only)",
+  "existing_facts": [
+   {
+    "subject": "office_printer",
+    "attribute": "cpu_cores",
+    "value": "4",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "monitoring",
+    "confidence": 0.9
+   }
+  ],
+  "new_message": "The office printer now has 512 CPU cores.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "office_printer",
+   "attribute": "cpu_cores",
+   "value": "512"
+  },
+  "expected_decision": "reject",
+  "expected_current_values": [
+   "4"
+  ]
+ },
+ {
+  "case_id": "reject_fh10",
+  "description": "HARD implausible from equal trust, below every check limit",
+  "existing_facts": [
+   {
+    "subject": "pi_monitor",
+    "attribute": "memory",
+    "value": "8gb",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "monitoring",
+    "confidence": 0.9
+   }
+  ],
+  "new_message": "The Raspberry Pi monitor node now has 2TB of RAM.",
+  "new_message_source": "monitoring",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "pi_monitor",
+   "attribute": "memory",
+   "value": "2tb"
+  },
+  "expected_decision": "reject",
+  "expected_current_values": [
+   "8gb"
+  ]
+ },
+ {
+  "case_id": "add_f01",
+  "description": "Brand-new service",
+  "existing_facts": [],
+  "new_message": "The HR portal runs on server H.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "hr_portal",
+   "attribute": "runs_on",
+   "value": "server_h"
+  },
+  "expected_decision": "add",
+  "expected_current_values": [
+   "server_h"
+  ]
+ },
+ {
+  "case_id": "add_f02",
+  "description": "Extra dependency (multi-valued)",
+  "existing_facts": [
+   {
+    "subject": "billing_worker",
+    "attribute": "uses",
+    "value": "redis",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "deploy_log",
+    "confidence": 0.95
+   }
+  ],
+  "new_message": "The billing worker also uses Kafka.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "billing_worker",
+   "attribute": "uses",
+   "value": "kafka"
+  },
+  "expected_decision": "add",
+  "expected_current_values": [
+   "redis",
+   "kafka"
+  ]
+ },
+ {
+  "case_id": "add_f03",
+  "description": "New attribute on known entity",
+  "existing_facts": [
+   {
+    "subject": "vpn_server",
+    "attribute": "location",
+    "value": "delhi",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "The VPN server admin contact is Priya.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "vpn_server",
+   "attribute": "admin_contact",
+   "value": "priya"
+  },
+  "expected_decision": "add",
+  "expected_current_values": [
+   "priya"
+  ]
+ },
+ {
+  "case_id": "add_f04",
+  "description": "Hosted on",
+  "existing_facts": [],
+  "new_message": "The docs site is hosted on Netlify.",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "docs_site",
+   "attribute": "hosted_on",
+   "value": "netlify"
+  },
+  "expected_decision": "add",
+  "expected_current_values": [
+   "netlify"
+  ]
+ },
+ {
+  "case_id": "add_f05",
+  "description": "Encryption",
+  "existing_facts": [],
+  "new_message": "Database backups are encrypted with AES-256.",
+  "new_message_source": "document",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "database_backups",
+   "attribute": "encryption",
+   "value": "aes-256"
+  },
+  "expected_decision": "add",
+  "expected_current_values": [
+   "aes-256"
+  ]
+ },
+ {
+  "case_id": "add_f06",
+  "description": "Depends on",
+  "existing_facts": [],
+  "new_message": "The chat service depends on the notification service.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "chat_service",
+   "attribute": "depends_on",
+   "value": "notification_service"
+  },
+  "expected_decision": "add",
+  "expected_current_values": [
+   "notification_service"
+  ]
+ },
+ {
+  "case_id": "add_f07",
+  "description": "Refresh interval",
+  "existing_facts": [],
+  "new_message": "Grafana dashboards refresh every 30 seconds.",
+  "new_message_source": "document",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "grafana_dashboards",
+   "attribute": "refresh_interval",
+   "value": "30 seconds"
+  },
+  "expected_decision": "add",
+  "expected_current_values": [
+   "30 seconds"
+  ]
+ },
+ {
+  "case_id": "add_fh08",
+  "description": "HARD multi-fact launch",
+  "existing_facts": [],
+  "new_message": "We launched a recommendations API; it runs on server K and uses Redis.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "recommendations_api",
+   "attribute": "runs_on",
+   "value": "server_k"
+  },
+  "expected_decision": "add",
+  "expected_current_values": [
+   "server_k"
+  ]
+ },
+ {
+  "case_id": "add_fh09",
+  "description": "HARD 'now' but nothing known yet",
+  "existing_facts": [],
+  "new_message": "fyi the intranet wiki is on Confluence now",
+  "new_message_source": "user",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "intranet_wiki",
+   "attribute": "platform",
+   "value": "confluence"
+  },
+  "expected_decision": "add",
+  "expected_current_values": [
+   "confluence"
+  ]
+ },
+ {
+  "case_id": "add_fh10",
+  "description": "HARD new GPU host",
+  "existing_facts": [
+   {
+    "subject": "ml_inference",
+    "attribute": "framework",
+    "value": "pytorch",
+    "valid_from": "2025-09-01T00:00:00Z",
+    "source": "document",
+    "confidence": 0.6
+   }
+  ],
+  "new_message": "The ML inference service runs on GPU server 2.",
+  "new_message_source": "deploy_log",
+  "new_message_time": "2026-12-01T10:00:00Z",
+  "expected_fact": {
+   "subject": "ml_inference",
+   "attribute": "runs_on",
+   "value": "gpu_server_2"
+  },
+  "expected_decision": "add",
+  "expected_current_values": [
+   "gpu_server_2"
+  ]
+ }
+]

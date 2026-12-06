@@ -1,5 +1,7 @@
 # 🧠 MemoryMesh
 
+[![tests](https://github.com/ravicoder01/memorymesh/actions/workflows/tests.yml/badge.svg)](https://github.com/ravicoder01/memorymesh/actions/workflows/tests.yml)
+
 ### 🔴 Live demo: **[memorymesh-ravi.streamlit.app](https://memorymesh-ravi.streamlit.app/)**
 
 **Conflict-aware long-term memory for AI agents.**
@@ -11,7 +13,7 @@ MemoryMesh knows what is true now, what was true before, what to reject, and why
 |---|---|
 | 🔴 **Live demo** | **[memorymesh-ravi.streamlit.app](https://memorymesh-ravi.streamlit.app/)** — click "Reset demo memory" (takes ~30 s), then the demo story buttons in order |
 | 🎬 **Demo video (3 min)** | _add video link here_ |
-| 📊 **Headline result** | **93% decision accuracy on 100 held-out cases** (83% on 30 deliberately hard cases) |
+| 📊 **Headline result** | **98% decision accuracy on 50 fresh held-out cases**, frozen in git before the first run (100% on the 30-case test set) |
 
 ---
 
@@ -100,13 +102,16 @@ flowchart LR
 
 **Design choices**
 
-- **Rules first, LLM judge second.** Rules are fast, free, repeatable and explainable; they made ~90% of
+- **Rules first, LLM judge second.** Rules are fast, free, repeatable and explainable; they made 84–90% of
   decisions in every evaluation set. The judge handles plausibility questions rules can't ("8TB for a Redis
   cache?"), and falls back to REJECT (keep memory unchanged) if it fails.
 - **The LLM gives content, code gives trust.** The extractor only returns subject/attribute/value/context.
   Time, source and confidence are set by code, so a hallucinating LLM can't mark something as trusted.
 - **Nothing is deleted.** Replaced facts become `historical` with a `valid_to` date; rejected facts are kept
   with status `rejected` for provenance. This is what makes history and time travel possible.
+- **Sanity checks before trust.** A trusted source can still send an impossible value (a buggy deploy
+  script writing "port 0"). Rule 7 only fires if the value passes cheap checks (valid port, % ≤ 100,
+  size ≤ 1 PB, no negative counts, real dates); otherwise the judge decides. No LLM cost for normal values.
 - **Graph database** because impact analysis is a path query: `-[:DEPENDS_ON*1..3]->` finds every dependent
   system in one query.
 - **Safety:** all Cypher uses parameters (no string building), user text is HTML-escaped in the UI, secrets
@@ -121,7 +126,8 @@ flowchart LR
 | 3 | Message is older than what memory already holds | REJECT |
 | 4 | Same value again | MODIFY (confirm) |
 | 5 | Source trust is ≥ 0.3 below memory's | REJECT |
-| 6 | New value contains the old value (adds detail) | MODIFY |
+| – | Value fails a sanity check (port, %, size, negative count, invalid date) | → LLM judge |
+| 6 | New value keeps the old value as a whole word and adds detail (`postgres` → `postgres 15`; but `20.1` → `20.11` is a new version) | MODIFY |
 | 7 | Newer and at least as trusted | REPLACE |
 | 8 | Otherwise | → LLM judge (replace / modify / reject) |
 
@@ -135,15 +141,16 @@ Multi-valued attributes (`uses`, `depends_on`) only conflict with the same value
 All numbers come from real runs of the scripts in [`evaluation/`](evaluation/); raw outputs are in
 [`evaluation/results/`](evaluation/results/).
 
-### End-to-end (message → extract → resolve → decide → graph)
+### End-to-end (message → extract → resolve → decide → graph), current engine (v2)
 
 | Set | Cases | Decision accuracy | State accuracy* | Decided by rules / judge |
 |---|---|---|---|---|
 | Dev (rules were built on these) | 20 | 100% | 100% | 18 / 2 |
 | Test (held out) | 30 | 100% | 96.7% | 27 / 3 |
-| Stress — normal | 40 | 95.0% | 87.5% | 36 / 4 |
-| Stress — deliberately hard | 30 | 83.3% | 93.3% | 27 / 3 |
-| **All held-out (test + stress)** | **100** | **93%** | **92%** | 90 / 10 |
+| **Fresh (held out, written for v2)** | **50** | **98.0%** | **90.0%** | 42 / 8 |
+| ↳ normal | 35 | 100% | 88.6% | 30 / 5 |
+| ↳ deliberately hard | 15 | 93.3% | 93.3% | 12 / 3 |
+| Stress (used for v1 error analysis, see below) | 70 | 98.6% | 94.3% | 60 / 10 |
 
 \* *State accuracy* checks the memory itself after the decision (old values gone or kept as expected,
 exactly one new value), not just the decision label. It caught a case where the label was right for the
@@ -154,6 +161,22 @@ The 30 hard cases cover multi-fact messages, implicit subjects ("the cert", "log
 
 Average latency: ~2–4 s per message end-to-end (LLM calls). Rule decisions take well under 1 ms; an LLM judge
 decision takes ~1 s.
+
+### From v1 to v2: error analysis, then a fresh test
+
+v1 scored **93% decision / 92% state accuracy on 100 held-out cases** (test + stress). I went through every
+stress failure and grouped them into four categories (table below). Two were in the decision engine, so I
+fixed those in v2: sanity checks before rule 7, and version-aware comparison in rule 6.
+
+Once the stress set had been used for error analysis it no longer counts as held out. So I wrote 50 new cases
+with new entities, committed them ([`835075e`](https://github.com/ravicoder01/memorymesh/commit/835075e))
+**before** the first run, and evaluated v2 on them. Dev and test results did not change (no regressions).
+
+| | v1 | v2 |
+|---|---|---|
+| Test (30, held out) | 100% | 100% |
+| Stress (70) | 90.0% | 98.6% *(used for error analysis)* |
+| Fresh (50, held out) | – | **98.0%** |
 
 ### Extraction improvements
 
@@ -166,19 +189,21 @@ decision takes ~1 s.
 
 Test cases were never used as prompt examples (no data leakage).
 
-### Known limitations (found by the stress set)
+### Known limitations
 
-| Category | Example | Effect | Planned fix |
+| Category | Example | Effect | Status |
 |---|---|---|---|
-| **Implausible values from equally trusted sources** | deploy log says "port 0"; SLA "140%" | Memory accepts a wrong value | Cheap plausibility checks (ports, %, sizes) before rule 7; send anything suspicious to the judge |
-| **Replace vs modify for versions** | `20.1 → 20.11` labelled MODIFY | Label wrong, memory still correct | Compare version numbers as versions, not as text |
-| **Detail dropped during extraction** | "DBA team in Bengaluru" → "dba team" | Memory less precise | Ask the extractor to keep qualifiers inside the value; second-pass check |
-| **Names for brand-new entities** | `payments_team` vs `team_payments` | Two names possible for a new thing | Canonical naming conventions per entity type |
+| **Implausible values from equally trusted sources** | deploy log says "port 0"; SLA "140%" | Memory accepts a wrong value | **Fixed in v2** for impossible values (sanity checks → judge). **Still open** for values that are possible in general but not for this device: "2TB of RAM" on a Raspberry Pi (`reject_fh10`). Next: per-entity-type limits |
+| **Replace vs modify for versions** | `20.1 → 20.11` labelled MODIFY | Label wrong, memory still correct | **Fixed in v2** (whole-word comparison) |
+| **Detail dropped during extraction** | "DBA team in Bengaluru" → "dba team" | Memory less precise | Open. Next: keep qualifiers inside the value; second-pass check |
+| **Names for brand-new entities** | `hosted_on` vs `platform`, `grafana` vs `grafana_dashboards` | Fact is stored, but under a name a later question may not use | Open (main cause of the fresh set's state misses). Next: canonical attribute names per entity type |
 
 Other honest notes:
-- These failures were **not** fixed after seeing them, so the stress numbers stay a fair estimate.
-- Test and stress cases were written with AI assistance after the rules were frozen, and reviewed by hand.
-  They cover one domain (IT infrastructure); a larger and more varied set is the next step.
+- The fresh set is the fair estimate for v2, because the stress set was used for error analysis.
+- When a fact is only confirmed (same value again), the decision is right but the state check counts it as a
+  miss, because it expects a changed value. This affects 3 cases and is a limit of the metric.
+- Evaluation cases were drafted with AI assistance and reviewed by hand. They cover one domain
+  (IT infrastructure); a larger and more varied set is the next step.
 - Entity colours in the graph view are chosen from names (e.g. `server_*`), which is a demo shortcut.
 
 ---
@@ -232,16 +257,17 @@ src/
   ingestion/extractor.py LLM fact extraction (JSON mode + validation + retries)
   ingestion/resolver.py  entity / attribute / context name matching
   reasoning/rules.py     7 ordered decision rules
+  reasoning/plausibility.py  sanity checks (ports, %, sizes, dates)
   reasoning/judge.py     LLM judge with fail-safe fallback
   reasoning/engine.py    rules first, judge if unsure
   storage/graph_store.py Neo4j: facts, history, time travel, dependencies, events
   pipeline.py            MemoryMesh: process_message() and ask()
   retrieval.py           context-aware, time-aware question answering
 app/streamlit_app.py     UI: Teach, Ask, Memory graph, Time travel, Audit trail, Evaluation
-data/                    demo seed + dev (20), test (30) and stress (70) cases
+data/                    demo seed + dev (20), test (30), stress (70) and fresh (50) cases
 evaluation/              extraction, decision and end-to-end evaluation scripts + results
 scripts/                 demo seeding and try-out scripts
-tests/                   27 pytest tests
+tests/                   51 pytest tests (run by GitHub Actions on every push)
 ```
 
 ## Run it locally
@@ -262,7 +288,7 @@ Tests and evaluation:
 
 ```bash
 python -m pytest -v                   # note: graph tests reset the database
-python -m evaluation.e2e_eval         # ~10 min, writes evaluation/results/e2e_v2.json
+python -m evaluation.e2e_eval         # ~15 min, writes evaluation/results/e2e_v3.json
 python -m scripts.seed_demo           # restore the demo afterwards
 ```
 
@@ -270,16 +296,16 @@ python -m scripts.seed_demo           # restore the demo afterwards
 
 ## AI and third-party disclosure
 
-- **AI assistance:** This project was built with AI coding assistance (Claude). AI helped write code,
-  prompts, the UI and this README, and drafted the test, test-set and stress-set cases, which were reviewed
-  by hand. All design decisions, runs and evaluation results were checked by me, and I can explain every part
-  of the implementation (see [`LEARNING.md`](LEARNING.md), my build log).
+- **AI assistance:** I used an AI coding assistant (Claude) while building this: for code, prompts, the UI,
+  this README, and for drafting evaluation cases, which I reviewed by hand. I made the design decisions, ran
+  every evaluation myself, and can explain every part of the implementation
+  (see [`LEARNING.md`](LEARNING.md), my build log).
 - **Models and APIs:** Groq API with `openai/gpt-oss-120b` for extraction, judging and answering.
 - **Services:** Neo4j AuraDB Free (graph database), Streamlit (UI and hosting).
 - **Libraries:** pydantic, groq, neo4j, python-dotenv, streamlit, pandas, pyvis, pytest.
 - **Data:** All data is synthetic. ShopKart is a made-up company; no real company or personal data is used.
-- **Prior work:** No code from earlier projects was reused; everything was written during the build phase
-  (1–6 Dec 2026), as the commit history shows.
+- **Prior work:** No code from earlier projects was reused; everything was written during the hackathon
+  build phase, as the commit history shows.
 
 ## Author
 
