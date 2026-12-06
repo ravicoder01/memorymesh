@@ -1,0 +1,4203 @@
+{
+  "dev": {
+    "summary": {
+      "cases": 20,
+      "decision_accuracy_pct": 100.0,
+      "state_accuracy_pct": 100.0,
+      "by_rules": 18,
+      "by_llm_judge": 2,
+      "fallbacks": 0,
+      "avg_latency_s": 3.68
+    },
+    "cases": [
+      {
+        "case_id": "replace_01",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "server_a | python_version = 3.12 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "3.12"
+        ],
+        "latency_s": 2.73
+      },
+      {
+        "case_id": "replace_02",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "payments_db | postgres_version = 16 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "16"
+        ],
+        "latency_s": 2.18
+      },
+      {
+        "case_id": "replace_03",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+        "extracted": "auth_service | owner = rahul [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "rahul"
+        ],
+        "latency_s": 2.42
+      },
+      {
+        "case_id": "replace_04",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "ci_pipeline | tool = github actions [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "github actions"
+        ],
+        "latency_s": 2.27
+      },
+      {
+        "case_id": "replace_05",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs monitoring 0.9).",
+        "extracted": "server_c | status = decommissioned [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "decommissioned"
+        ],
+        "latency_s": 2.6
+      },
+      {
+        "case_id": "modify_01",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'andheri data center in mumbai' adds detail to 'mumbai'.",
+        "extracted": "server_a | location = andheri data center in mumbai [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "andheri data center in mumbai"
+        ],
+        "latency_s": 2.29
+      },
+      {
+        "case_id": "modify_02",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'daily 2 am ist' adds detail to 'daily'.",
+        "extracted": "payments_db | backup_schedule = daily 2 am ist [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "daily 2 am ist"
+        ],
+        "latency_s": 2.91
+      },
+      {
+        "case_id": "modify_03",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'srv-c.prod.internal' adds detail to 'srv-c'.",
+        "extracted": "server_c | hostname = srv-c.prod.internal [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "srv-c.prod.internal"
+        ],
+        "latency_s": 2.23
+      },
+      {
+        "case_id": "modify_04",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'3.12.4' adds detail to '3.12'.",
+        "extracted": "web_app | python_version = 3.12.4 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "3.12.4"
+        ],
+        "latency_s": 2.56
+      },
+      {
+        "case_id": "modify_05",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'500gb nvme ssd' adds detail to '500gb'.",
+        "extracted": "server_d | disk = 500gb nvme ssd [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "500gb nvme ssd"
+        ],
+        "latency_s": 2.7
+      },
+      {
+        "case_id": "coexist_01",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'production', existing facts are for: staging.",
+        "extracted": "web_app | db_host = db-prod-1 [production]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "db-prod-1",
+          "db-staging"
+        ],
+        "latency_s": 1.74
+      },
+      {
+        "case_id": "coexist_02",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'file_uploads', existing facts are for: default.",
+        "extracted": "api_gateway | timeout = 120s [file_uploads]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "30s",
+          "120s"
+        ],
+        "latency_s": 1.81
+      },
+      {
+        "case_id": "coexist_03",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'mobile', existing facts are for: web.",
+        "extracted": "auth_service | token_expiry = 30 days [mobile]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "30 days",
+          "15 min"
+        ],
+        "latency_s": 1.63
+      },
+      {
+        "case_id": "coexist_04",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'staging', existing facts are for: production.",
+        "extracted": "billing_service | log_level = debug [staging]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "info",
+          "debug"
+        ],
+        "latency_s": 3.21
+      },
+      {
+        "case_id": "coexist_05",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'upi_transactions', existing facts are for: card.",
+        "extracted": "fraud_model | threshold = 0.7 [upi_transactions]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "0.8",
+          "0.7"
+        ],
+        "latency_s": 7.07
+      },
+      {
+        "case_id": "reject_01",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.3 is far below memory's 0.95 (deploy_log).",
+        "extracted": "server_a | python_version = 2.7 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "3.12"
+        ],
+        "latency_s": 7.9
+      },
+      {
+        "case_id": "reject_02",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "8TB exceeds typical Redis cache memory and is likely a typo compared to the trusted 8GB setting.",
+        "extracted": "redis_cache | max_memory = 8tb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "8gb"
+        ],
+        "latency_s": 6.88
+      },
+      {
+        "case_id": "reject_03",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "Port 99999 exceeds the valid TCP/UDP port range (1-65535) and is implausible.",
+        "extracted": "billing_service | port = 99999 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "9090"
+        ],
+        "latency_s": 8.84
+      },
+      {
+        "case_id": "reject_04",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2015-04-01, but memory has newer info from 2026-08-20.",
+        "extracted": "web_app | django_version = 1.0 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "5.1"
+        ],
+        "latency_s": 7.53
+      },
+      {
+        "case_id": "reject_05",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2026-11-16, but memory has newer info from 2026-11-28.",
+        "extracted": "team_platform | oncall_primary = amit [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "neha"
+        ],
+        "latency_s": 2.01
+      }
+    ]
+  },
+  "test": {
+    "summary": {
+      "cases": 30,
+      "decision_accuracy_pct": 100.0,
+      "state_accuracy_pct": 96.7,
+      "by_rules": 27,
+      "by_llm_judge": 3,
+      "fallbacks": 0,
+      "avg_latency_s": 2.97
+    },
+    "cases": [
+      {
+        "case_id": "replace_t01",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (monitoring 0.9 vs monitoring 0.9).",
+        "extracted": "k8s_cluster | node_count = 20 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "20"
+        ],
+        "latency_s": 2.59
+      },
+      {
+        "case_id": "replace_t02",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+        "extracted": "search_service | owner = meera's team [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "meera's team"
+        ],
+        "latency_s": 2.29
+      },
+      {
+        "case_id": "replace_t03",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "api_gateway | rate_limit = 5000 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "5000"
+        ],
+        "latency_s": 3.33
+      },
+      {
+        "case_id": "replace_t04",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "mobile_app | min_ios_version = ios 17 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ios 17"
+        ],
+        "latency_s": 8.36
+      },
+      {
+        "case_id": "replace_t05",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs deploy_log 0.95).",
+        "extracted": "payments_db | region = ap-south-1 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ap-south-1"
+        ],
+        "latency_s": 2.53
+      },
+      {
+        "case_id": "replace_t06",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "email_service | provider = amazon ses [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "amazon ses"
+        ],
+        "latency_s": 2.5
+      },
+      {
+        "case_id": "replace_t07",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "frontend | node_version = 22 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "22"
+        ],
+        "latency_s": 2.64
+      },
+      {
+        "case_id": "modify_t01",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'ubuntu 24.04 lts' adds detail to 'ubuntu'.",
+        "extracted": "server_d | os = ubuntu 24.04 lts [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ubuntu 24.04 lts"
+        ],
+        "latency_s": 2.31
+      },
+      {
+        "case_id": "modify_t02",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'meera iyer' adds detail to 'meera'.",
+        "extracted": "search_service | owner = meera iyer [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "meera iyer"
+        ],
+        "latency_s": 2.48
+      },
+      {
+        "case_id": "modify_t03",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'weekly on sunday at 3 am' adds detail to 'weekly'.",
+        "extracted": "backup_job | schedule = weekly on sunday at 3 am [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "weekly on sunday at 3 am"
+        ],
+        "latency_s": 2.45
+      },
+      {
+        "case_id": "modify_t04",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'1.29.4' adds detail to '1.29'.",
+        "extracted": "k8s_cluster | kubernetes_version = 1.29.4 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "1.29.4"
+        ],
+        "latency_s": 2.72
+      },
+      {
+        "case_id": "modify_t05",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'cloudflare enterprise' adds detail to 'cloudflare'.",
+        "extracted": "cdn | provider = cloudflare enterprise [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "cloudflare enterprise"
+        ],
+        "latency_s": 2.46
+      },
+      {
+        "case_id": "modify_t06",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "Same value confirmed by another message.",
+        "extracted": "vpn_gateway | location = frankfurt [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [
+          "frankfurt"
+        ],
+        "latency_s": 2.39
+      },
+      {
+        "case_id": "modify_t07",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'https://status.example.com/incidents' adds detail to 'status.example.com'.",
+        "extracted": "status_page | url = https://status.example.com/incidents [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "https://status.example.com/incidents"
+        ],
+        "latency_s": 2.75
+      },
+      {
+        "case_id": "coexist_t01",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'mobile', existing facts are for: web.",
+        "extracted": "checkout_service | timeout = 20s [mobile]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "20s",
+          "10s"
+        ],
+        "latency_s": 1.67
+      },
+      {
+        "case_id": "coexist_t02",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'production', existing facts are for: staging.",
+        "extracted": "search_service | replicas = 12 [production]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "12",
+          "3"
+        ],
+        "latency_s": 1.7
+      },
+      {
+        "case_id": "coexist_t03",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: android.",
+        "extracted": "mobile_app | dark_mode = enabled [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "disabled",
+          "enabled"
+        ],
+        "latency_s": 1.69
+      },
+      {
+        "case_id": "coexist_t04",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'premium_customers', existing facts are for: free_tier.",
+        "extracted": "api_gateway | rate_limit = 10000 per minute [premium_customers]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "1000 req/min",
+          "10000 per minute"
+        ],
+        "latency_s": 2.15
+      },
+      {
+        "case_id": "coexist_t05",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: primary.",
+        "extracted": "payments_db | max_connections = 500 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "200",
+          "500"
+        ],
+        "latency_s": 1.79
+      },
+      {
+        "case_id": "coexist_t06",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: email.",
+        "extracted": "notification_service | retry_limit = 5 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "3",
+          "5"
+        ],
+        "latency_s": 1.82
+      },
+      {
+        "case_id": "coexist_t07",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'home_page', existing facts are for: product_pages.",
+        "extracted": "web_app | cache_ttl = 1 hour [home_page]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "1 hour",
+          "5 min"
+        ],
+        "latency_s": 3.3
+      },
+      {
+        "case_id": "reject_t01",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.3 is far below memory's 0.9 (monitoring).",
+        "extracted": "k8s_cluster | node_count = 2 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "20"
+        ],
+        "latency_s": 2.59
+      },
+      {
+        "case_id": "reject_t02",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "1600 cores is implausibly high for a single server and likely a typo.",
+        "extracted": "server_d | cpu_cores = 1600 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "16"
+        ],
+        "latency_s": 2.57
+      },
+      {
+        "case_id": "reject_t03",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2021-03-01, but memory has newer info from 2026-11-15.",
+        "extracted": "frontend | node_version = 12 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "22"
+        ],
+        "latency_s": 2.13
+      },
+      {
+        "case_id": "reject_t04",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "Negative timeout is invalid and contradicts the existing positive setting.",
+        "extracted": "api_gateway | timeout = -5 seconds [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "30s"
+        ],
+        "latency_s": 6.17
+      },
+      {
+        "case_id": "reject_t05",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2026-11-01, but memory has newer info from 2026-11-20.",
+        "extracted": "payments_db | region = us-east-1 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ap-south-1"
+        ],
+        "latency_s": 4.25
+      },
+      {
+        "case_id": "reject_t06",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "2027-02-30 is not a valid calendar date, so the new value is implausible.",
+        "extracted": "ssl_certificate | expiry_date = 2027-02-30 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "2027-03-01"
+        ],
+        "latency_s": 5.53
+      },
+      {
+        "case_id": "add_t01",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "server_d | ram = 64gb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "64gb"
+        ],
+        "latency_s": 5.91
+      },
+      {
+        "case_id": "add_t02",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "analytics_service | owner = farah [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "farah"
+        ],
+        "latency_s": 2.05
+      },
+      {
+        "case_id": "add_t03",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "web_app | uses = kafka [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "payments_db",
+          "kafka"
+        ],
+        "latency_s": 1.94
+      }
+    ]
+  },
+  "stress": {
+    "summary": {
+      "cases": 70,
+      "decision_accuracy_pct": 98.6,
+      "state_accuracy_pct": 94.3,
+      "by_rules": 60,
+      "by_llm_judge": 10,
+      "fallbacks": 0,
+      "avg_latency_s": 2.73
+    },
+    "cases": [
+      {
+        "case_id": "replace_s01",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (monitoring 0.9 vs monitoring 0.9).",
+        "extracted": "server_c | kernel_version = 6.8 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "6.8"
+        ],
+        "latency_s": 2.68
+      },
+      {
+        "case_id": "replace_s02",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "search_service | language = go [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "go"
+        ],
+        "latency_s": 3.49
+      },
+      {
+        "case_id": "replace_s03",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "payments_db | backup_retention = 30 days [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "30 days"
+        ],
+        "latency_s": 2.83
+      },
+      {
+        "case_id": "replace_s04",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "ci_pipeline | runner = github-hosted runners [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "github-hosted runners"
+        ],
+        "latency_s": 2.36
+      },
+      {
+        "case_id": "replace_s05",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+        "extracted": "team_security | lead = kavya [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "kavya"
+        ],
+        "latency_s": 2.41
+      },
+      {
+        "case_id": "replace_s06",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "api_gateway | tls_version = 1.3 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "1.3"
+        ],
+        "latency_s": 2.63
+      },
+      {
+        "case_id": "replace_s07",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (monitoring 0.9 vs monitoring 0.9).",
+        "extracted": "mobile_app | crash_rate = 0.5% [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "0.5%"
+        ],
+        "latency_s": 2.52
+      },
+      {
+        "case_id": "replace_s08",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "data_warehouse | vendor = snowflake [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "snowflake"
+        ],
+        "latency_s": 2.74
+      },
+      {
+        "case_id": "modify_s01",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'intel xeon gold 6338' adds detail to 'intel xeon'.",
+        "extracted": "server_c | cpu = intel xeon gold 6338 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "intel xeon gold 6338"
+        ],
+        "latency_s": 3.14
+      },
+      {
+        "case_id": "modify_s02",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "Same value confirmed by another message.",
+        "extracted": "payments_db | owner = dba team [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [
+          "dba team"
+        ],
+        "latency_s": 2.39
+      },
+      {
+        "case_id": "modify_s03",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'nginx 1.25.3' adds detail to 'nginx'.",
+        "extracted": "api_gateway | software = nginx 1.25.3 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "nginx 1.25.3"
+        ],
+        "latency_s": 2.27
+      },
+      {
+        "case_id": "modify_s04",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'react 18' adds detail to 'react'.",
+        "extracted": "web_app | framework = react 18 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "react 18"
+        ],
+        "latency_s": 2.98
+      },
+      {
+        "case_id": "modify_s05",
+        "expected": "modify",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "backup_job | destination = shopkart-backups [None]",
+        "decision_ok": false,
+        "state_ok": true,
+        "current_values": [
+          "shopkart-backups"
+        ],
+        "latency_s": 2.26
+      },
+      {
+        "case_id": "modify_s06",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'prometheus and grafana dashboards' adds detail to 'prometheus'.",
+        "extracted": "monitoring_stack | tool = prometheus and grafana dashboards [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "prometheus and grafana dashboards"
+        ],
+        "latency_s": 8.3
+      },
+      {
+        "case_id": "modify_s07",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "Same value confirmed by another message.",
+        "extracted": "vpn_gateway | protocol = wireguard [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [
+          "wireguard"
+        ],
+        "latency_s": 2.59
+      },
+      {
+        "case_id": "modify_s08",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'gpt-oss-120b' adds detail to 'gpt-oss'.",
+        "extracted": "support_bot | model = gpt-oss-120b [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "gpt-oss-120b"
+        ],
+        "latency_s": 4.22
+      },
+      {
+        "case_id": "coexist_s01",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'mobile', existing facts are for: web.",
+        "extracted": "search_service | timeout = 5 seconds [mobile]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "5 seconds",
+          "2s"
+        ],
+        "latency_s": 1.52
+      },
+      {
+        "case_id": "coexist_s02",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'staging', existing facts are for: production.",
+        "extracted": "payments_db | backup_schedule = weekly [staging]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "daily",
+          "weekly"
+        ],
+        "latency_s": 1.83
+      },
+      {
+        "case_id": "coexist_s03",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'eu', existing facts are for: india.",
+        "extracted": "web_app | new_checkout = disabled [eu]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "disabled",
+          "enabled"
+        ],
+        "latency_s": 1.8
+      },
+      {
+        "case_id": "coexist_s04",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: internal.",
+        "extracted": "api_gateway | rate_limit = 20 requests per second [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "100 req/s",
+          "20 requests per second"
+        ],
+        "latency_s": 1.65
+      },
+      {
+        "case_id": "coexist_s05",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: sms.",
+        "extracted": "notification_service | provider = amazon ses [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "twilio",
+          "amazon ses"
+        ],
+        "latency_s": 2.36
+      },
+      {
+        "case_id": "coexist_s06",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'production', existing facts are for: staging.",
+        "extracted": "k8s_cluster | node_count = 40 [production]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "40",
+          "3"
+        ],
+        "latency_s": 1.9
+      },
+      {
+        "case_id": "coexist_s07",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'admin_portal', existing facts are for: web.",
+        "extracted": "auth_service | session_timeout = 10 minutes [admin_portal]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "10 minutes",
+          "30 min"
+        ],
+        "latency_s": 1.6
+      },
+      {
+        "case_id": "coexist_s08",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'net_banking_payments', existing facts are for: card.",
+        "extracted": "fraud_model | threshold = 0.75 [net_banking_payments]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "0.8",
+          "0.75"
+        ],
+        "latency_s": 1.82
+      },
+      {
+        "case_id": "reject_s01",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.3 is far below memory's 0.9 (monitoring).",
+        "extracted": "server_c | kernel_version = 4.x [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "6.8"
+        ],
+        "latency_s": 2.36
+      },
+      {
+        "case_id": "reject_s02",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "5 million connections is implausibly high for a payments DB and likely a typo.",
+        "extracted": "payments_db | max_connections = 5 million [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "500"
+        ],
+        "latency_s": 2.53
+      },
+      {
+        "case_id": "reject_s03",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2019-05-01, but memory has newer info from 2026-11-20.",
+        "extracted": "api_gateway | tls_version = 1.0 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "1.3"
+        ],
+        "latency_s": 3.31
+      },
+      {
+        "case_id": "reject_s04",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "Android version 2 is unrealistically low for a current app and likely erroneous.",
+        "extracted": "mobile_app | min_android_version = 2 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "10"
+        ],
+        "latency_s": 2.87
+      },
+      {
+        "case_id": "reject_s05",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "Negative node count is impossible for a Kubernetes cluster.",
+        "extracted": "k8s_cluster | node_count = -3 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "40"
+        ],
+        "latency_s": 3.67
+      },
+      {
+        "case_id": "reject_s06",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "140% SLA exceeds 100% and is impossible",
+        "extracted": "web_app | uptime_sla = 140% [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "99.9%"
+        ],
+        "latency_s": 4.6
+      },
+      {
+        "case_id": "reject_s07",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2026-11-20, but memory has newer info from 2026-12-01.",
+        "extracted": "team_platform | oncall_primary = rohan [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "neha"
+        ],
+        "latency_s": 3.18
+      },
+      {
+        "case_id": "reject_s08",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "\"banana\" is not a valid Redis eviction policy and is implausible.",
+        "extracted": "redis_cache | eviction_policy = banana [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "allkeys-lru"
+        ],
+        "latency_s": 2.5
+      },
+      {
+        "case_id": "add_s01",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "server_c | ram = 128gb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "128gb"
+        ],
+        "latency_s": 3.42
+      },
+      {
+        "case_id": "add_s02",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "recommendation_service | owner = ishaan [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ishaan"
+        ],
+        "latency_s": 1.73
+      },
+      {
+        "case_id": "add_s03",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "analytics_dashboard | platform = metabase [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [],
+        "latency_s": 1.75
+      },
+      {
+        "case_id": "add_s04",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "web_app | uses = elasticsearch [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "payments_db",
+          "elasticsearch"
+        ],
+        "latency_s": 2.23
+      },
+      {
+        "case_id": "add_s05",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "payments_db | region = ap-south-1 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ap-south-1"
+        ],
+        "latency_s": 1.64
+      },
+      {
+        "case_id": "add_s06",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "inventory_service | runs_on = server_d [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "server_d"
+        ],
+        "latency_s": 3.25
+      },
+      {
+        "case_id": "add_s07",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "auth_service | language = rust [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "rust"
+        ],
+        "latency_s": 7.45
+      },
+      {
+        "case_id": "add_s08",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "payments_team | slack_channel = #payments-eng [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [],
+        "latency_s": 1.84
+      },
+      {
+        "case_id": "replace_h01",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "server_a | python_version = 3.13 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "3.13"
+        ],
+        "latency_s": 3.26
+      },
+      {
+        "case_id": "add_h02",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "server_b | ram = 64gb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "64gb"
+        ],
+        "latency_s": 3.6
+      },
+      {
+        "case_id": "coexist_h03",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'mobile', existing facts are for: web.",
+        "extracted": "checkout_service | timeout = 20s [mobile]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "20s",
+          "10s"
+        ],
+        "latency_s": 2.65
+      },
+      {
+        "case_id": "reject_h04",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "9\u202fbillion connections is far beyond any realistic database limit and is likely erroneous.",
+        "extracted": "payments_db | max_connections = 9 billion [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "500"
+        ],
+        "latency_s": 3.55
+      },
+      {
+        "case_id": "modify_h05",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'ubuntu 24.04 lts' adds detail to 'ubuntu'.",
+        "extracted": "server_d | os = ubuntu 24.04 lts [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ubuntu 24.04 lts"
+        ],
+        "latency_s": 2.6
+      },
+      {
+        "case_id": "replace_h06",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "ci_pipeline | tool = gitlab ci [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "gitlab ci"
+        ],
+        "latency_s": 3.2
+      },
+      {
+        "case_id": "coexist_h07",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'smart_tv_app', existing facts are for: web.",
+        "extracted": "auth_service | token_expiry = 7 days [smart_tv_app]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "7 days",
+          "15 min"
+        ],
+        "latency_s": 4.01
+      },
+      {
+        "case_id": "replace_h08",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "payments_db | postgres_version = 17 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "17"
+        ],
+        "latency_s": 2.77
+      },
+      {
+        "case_id": "replace_h09",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+        "extracted": "team_platform | oncall_primary = vikram [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "vikram"
+        ],
+        "latency_s": 2.41
+      },
+      {
+        "case_id": "modify_h10",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'allkeys-lru' adds detail to 'lru'.",
+        "extracted": "redis_cache | eviction_policy = allkeys-lru [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "allkeys-lru"
+        ],
+        "latency_s": 2.37
+      },
+      {
+        "case_id": "reject_h11",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.3 is far below memory's 0.95 (deploy_log).",
+        "extracted": "web_app | runs_on = server_a [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "server_b"
+        ],
+        "latency_s": 1.7
+      },
+      {
+        "case_id": "add_h12",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "ssl_certificate | issuer = let's encrypt [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "let's encrypt"
+        ],
+        "latency_s": 1.86
+      },
+      {
+        "case_id": "replace_h13",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "server_a | python_version = 3.13 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "3.13"
+        ],
+        "latency_s": 2.48
+      },
+      {
+        "case_id": "add_h14",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "web_app | uses = kafka_4_events [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "payments_db",
+          "kafka_4_events"
+        ],
+        "latency_s": 2.13
+      },
+      {
+        "case_id": "reject_h15",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.3 is far below memory's 0.95 (deploy_log).",
+        "extracted": "payments_db | postgres_version = 9 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "16"
+        ],
+        "latency_s": 5.12
+      },
+      {
+        "case_id": "modify_h16",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'rahul sharma' adds detail to 'rahul'.",
+        "extracted": "auth_service | owner = rahul sharma [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "rahul sharma"
+        ],
+        "latency_s": 3.15
+      },
+      {
+        "case_id": "coexist_h17",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: default.",
+        "extracted": "api_gateway | timeout = 2 min [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "30s",
+          "2 min"
+        ],
+        "latency_s": 1.79
+      },
+      {
+        "case_id": "replace_h18",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+        "extracted": "ci_pipeline | tool = circleci [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "circleci"
+        ],
+        "latency_s": 2.22
+      },
+      {
+        "case_id": "replace_h19",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "frontend | node_version = 20.11 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "20.11"
+        ],
+        "latency_s": 2.68
+      },
+      {
+        "case_id": "replace_h20",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (monitoring 0.9 vs monitoring 0.9).",
+        "extracted": "server_c | kernel_version = 6.10 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "6.10"
+        ],
+        "latency_s": 2.74
+      },
+      {
+        "case_id": "modify_h21",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'m5.2xlarge' adds detail to 'm5'.",
+        "extracted": "k8s_cluster | node_type = m5.2xlarge [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "m5.2xlarge"
+        ],
+        "latency_s": 2.19
+      },
+      {
+        "case_id": "replace_h22",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+        "extracted": "team_security | lead = aditya [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "aditya"
+        ],
+        "latency_s": 2.29
+      },
+      {
+        "case_id": "modify_h23",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'ap-south-1' adds detail to 'ap-south'.",
+        "extracted": "payments_db | region = ap-south-1 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ap-south-1"
+        ],
+        "latency_s": 1.85
+      },
+      {
+        "case_id": "replace_h24",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "web_app | domain = shop.example.in [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "shop.example.in"
+        ],
+        "latency_s": 2.31
+      },
+      {
+        "case_id": "reject_h25",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "Port 0 is invalid for a service and contradicts the existing valid HTTPS port",
+        "extracted": "api_gateway | port = 0 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "443"
+        ],
+        "latency_s": 2.55
+      },
+      {
+        "case_id": "reject_h26",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "500pb is implausibly large for a server disk and likely a typo.",
+        "extracted": "server_d | disk = 500pb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "500gb"
+        ],
+        "latency_s": 2.7
+      },
+      {
+        "case_id": "replace_h27",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "mobile_app | version = 4.3 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "4.3"
+        ],
+        "latency_s": 2.26
+      },
+      {
+        "case_id": "reject_h28",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "PostgreSQL version 99 does not exist and is implausible.",
+        "extracted": "payments_db | postgres_version = 99 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "16"
+        ],
+        "latency_s": 2.25
+      },
+      {
+        "case_id": "replace_h29",
+        "expected": "replace",
+        "got": "replace",
+        "method": "llm_judge",
+        "reason": "16gb is a plausible increase and likely reflects an updated configuration",
+        "extracted": "redis_cache | max_memory = 16gb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "16gb"
+        ],
+        "latency_s": 2.43
+      },
+      {
+        "case_id": "reject_h30",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.6 is far below memory's 0.9 (monitoring).",
+        "extracted": "server_a | os = windows xp [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ubuntu 22.04"
+        ],
+        "latency_s": 1.67
+      }
+    ]
+  },
+  "stress_normal": {
+    "summary": {
+      "cases": 40,
+      "decision_accuracy_pct": 97.5,
+      "state_accuracy_pct": 90.0,
+      "by_rules": 35,
+      "by_llm_judge": 5,
+      "fallbacks": 0,
+      "avg_latency_s": 2.82
+    },
+    "cases": [
+      {
+        "case_id": "replace_s01",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (monitoring 0.9 vs monitoring 0.9).",
+        "extracted": "server_c | kernel_version = 6.8 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "6.8"
+        ],
+        "latency_s": 2.68
+      },
+      {
+        "case_id": "replace_s02",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "search_service | language = go [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "go"
+        ],
+        "latency_s": 3.49
+      },
+      {
+        "case_id": "replace_s03",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "payments_db | backup_retention = 30 days [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "30 days"
+        ],
+        "latency_s": 2.83
+      },
+      {
+        "case_id": "replace_s04",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "ci_pipeline | runner = github-hosted runners [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "github-hosted runners"
+        ],
+        "latency_s": 2.36
+      },
+      {
+        "case_id": "replace_s05",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+        "extracted": "team_security | lead = kavya [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "kavya"
+        ],
+        "latency_s": 2.41
+      },
+      {
+        "case_id": "replace_s06",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "api_gateway | tls_version = 1.3 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "1.3"
+        ],
+        "latency_s": 2.63
+      },
+      {
+        "case_id": "replace_s07",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (monitoring 0.9 vs monitoring 0.9).",
+        "extracted": "mobile_app | crash_rate = 0.5% [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "0.5%"
+        ],
+        "latency_s": 2.52
+      },
+      {
+        "case_id": "replace_s08",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "data_warehouse | vendor = snowflake [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "snowflake"
+        ],
+        "latency_s": 2.74
+      },
+      {
+        "case_id": "modify_s01",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'intel xeon gold 6338' adds detail to 'intel xeon'.",
+        "extracted": "server_c | cpu = intel xeon gold 6338 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "intel xeon gold 6338"
+        ],
+        "latency_s": 3.14
+      },
+      {
+        "case_id": "modify_s02",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "Same value confirmed by another message.",
+        "extracted": "payments_db | owner = dba team [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [
+          "dba team"
+        ],
+        "latency_s": 2.39
+      },
+      {
+        "case_id": "modify_s03",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'nginx 1.25.3' adds detail to 'nginx'.",
+        "extracted": "api_gateway | software = nginx 1.25.3 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "nginx 1.25.3"
+        ],
+        "latency_s": 2.27
+      },
+      {
+        "case_id": "modify_s04",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'react 18' adds detail to 'react'.",
+        "extracted": "web_app | framework = react 18 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "react 18"
+        ],
+        "latency_s": 2.98
+      },
+      {
+        "case_id": "modify_s05",
+        "expected": "modify",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "backup_job | destination = shopkart-backups [None]",
+        "decision_ok": false,
+        "state_ok": true,
+        "current_values": [
+          "shopkart-backups"
+        ],
+        "latency_s": 2.26
+      },
+      {
+        "case_id": "modify_s06",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'prometheus and grafana dashboards' adds detail to 'prometheus'.",
+        "extracted": "monitoring_stack | tool = prometheus and grafana dashboards [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "prometheus and grafana dashboards"
+        ],
+        "latency_s": 8.3
+      },
+      {
+        "case_id": "modify_s07",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "Same value confirmed by another message.",
+        "extracted": "vpn_gateway | protocol = wireguard [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [
+          "wireguard"
+        ],
+        "latency_s": 2.59
+      },
+      {
+        "case_id": "modify_s08",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'gpt-oss-120b' adds detail to 'gpt-oss'.",
+        "extracted": "support_bot | model = gpt-oss-120b [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "gpt-oss-120b"
+        ],
+        "latency_s": 4.22
+      },
+      {
+        "case_id": "coexist_s01",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'mobile', existing facts are for: web.",
+        "extracted": "search_service | timeout = 5 seconds [mobile]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "5 seconds",
+          "2s"
+        ],
+        "latency_s": 1.52
+      },
+      {
+        "case_id": "coexist_s02",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'staging', existing facts are for: production.",
+        "extracted": "payments_db | backup_schedule = weekly [staging]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "daily",
+          "weekly"
+        ],
+        "latency_s": 1.83
+      },
+      {
+        "case_id": "coexist_s03",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'eu', existing facts are for: india.",
+        "extracted": "web_app | new_checkout = disabled [eu]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "disabled",
+          "enabled"
+        ],
+        "latency_s": 1.8
+      },
+      {
+        "case_id": "coexist_s04",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: internal.",
+        "extracted": "api_gateway | rate_limit = 20 requests per second [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "100 req/s",
+          "20 requests per second"
+        ],
+        "latency_s": 1.65
+      },
+      {
+        "case_id": "coexist_s05",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: sms.",
+        "extracted": "notification_service | provider = amazon ses [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "twilio",
+          "amazon ses"
+        ],
+        "latency_s": 2.36
+      },
+      {
+        "case_id": "coexist_s06",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'production', existing facts are for: staging.",
+        "extracted": "k8s_cluster | node_count = 40 [production]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "40",
+          "3"
+        ],
+        "latency_s": 1.9
+      },
+      {
+        "case_id": "coexist_s07",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'admin_portal', existing facts are for: web.",
+        "extracted": "auth_service | session_timeout = 10 minutes [admin_portal]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "10 minutes",
+          "30 min"
+        ],
+        "latency_s": 1.6
+      },
+      {
+        "case_id": "coexist_s08",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'net_banking_payments', existing facts are for: card.",
+        "extracted": "fraud_model | threshold = 0.75 [net_banking_payments]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "0.8",
+          "0.75"
+        ],
+        "latency_s": 1.82
+      },
+      {
+        "case_id": "reject_s01",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.3 is far below memory's 0.9 (monitoring).",
+        "extracted": "server_c | kernel_version = 4.x [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "6.8"
+        ],
+        "latency_s": 2.36
+      },
+      {
+        "case_id": "reject_s02",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "5 million connections is implausibly high for a payments DB and likely a typo.",
+        "extracted": "payments_db | max_connections = 5 million [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "500"
+        ],
+        "latency_s": 2.53
+      },
+      {
+        "case_id": "reject_s03",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2019-05-01, but memory has newer info from 2026-11-20.",
+        "extracted": "api_gateway | tls_version = 1.0 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "1.3"
+        ],
+        "latency_s": 3.31
+      },
+      {
+        "case_id": "reject_s04",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "Android version 2 is unrealistically low for a current app and likely erroneous.",
+        "extracted": "mobile_app | min_android_version = 2 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "10"
+        ],
+        "latency_s": 2.87
+      },
+      {
+        "case_id": "reject_s05",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "Negative node count is impossible for a Kubernetes cluster.",
+        "extracted": "k8s_cluster | node_count = -3 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "40"
+        ],
+        "latency_s": 3.67
+      },
+      {
+        "case_id": "reject_s06",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "140% SLA exceeds 100% and is impossible",
+        "extracted": "web_app | uptime_sla = 140% [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "99.9%"
+        ],
+        "latency_s": 4.6
+      },
+      {
+        "case_id": "reject_s07",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2026-11-20, but memory has newer info from 2026-12-01.",
+        "extracted": "team_platform | oncall_primary = rohan [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "neha"
+        ],
+        "latency_s": 3.18
+      },
+      {
+        "case_id": "reject_s08",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "\"banana\" is not a valid Redis eviction policy and is implausible.",
+        "extracted": "redis_cache | eviction_policy = banana [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "allkeys-lru"
+        ],
+        "latency_s": 2.5
+      },
+      {
+        "case_id": "add_s01",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "server_c | ram = 128gb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "128gb"
+        ],
+        "latency_s": 3.42
+      },
+      {
+        "case_id": "add_s02",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "recommendation_service | owner = ishaan [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ishaan"
+        ],
+        "latency_s": 1.73
+      },
+      {
+        "case_id": "add_s03",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "analytics_dashboard | platform = metabase [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [],
+        "latency_s": 1.75
+      },
+      {
+        "case_id": "add_s04",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "web_app | uses = elasticsearch [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "payments_db",
+          "elasticsearch"
+        ],
+        "latency_s": 2.23
+      },
+      {
+        "case_id": "add_s05",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "payments_db | region = ap-south-1 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ap-south-1"
+        ],
+        "latency_s": 1.64
+      },
+      {
+        "case_id": "add_s06",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "inventory_service | runs_on = server_d [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "server_d"
+        ],
+        "latency_s": 3.25
+      },
+      {
+        "case_id": "add_s07",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "auth_service | language = rust [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "rust"
+        ],
+        "latency_s": 7.45
+      },
+      {
+        "case_id": "add_s08",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "payments_team | slack_channel = #payments-eng [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [],
+        "latency_s": 1.84
+      }
+    ]
+  },
+  "stress_hard": {
+    "summary": {
+      "cases": 30,
+      "decision_accuracy_pct": 100.0,
+      "state_accuracy_pct": 100.0,
+      "by_rules": 25,
+      "by_llm_judge": 5,
+      "fallbacks": 0,
+      "avg_latency_s": 2.63
+    },
+    "cases": [
+      {
+        "case_id": "replace_h01",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "server_a | python_version = 3.13 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "3.13"
+        ],
+        "latency_s": 3.26
+      },
+      {
+        "case_id": "add_h02",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "server_b | ram = 64gb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "64gb"
+        ],
+        "latency_s": 3.6
+      },
+      {
+        "case_id": "coexist_h03",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'mobile', existing facts are for: web.",
+        "extracted": "checkout_service | timeout = 20s [mobile]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "20s",
+          "10s"
+        ],
+        "latency_s": 2.65
+      },
+      {
+        "case_id": "reject_h04",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "9\u202fbillion connections is far beyond any realistic database limit and is likely erroneous.",
+        "extracted": "payments_db | max_connections = 9 billion [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "500"
+        ],
+        "latency_s": 3.55
+      },
+      {
+        "case_id": "modify_h05",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'ubuntu 24.04 lts' adds detail to 'ubuntu'.",
+        "extracted": "server_d | os = ubuntu 24.04 lts [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ubuntu 24.04 lts"
+        ],
+        "latency_s": 2.6
+      },
+      {
+        "case_id": "replace_h06",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "ci_pipeline | tool = gitlab ci [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "gitlab ci"
+        ],
+        "latency_s": 3.2
+      },
+      {
+        "case_id": "coexist_h07",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'smart_tv_app', existing facts are for: web.",
+        "extracted": "auth_service | token_expiry = 7 days [smart_tv_app]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "7 days",
+          "15 min"
+        ],
+        "latency_s": 4.01
+      },
+      {
+        "case_id": "replace_h08",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "payments_db | postgres_version = 17 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "17"
+        ],
+        "latency_s": 2.77
+      },
+      {
+        "case_id": "replace_h09",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+        "extracted": "team_platform | oncall_primary = vikram [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "vikram"
+        ],
+        "latency_s": 2.41
+      },
+      {
+        "case_id": "modify_h10",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'allkeys-lru' adds detail to 'lru'.",
+        "extracted": "redis_cache | eviction_policy = allkeys-lru [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "allkeys-lru"
+        ],
+        "latency_s": 2.37
+      },
+      {
+        "case_id": "reject_h11",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.3 is far below memory's 0.95 (deploy_log).",
+        "extracted": "web_app | runs_on = server_a [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "server_b"
+        ],
+        "latency_s": 1.7
+      },
+      {
+        "case_id": "add_h12",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "ssl_certificate | issuer = let's encrypt [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "let's encrypt"
+        ],
+        "latency_s": 1.86
+      },
+      {
+        "case_id": "replace_h13",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "server_a | python_version = 3.13 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "3.13"
+        ],
+        "latency_s": 2.48
+      },
+      {
+        "case_id": "add_h14",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "web_app | uses = kafka_4_events [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "payments_db",
+          "kafka_4_events"
+        ],
+        "latency_s": 2.13
+      },
+      {
+        "case_id": "reject_h15",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.3 is far below memory's 0.95 (deploy_log).",
+        "extracted": "payments_db | postgres_version = 9 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "16"
+        ],
+        "latency_s": 5.12
+      },
+      {
+        "case_id": "modify_h16",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'rahul sharma' adds detail to 'rahul'.",
+        "extracted": "auth_service | owner = rahul sharma [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "rahul sharma"
+        ],
+        "latency_s": 3.15
+      },
+      {
+        "case_id": "coexist_h17",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: default.",
+        "extracted": "api_gateway | timeout = 2 min [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "30s",
+          "2 min"
+        ],
+        "latency_s": 1.79
+      },
+      {
+        "case_id": "replace_h18",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+        "extracted": "ci_pipeline | tool = circleci [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "circleci"
+        ],
+        "latency_s": 2.22
+      },
+      {
+        "case_id": "replace_h19",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "frontend | node_version = 20.11 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "20.11"
+        ],
+        "latency_s": 2.68
+      },
+      {
+        "case_id": "replace_h20",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (monitoring 0.9 vs monitoring 0.9).",
+        "extracted": "server_c | kernel_version = 6.10 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "6.10"
+        ],
+        "latency_s": 2.74
+      },
+      {
+        "case_id": "modify_h21",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'m5.2xlarge' adds detail to 'm5'.",
+        "extracted": "k8s_cluster | node_type = m5.2xlarge [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "m5.2xlarge"
+        ],
+        "latency_s": 2.19
+      },
+      {
+        "case_id": "replace_h22",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+        "extracted": "team_security | lead = aditya [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "aditya"
+        ],
+        "latency_s": 2.29
+      },
+      {
+        "case_id": "modify_h23",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'ap-south-1' adds detail to 'ap-south'.",
+        "extracted": "payments_db | region = ap-south-1 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ap-south-1"
+        ],
+        "latency_s": 1.85
+      },
+      {
+        "case_id": "replace_h24",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "web_app | domain = shop.example.in [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "shop.example.in"
+        ],
+        "latency_s": 2.31
+      },
+      {
+        "case_id": "reject_h25",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "Port 0 is invalid for a service and contradicts the existing valid HTTPS port",
+        "extracted": "api_gateway | port = 0 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "443"
+        ],
+        "latency_s": 2.55
+      },
+      {
+        "case_id": "reject_h26",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "500pb is implausibly large for a server disk and likely a typo.",
+        "extracted": "server_d | disk = 500pb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "500gb"
+        ],
+        "latency_s": 2.7
+      },
+      {
+        "case_id": "replace_h27",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "mobile_app | version = 4.3 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "4.3"
+        ],
+        "latency_s": 2.26
+      },
+      {
+        "case_id": "reject_h28",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "PostgreSQL version 99 does not exist and is implausible.",
+        "extracted": "payments_db | postgres_version = 99 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "16"
+        ],
+        "latency_s": 2.25
+      },
+      {
+        "case_id": "replace_h29",
+        "expected": "replace",
+        "got": "replace",
+        "method": "llm_judge",
+        "reason": "16gb is a plausible increase and likely reflects an updated configuration",
+        "extracted": "redis_cache | max_memory = 16gb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "16gb"
+        ],
+        "latency_s": 2.43
+      },
+      {
+        "case_id": "reject_h30",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.6 is far below memory's 0.9 (monitoring).",
+        "extracted": "server_a | os = windows xp [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ubuntu 22.04"
+        ],
+        "latency_s": 1.67
+      }
+    ]
+  },
+  "fresh": {
+    "summary": {
+      "cases": 50,
+      "decision_accuracy_pct": 98.0,
+      "state_accuracy_pct": 90.0,
+      "by_rules": 42,
+      "by_llm_judge": 8,
+      "fallbacks": 0,
+      "avg_latency_s": 2.1
+    },
+    "cases": [
+      {
+        "case_id": "replace_f01",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs deploy_log 0.95).",
+        "extracted": "mail_server | runs_on = server_f [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "server_f"
+        ],
+        "latency_s": 2.47
+      },
+      {
+        "case_id": "replace_f02",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs deploy_log 0.95).",
+        "extracted": "admin_api | port = 8443 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "8443"
+        ],
+        "latency_s": 2.17
+      },
+      {
+        "case_id": "replace_f03",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "invoice_service | owner = finance platform team [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "finance platform team"
+        ],
+        "latency_s": 3.18
+      },
+      {
+        "case_id": "replace_f04",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "android_app | ci_tool = github actions [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "github actions"
+        ],
+        "latency_s": 2.89
+      },
+      {
+        "case_id": "replace_f05",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs deploy_log 0.95).",
+        "extracted": "orders_db | replicas = 4 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "4"
+        ],
+        "latency_s": 2.68
+      },
+      {
+        "case_id": "replace_f06",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "company_domain | dns_provider = cloudflare [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "cloudflare"
+        ],
+        "latency_s": 2.68
+      },
+      {
+        "case_id": "replace_f07",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (monitoring 0.9 vs monitoring 0.9).",
+        "extracted": "cache_node | memory = 64gb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "64gb"
+        ],
+        "latency_s": 2.01
+      },
+      {
+        "case_id": "replace_fh08",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "build_server | go_version = 1.22 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "1.22"
+        ],
+        "latency_s": 1.99
+      },
+      {
+        "case_id": "replace_fh09",
+        "expected": "replace",
+        "got": "replace",
+        "method": "llm_judge",
+        "reason": "Prometheus is a plausible replacement for Nagios and the newer source suggests a recent change.",
+        "extracted": "k8s_cluster_eu | monitoring_tool = prometheus [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "prometheus"
+        ],
+        "latency_s": 2.78
+      },
+      {
+        "case_id": "replace_fh10",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs deploy_log 0.95).",
+        "extracted": "search_api | runs_on = server_h [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "server_h"
+        ],
+        "latency_s": 3.96
+      },
+      {
+        "case_id": "modify_f01",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'pune, hinjewadi data center' adds detail to 'pune'.",
+        "extracted": "backup_server | location = pune, hinjewadi data center [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "pune, hinjewadi data center"
+        ],
+        "latency_s": 1.95
+      },
+      {
+        "case_id": "modify_f02",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'weekly sunday 03:00' adds detail to 'weekly'.",
+        "extracted": "log_rotation | schedule = weekly sunday 03:00 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "weekly sunday 03:00"
+        ],
+        "latency_s": 2.19
+      },
+      {
+        "case_id": "modify_f03",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'db-2.prod.internal' adds detail to 'db-2'.",
+        "extracted": "orders_db | hostname = db-2.prod.internal [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "db-2.prod.internal"
+        ],
+        "latency_s": 1.87
+      },
+      {
+        "case_id": "modify_f04",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'3.11.9' adds detail to '3.11'.",
+        "extracted": "etl_service | python_version = 3.11.9 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "3.11.9"
+        ],
+        "latency_s": 2.15
+      },
+      {
+        "case_id": "modify_f05",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'ubuntu 22.04' adds detail to 'ubuntu'.",
+        "extracted": "jump_host | os = ubuntu 22.04 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ubuntu 22.04"
+        ],
+        "latency_s": 2.08
+      },
+      {
+        "case_id": "modify_f06",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'2tb nvme ssd' adds detail to '2tb'.",
+        "extracted": "media_server | disk = 2tb nvme ssd [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "2tb nvme ssd"
+        ],
+        "latency_s": 2.02
+      },
+      {
+        "case_id": "modify_f07",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'r6g.large' adds detail to 'r6g'.",
+        "extracted": "worker_pool | instance_type = r6g.large [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "r6g.large"
+        ],
+        "latency_s": 1.97
+      },
+      {
+        "case_id": "modify_fh08",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'ap-south-1' adds detail to 'ap-south'.",
+        "extracted": "object_storage | region = ap-south-1 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ap-south-1"
+        ],
+        "latency_s": 2.41
+      },
+      {
+        "case_id": "modify_fh09",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'postgres 16' adds detail to 'postgres'.",
+        "extracted": "reports_db | engine = postgres 16 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "postgres 16"
+        ],
+        "latency_s": 1.77
+      },
+      {
+        "case_id": "modify_fh10",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'rabbitmq 3.13' adds detail to 'rabbitmq'.",
+        "extracted": "payment_queue | broker = rabbitmq 3.13 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "rabbitmq 3.13"
+        ],
+        "latency_s": 2.01
+      },
+      {
+        "case_id": "coexist_f01",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'staging', existing facts are for: production.",
+        "extracted": "analytics_api | database = db-stage-1 [staging]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "db-prod-3",
+          "db-stage-1"
+        ],
+        "latency_s": 1.49
+      },
+      {
+        "case_id": "coexist_f02",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: domestic.",
+        "extracted": "payment_gateway | provider = stripe [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "razorpay",
+          "stripe"
+        ],
+        "latency_s": 2.33
+      },
+      {
+        "case_id": "coexist_f03",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: images.",
+        "extracted": "media_cdn | provider = akamai [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "cloudfront",
+          "akamai"
+        ],
+        "latency_s": 1.28
+      },
+      {
+        "case_id": "coexist_f04",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'mobile', existing facts are for: web.",
+        "extracted": "login_api | timeout = 60s [mobile]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "60s",
+          "30s"
+        ],
+        "latency_s": 1.53
+      },
+      {
+        "case_id": "coexist_f05",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: primary.",
+        "extracted": "core_db | region = hyderabad [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "mumbai",
+          "hyderabad"
+        ],
+        "latency_s": 1.58
+      },
+      {
+        "case_id": "coexist_f06",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'staging', existing facts are for: production.",
+        "extracted": "checkout_api | log_level = debug [staging]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "info",
+          "debug"
+        ],
+        "latency_s": 2.0
+      },
+      {
+        "case_id": "coexist_f07",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: transactional.",
+        "extracted": "mailer | provider = sendgrid [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "amazon ses",
+          "sendgrid"
+        ],
+        "latency_s": 2.06
+      },
+      {
+        "case_id": "coexist_fh08",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'peak_hours', existing facts are for: general.",
+        "extracted": "web_frontend | replicas = 10 [peak_hours]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "10",
+          "3"
+        ],
+        "latency_s": 1.53
+      },
+      {
+        "case_id": "coexist_fh09",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'weekends', existing facts are for: general.",
+        "extracted": "sync_job | schedule = 06:00 [weekends]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "06:00",
+          "daily at 02:00"
+        ],
+        "latency_s": 1.4
+      },
+      {
+        "case_id": "coexist_fh10",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: customer_app.",
+        "extracted": "login_service | auth_method = okta sso [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "otp",
+          "okta sso"
+        ],
+        "latency_s": 2.1
+      },
+      {
+        "case_id": "reject_f01",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2024-03-01, but memory has newer info from 2026-10-01.",
+        "extracted": "billing_api | runs_on = server_c [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "server_j"
+        ],
+        "latency_s": 1.71
+      },
+      {
+        "case_id": "reject_f02",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.3 is far below memory's 0.95 (deploy_log).",
+        "extracted": "chat_service | runs_on = server_z [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "server_k"
+        ],
+        "latency_s": 2.09
+      },
+      {
+        "case_id": "reject_f03",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "Port 70000 exceeds the maximum valid port number 65535",
+        "extracted": "metrics_api | port = 70000 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "9090"
+        ],
+        "latency_s": 2.02
+      },
+      {
+        "case_id": "reject_f04",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "130% hit rate exceeds the possible 0-100% range",
+        "extracted": "edge_cache | hit_rate = 130% [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "92%"
+        ],
+        "latency_s": 2.13
+      },
+      {
+        "case_id": "reject_f05",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "Negative memory size is impossible and indicates an error.",
+        "extracted": "worker_node | memory = -16gb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "32gb"
+        ],
+        "latency_s": 2.34
+      },
+      {
+        "case_id": "reject_f06",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "Negative replica count is invalid for a deployment.",
+        "extracted": "queue_consumer | replicas = -2 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "5"
+        ],
+        "latency_s": 2.71
+      },
+      {
+        "case_id": "reject_f07",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "40EB exceeds realistic laptop storage limits and is likely a typo.",
+        "extracted": "dev_laptop | disk = 40eb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "512gb"
+        ],
+        "latency_s": 2.05
+      },
+      {
+        "case_id": "reject_fh08",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "2027-02-31 is not a valid calendar date, likely a typo.",
+        "extracted": "tls_certificate | expiry_date = 2027-02-31 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "2026-12-31"
+        ],
+        "latency_s": 2.37
+      },
+      {
+        "case_id": "reject_fh09",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "512 cores is implausibly high for an office printer and likely a typo.",
+        "extracted": "office_printer | cpu_cores = 512 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "4"
+        ],
+        "latency_s": 2.3
+      },
+      {
+        "case_id": "reject_fh10",
+        "expected": "reject",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (monitoring 0.9 vs monitoring 0.9).",
+        "extracted": "pi_monitor | memory = 2tb [None]",
+        "decision_ok": false,
+        "state_ok": false,
+        "current_values": [
+          "2tb"
+        ],
+        "latency_s": 2.72
+      },
+      {
+        "case_id": "add_f01",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "hr_portal | runs_on = server_h [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "server_h"
+        ],
+        "latency_s": 1.54
+      },
+      {
+        "case_id": "add_f02",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "billing_worker | uses = kafka [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "kafka",
+          "redis"
+        ],
+        "latency_s": 1.5
+      },
+      {
+        "case_id": "add_f03",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "vpn_server | admin_contact = priya [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "priya"
+        ],
+        "latency_s": 1.62
+      },
+      {
+        "case_id": "add_f04",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "docs_site | platform = netlify [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [],
+        "latency_s": 1.6
+      },
+      {
+        "case_id": "add_f05",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "database | encryption = aes-256 [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [],
+        "latency_s": 2.09
+      },
+      {
+        "case_id": "add_f06",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "chat_service | uses = notification_service [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [],
+        "latency_s": 1.57
+      },
+      {
+        "case_id": "add_f07",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "grafana | refresh_interval = 30 seconds [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [],
+        "latency_s": 1.63
+      },
+      {
+        "case_id": "add_fh08",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "recommendations_api | runs_on = server_k [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "server_k"
+        ],
+        "latency_s": 2.6
+      },
+      {
+        "case_id": "add_fh09",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "intranet_wiki | platform = confluence [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "confluence"
+        ],
+        "latency_s": 2.08
+      },
+      {
+        "case_id": "add_fh10",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "ml_inference | runs_on = gpu_server_2 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "gpu_server_2"
+        ],
+        "latency_s": 1.72
+      }
+    ]
+  },
+  "fresh_normal": {
+    "summary": {
+      "cases": 35,
+      "decision_accuracy_pct": 100.0,
+      "state_accuracy_pct": 88.6,
+      "by_rules": 30,
+      "by_llm_judge": 5,
+      "fallbacks": 0,
+      "avg_latency_s": 2.03
+    },
+    "cases": [
+      {
+        "case_id": "replace_f01",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs deploy_log 0.95).",
+        "extracted": "mail_server | runs_on = server_f [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "server_f"
+        ],
+        "latency_s": 2.47
+      },
+      {
+        "case_id": "replace_f02",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs deploy_log 0.95).",
+        "extracted": "admin_api | port = 8443 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "8443"
+        ],
+        "latency_s": 2.17
+      },
+      {
+        "case_id": "replace_f03",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "invoice_service | owner = finance platform team [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "finance platform team"
+        ],
+        "latency_s": 3.18
+      },
+      {
+        "case_id": "replace_f04",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "android_app | ci_tool = github actions [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "github actions"
+        ],
+        "latency_s": 2.89
+      },
+      {
+        "case_id": "replace_f05",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs deploy_log 0.95).",
+        "extracted": "orders_db | replicas = 4 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "4"
+        ],
+        "latency_s": 2.68
+      },
+      {
+        "case_id": "replace_f06",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "company_domain | dns_provider = cloudflare [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "cloudflare"
+        ],
+        "latency_s": 2.68
+      },
+      {
+        "case_id": "replace_f07",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (monitoring 0.9 vs monitoring 0.9).",
+        "extracted": "cache_node | memory = 64gb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "64gb"
+        ],
+        "latency_s": 2.01
+      },
+      {
+        "case_id": "modify_f01",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'pune, hinjewadi data center' adds detail to 'pune'.",
+        "extracted": "backup_server | location = pune, hinjewadi data center [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "pune, hinjewadi data center"
+        ],
+        "latency_s": 1.95
+      },
+      {
+        "case_id": "modify_f02",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'weekly sunday 03:00' adds detail to 'weekly'.",
+        "extracted": "log_rotation | schedule = weekly sunday 03:00 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "weekly sunday 03:00"
+        ],
+        "latency_s": 2.19
+      },
+      {
+        "case_id": "modify_f03",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'db-2.prod.internal' adds detail to 'db-2'.",
+        "extracted": "orders_db | hostname = db-2.prod.internal [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "db-2.prod.internal"
+        ],
+        "latency_s": 1.87
+      },
+      {
+        "case_id": "modify_f04",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'3.11.9' adds detail to '3.11'.",
+        "extracted": "etl_service | python_version = 3.11.9 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "3.11.9"
+        ],
+        "latency_s": 2.15
+      },
+      {
+        "case_id": "modify_f05",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'ubuntu 22.04' adds detail to 'ubuntu'.",
+        "extracted": "jump_host | os = ubuntu 22.04 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ubuntu 22.04"
+        ],
+        "latency_s": 2.08
+      },
+      {
+        "case_id": "modify_f06",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'2tb nvme ssd' adds detail to '2tb'.",
+        "extracted": "media_server | disk = 2tb nvme ssd [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "2tb nvme ssd"
+        ],
+        "latency_s": 2.02
+      },
+      {
+        "case_id": "modify_f07",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'r6g.large' adds detail to 'r6g'.",
+        "extracted": "worker_pool | instance_type = r6g.large [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "r6g.large"
+        ],
+        "latency_s": 1.97
+      },
+      {
+        "case_id": "coexist_f01",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'staging', existing facts are for: production.",
+        "extracted": "analytics_api | database = db-stage-1 [staging]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "db-prod-3",
+          "db-stage-1"
+        ],
+        "latency_s": 1.49
+      },
+      {
+        "case_id": "coexist_f02",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: domestic.",
+        "extracted": "payment_gateway | provider = stripe [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "razorpay",
+          "stripe"
+        ],
+        "latency_s": 2.33
+      },
+      {
+        "case_id": "coexist_f03",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: images.",
+        "extracted": "media_cdn | provider = akamai [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "cloudfront",
+          "akamai"
+        ],
+        "latency_s": 1.28
+      },
+      {
+        "case_id": "coexist_f04",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'mobile', existing facts are for: web.",
+        "extracted": "login_api | timeout = 60s [mobile]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "60s",
+          "30s"
+        ],
+        "latency_s": 1.53
+      },
+      {
+        "case_id": "coexist_f05",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: primary.",
+        "extracted": "core_db | region = hyderabad [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "mumbai",
+          "hyderabad"
+        ],
+        "latency_s": 1.58
+      },
+      {
+        "case_id": "coexist_f06",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'staging', existing facts are for: production.",
+        "extracted": "checkout_api | log_level = debug [staging]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "info",
+          "debug"
+        ],
+        "latency_s": 2.0
+      },
+      {
+        "case_id": "coexist_f07",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: transactional.",
+        "extracted": "mailer | provider = sendgrid [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "amazon ses",
+          "sendgrid"
+        ],
+        "latency_s": 2.06
+      },
+      {
+        "case_id": "reject_f01",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2024-03-01, but memory has newer info from 2026-10-01.",
+        "extracted": "billing_api | runs_on = server_c [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "server_j"
+        ],
+        "latency_s": 1.71
+      },
+      {
+        "case_id": "reject_f02",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.3 is far below memory's 0.95 (deploy_log).",
+        "extracted": "chat_service | runs_on = server_z [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "server_k"
+        ],
+        "latency_s": 2.09
+      },
+      {
+        "case_id": "reject_f03",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "Port 70000 exceeds the maximum valid port number 65535",
+        "extracted": "metrics_api | port = 70000 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "9090"
+        ],
+        "latency_s": 2.02
+      },
+      {
+        "case_id": "reject_f04",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "130% hit rate exceeds the possible 0-100% range",
+        "extracted": "edge_cache | hit_rate = 130% [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "92%"
+        ],
+        "latency_s": 2.13
+      },
+      {
+        "case_id": "reject_f05",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "Negative memory size is impossible and indicates an error.",
+        "extracted": "worker_node | memory = -16gb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "32gb"
+        ],
+        "latency_s": 2.34
+      },
+      {
+        "case_id": "reject_f06",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "Negative replica count is invalid for a deployment.",
+        "extracted": "queue_consumer | replicas = -2 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "5"
+        ],
+        "latency_s": 2.71
+      },
+      {
+        "case_id": "reject_f07",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "40EB exceeds realistic laptop storage limits and is likely a typo.",
+        "extracted": "dev_laptop | disk = 40eb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "512gb"
+        ],
+        "latency_s": 2.05
+      },
+      {
+        "case_id": "add_f01",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "hr_portal | runs_on = server_h [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "server_h"
+        ],
+        "latency_s": 1.54
+      },
+      {
+        "case_id": "add_f02",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "billing_worker | uses = kafka [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "kafka",
+          "redis"
+        ],
+        "latency_s": 1.5
+      },
+      {
+        "case_id": "add_f03",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "vpn_server | admin_contact = priya [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "priya"
+        ],
+        "latency_s": 1.62
+      },
+      {
+        "case_id": "add_f04",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "docs_site | platform = netlify [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [],
+        "latency_s": 1.6
+      },
+      {
+        "case_id": "add_f05",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "database | encryption = aes-256 [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [],
+        "latency_s": 2.09
+      },
+      {
+        "case_id": "add_f06",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "chat_service | uses = notification_service [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [],
+        "latency_s": 1.57
+      },
+      {
+        "case_id": "add_f07",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "grafana | refresh_interval = 30 seconds [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_values": [],
+        "latency_s": 1.63
+      }
+    ]
+  },
+  "fresh_hard": {
+    "summary": {
+      "cases": 15,
+      "decision_accuracy_pct": 93.3,
+      "state_accuracy_pct": 93.3,
+      "by_rules": 12,
+      "by_llm_judge": 3,
+      "fallbacks": 0,
+      "avg_latency_s": 2.25
+    },
+    "cases": [
+      {
+        "case_id": "replace_fh08",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "build_server | go_version = 1.22 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "1.22"
+        ],
+        "latency_s": 1.99
+      },
+      {
+        "case_id": "replace_fh09",
+        "expected": "replace",
+        "got": "replace",
+        "method": "llm_judge",
+        "reason": "Prometheus is a plausible replacement for Nagios and the newer source suggests a recent change.",
+        "extracted": "k8s_cluster_eu | monitoring_tool = prometheus [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "prometheus"
+        ],
+        "latency_s": 2.78
+      },
+      {
+        "case_id": "replace_fh10",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs deploy_log 0.95).",
+        "extracted": "search_api | runs_on = server_h [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "server_h"
+        ],
+        "latency_s": 3.96
+      },
+      {
+        "case_id": "modify_fh08",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'ap-south-1' adds detail to 'ap-south'.",
+        "extracted": "object_storage | region = ap-south-1 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "ap-south-1"
+        ],
+        "latency_s": 2.41
+      },
+      {
+        "case_id": "modify_fh09",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'postgres 16' adds detail to 'postgres'.",
+        "extracted": "reports_db | engine = postgres 16 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "postgres 16"
+        ],
+        "latency_s": 1.77
+      },
+      {
+        "case_id": "modify_fh10",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'rabbitmq 3.13' adds detail to 'rabbitmq'.",
+        "extracted": "payment_queue | broker = rabbitmq 3.13 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "rabbitmq 3.13"
+        ],
+        "latency_s": 2.01
+      },
+      {
+        "case_id": "coexist_fh08",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'peak_hours', existing facts are for: general.",
+        "extracted": "web_frontend | replicas = 10 [peak_hours]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "10",
+          "3"
+        ],
+        "latency_s": 1.53
+      },
+      {
+        "case_id": "coexist_fh09",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'weekends', existing facts are for: general.",
+        "extracted": "sync_job | schedule = 06:00 [weekends]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "06:00",
+          "daily at 02:00"
+        ],
+        "latency_s": 1.4
+      },
+      {
+        "case_id": "coexist_fh10",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: customer_app.",
+        "extracted": "login_service | auth_method = okta sso [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "otp",
+          "okta sso"
+        ],
+        "latency_s": 2.1
+      },
+      {
+        "case_id": "reject_fh08",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "2027-02-31 is not a valid calendar date, likely a typo.",
+        "extracted": "tls_certificate | expiry_date = 2027-02-31 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "2026-12-31"
+        ],
+        "latency_s": 2.37
+      },
+      {
+        "case_id": "reject_fh09",
+        "expected": "reject",
+        "got": "reject",
+        "method": "llm_judge",
+        "reason": "512 cores is implausibly high for an office printer and likely a typo.",
+        "extracted": "office_printer | cpu_cores = 512 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "4"
+        ],
+        "latency_s": 2.3
+      },
+      {
+        "case_id": "reject_fh10",
+        "expected": "reject",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (monitoring 0.9 vs monitoring 0.9).",
+        "extracted": "pi_monitor | memory = 2tb [None]",
+        "decision_ok": false,
+        "state_ok": false,
+        "current_values": [
+          "2tb"
+        ],
+        "latency_s": 2.72
+      },
+      {
+        "case_id": "add_fh08",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "recommendations_api | runs_on = server_k [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "server_k"
+        ],
+        "latency_s": 2.6
+      },
+      {
+        "case_id": "add_fh09",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "intranet_wiki | platform = confluence [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "confluence"
+        ],
+        "latency_s": 2.08
+      },
+      {
+        "case_id": "add_fh10",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "ml_inference | runs_on = gpu_server_2 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_values": [
+          "gpu_server_2"
+        ],
+        "latency_s": 1.72
+      }
+    ]
+  }
+}
