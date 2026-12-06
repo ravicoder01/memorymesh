@@ -13,6 +13,8 @@ DATASETS = {
     "dev": ROOT / "data" / "conflict_cases.json",
     "test": ROOT / "data" / "test_cases.json",
     "stress": ROOT / "data" / "stress_cases.json",
+    # Written after the v2 engine changes and frozen in git before the first run
+    "fresh": ROOT / "data" / "fresh_cases.json",
 }
 RESULTS_FILE = ROOT / "evaluation" / "results" / "e2e_v3.json"
 
@@ -103,12 +105,12 @@ def main():
                 print(f"        why: {row['reason']}")
                 print(f"        current: {row['current_values']}")
         results[name] = {"summary": summarize(rows), "cases": rows}
-        if name == "stress":
-            # Report the deliberately hard half on its own, so it can't hide inside the average
-            hard = [r for r in rows if "_h" in r["case_id"]]
-            normal = [r for r in rows if "_h" not in r["case_id"]]
-            results["stress_normal"] = {"summary": summarize(normal), "cases": normal}
-            results["stress_hard"] = {"summary": summarize(hard), "cases": hard}
+        if name in ("stress", "fresh"):
+            # Report the deliberately hard cases on their own, so they can't hide inside the average
+            hard = [r for r in rows if re.search(r"_f?h\d", r["case_id"])]
+            normal = [r for r in rows if r not in hard]
+            results[f"{name}_normal"] = {"summary": summarize(normal), "cases": normal}
+            results[f"{name}_hard"] = {"summary": summarize(hard), "cases": hard}
 
     print("\n===== Summary =====")
     for name, data in results.items():
