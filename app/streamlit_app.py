@@ -221,29 +221,23 @@ with st.sidebar:
 now = now_utc()
 current_facts = store.get_all_as_of(now)
 events = store.get_events(500)
-e2e = load_result("e2e_v2.json") or load_result("e2e_v1.json")
+e2e = load_result("e2e_v3.json") or load_result("e2e_v2.json")
+e2e_v1 = load_result("e2e_v2.json")  # results of the v1 decision engine
 
 
-def combined_heldout(results):
-    """Test + stress cases together: the headline number reported in the README."""
+def headline(results):
+    """The fresh held-out set (written for v2, frozen before the first run) is the headline number."""
     if not results:
         return None
-    rows = [r for name in ("test", "stress") if name in results for r in results[name]["cases"]]
-    if not rows:
-        return None
-    return {
-        "cases": len(rows),
-        "decision_accuracy_pct": round(100 * sum(r["decision_ok"] for r in rows) / len(rows), 1),
-        "state_accuracy_pct": round(100 * sum(r["state_ok"] for r in rows) / len(rows), 1),
-        "by_rules": sum(r["method"] == "rule" for r in rows),
-        "by_llm_judge": sum(r["method"] == "llm_judge" for r in rows),
-        "avg_latency_s": round(sum(r["latency_s"] for r in rows) / len(rows), 2),
-    }
+    for name in ("fresh", "test"):
+        if name in results:
+            return results[name]["summary"]
+    return None
 
 
-heldout = combined_heldout(e2e)
+heldout = headline(e2e)
 heldout_pct = heldout["decision_accuracy_pct"] if heldout else None
-heldout_label = f"decision accuracy on {heldout['cases']} held-out cases" if heldout else "held-out accuracy"
+heldout_label = f"decision accuracy on {heldout['cases']} fresh held-out cases" if heldout else "held-out accuracy"
 
 st.markdown("<div style='font-size:2.4rem;font-weight:700;line-height:1.2'>🧠 MemoryMesh</div>"
             "<div style='color:#9AA4B2;font-size:1.05rem;margin:0.3rem 0 1.2rem 0'>Memory that knows "
@@ -412,8 +406,9 @@ with tab_eval:
         st.markdown("#### End-to-end accuracy (extract → resolve → decide → graph)")
         rows = []
         sets = [("dev", "Dev set (used to build the rules)"), ("test", "Held-out test set"),
-                ("stress", "Stress set (all 70)"), ("stress_normal", "  · stress: normal (40)"),
-                ("stress_hard", "  · stress: deliberately hard (30)")]
+                ("fresh", "Fresh held-out set (written for v2)"), ("fresh_normal", "  · fresh: normal (35)"),
+                ("fresh_hard", "  · fresh: deliberately hard (15)"),
+                ("stress", "Stress set (used for v1 error analysis)")]
         for name, label in sets:
             if name not in e2e:
                 continue
@@ -421,15 +416,25 @@ with tab_eval:
             rows.append({"set": label, "cases": s["cases"], "decision accuracy %": s["decision_accuracy_pct"],
                          "state accuracy %": s["state_accuracy_pct"], "by rules": s["by_rules"],
                          "by LLM judge": s["by_llm_judge"], "avg latency (s)": s["avg_latency_s"]})
-        if heldout and "stress" in e2e:
-            rows.append({"set": "All held-out (test + stress)", "cases": heldout["cases"],
-                         "decision accuracy %": heldout["decision_accuracy_pct"],
-                         "state accuracy %": heldout["state_accuracy_pct"], "by rules": heldout["by_rules"],
-                         "by LLM judge": heldout["by_llm_judge"], "avg latency (s)": heldout["avg_latency_s"]})
         st.dataframe(pd.DataFrame(rows), hide_index=True)
         st.caption("State accuracy checks the memory itself after each decision, not only the decision label. "
-                   "The 30 hard stress cases were written to find the system's limits; see the README for the "
-                   "failure categories.")
+                   "The fresh set was committed to git before its first run. See the README for the "
+                   "remaining failure categories.")
+
+        if e2e_v1 and e2e is not e2e_v1:
+            st.markdown("#### v1 → v2 (decision accuracy %)")
+            compare = []
+            for name, label in [("test", "Test (30, held out)"), ("stress", "Stress (70)"),
+                                ("fresh", "Fresh (50, held out)")]:
+                compare.append({
+                    "set": label,
+                    "v1": e2e_v1[name]["summary"]["decision_accuracy_pct"] if name in e2e_v1 else None,
+                    "v2": e2e[name]["summary"]["decision_accuracy_pct"] if name in e2e else None,
+                })
+            st.dataframe(pd.DataFrame(compare), hide_index=True)
+            st.caption("v2 adds sanity checks before the trust rule and version-aware comparison, based on an "
+                       "analysis of v1's stress failures. The stress set was used for that analysis, so the "
+                       "fresh set is the fair test.")
 
     versions = []
     for v in ["v1", "v2", "v3", "v4"]:
@@ -442,7 +447,8 @@ with tab_eval:
         st.bar_chart(pd.DataFrame(versions).set_index("version"))
 
     if e2e:
-        for name, title in [("test", "Held-out test cases"), ("stress", "Stress test cases")]:
+        for name, title in [("fresh", "Fresh held-out cases"), ("test", "Held-out test cases"),
+                            ("stress", "Stress test cases")]:
             if name in e2e:
                 st.markdown(f"#### {title}")
                 st.dataframe(pd.DataFrame(e2e[name]["cases"])[
