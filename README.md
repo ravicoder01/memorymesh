@@ -1,5 +1,7 @@
 # 🧠 MemoryMesh
 
+[![tests](https://github.com/ravicoder01/memorymesh/actions/workflows/tests.yml/badge.svg)](https://github.com/ravicoder01/memorymesh/actions/workflows/tests.yml)
+
 ### 🔴 Live demo: **[memorymesh-ravi.streamlit.app](https://memorymesh-ravi.streamlit.app/)**
 
 **Conflict-aware long-term memory for AI agents.**

@@ -3,10 +3,11 @@ from typing import Optional
 
 from pydantic import BaseModel, Field
 
+from src.reasoning.plausibility import check_plausibility
 from src.schema import Decision, Fact
 
 TRUST_GAP = 0.3
-MIN_REFINE_LEN = 3
+MIN_REFINE_LEN = 2
 
 class DecisionResult(BaseModel):
     decision : Decision
@@ -15,8 +16,26 @@ class DecisionResult(BaseModel):
     rule: Optional[str] = None
     affected: list[Fact] = Field(default_factory=list)
 
-def norm(text: str)-> str:
-    return re.sub(r"(^a-z0-9)", "", text.lower())
+def norm(text: str) -> str:
+    """Lowercase, turn punctuation and spaces into single spaces. Dots stay, so versions keep their meaning."""
+    return re.sub(r"[^a-z0-9.]+", " ", text.lower()).strip()
+
+
+def refines(old: str, new: str) -> bool:
+    """True if the new value keeps the old value as a whole word and only adds detail.
+
+    'postgres' -> 'postgres 15'  : refines (detail added)
+    'm5'       -> 'm5.2xlarge'   : refines (more specific size of the same family)
+    '20.1'     -> '20.11'        : NOT a refinement, it is a different version number
+    """
+    if len(old) < MIN_REFINE_LEN or old == new:
+        return False
+    for match in re.finditer(re.escape(old), new):
+        before = new[match.start() - 1] if match.start() > 0 else " "
+        after = new[match.end()] if match.end() < len(new) else " "
+        if not before.isalnum() and not after.isalnum():
+            return True
+    return False
 
 def decide_by_rules(new: Fact, existing: list[Fact]) -> Optional[DecisionResult]:
     """Decide what to do with a new fact. Returns None if the rules are not sure."""
@@ -52,9 +71,13 @@ def decide_by_rules(new: Fact, existing: list[Fact]) -> Optional[DecisionResult]
                               reason=f"Source trust {new.confidence} is far below memory's {old.confidence} "
                                      f"({old.source.value}).")
 
+    # Safety check: a trusted source can still send an impossible value (port 0, 140%).
+    # Do not accept it automatically; let the LLM judge look at it.
+    if check_plausibility(new.attribute, new.value):
+        return None
+
     # Rule 6: the new value adds detail to the old one
-    old_n, new_n = norm(old.value), norm(new.value)
-    if len(old_n) >= MIN_REFINE_LEN and old_n in new_n:
+    if refines(norm(old.value), norm(new.value)):
         return DecisionResult(decision=Decision.MODIFY, rule="refines_old_value", affected=[old],
                               reason=f"'{new.value}' adds detail to '{old.value}'.")
 

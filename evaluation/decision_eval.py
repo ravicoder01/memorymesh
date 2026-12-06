@@ -8,7 +8,7 @@ from src.schema import SOURCE_TRUST, ConflictCase
 
 ROOT = Path(__file__).parent.parent
 CASES_FILE = ROOT / "data" / "conflict_cases.json"
-RESULTS_FILE = ROOT / "evaluation" / "results" / "decision_engine_v1.json"
+RESULTS_FILE = ROOT / "evaluation" / "results" / "decision_engine_v2.json"
 
 
 def main():
@@ -48,7 +48,7 @@ def main():
         "avg_judge_latency_s": round(sum(r["latency_s"] for r in judge_rows)
                                      / max(len(judge_rows), 1), 2),
     }
-    print("\n===== Decision engine v1 summary =====")
+    print("\n===== Decision engine v2 summary =====")
     for k, v in summary.items():
         print(f"{k:20} {v}")
 
