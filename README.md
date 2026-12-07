@@ -12,7 +12,6 @@ MemoryMesh knows what is true now, what was true before, what to reject, and why
 | | |
 |---|---|
 | 🔴 **Live demo** | **[memorymesh-ravi.streamlit.app](https://memorymesh-ravi.streamlit.app/)** — click "Reset demo memory" (takes ~30 s), then the demo story buttons in order |
-| 🎬 **Demo video (3 min)** | _add video link here_ |
 | 📊 **Headline result** | **98% decision accuracy on 50 fresh held-out cases**, frozen in git before the first run (100% on the 30-case test set) |
 
 ---
