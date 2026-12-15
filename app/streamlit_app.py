@@ -85,6 +85,27 @@ def get_mesh() -> MemoryMesh:
     return MemoryMesh()
 
 
+def database_is_up() -> bool:
+    """True if Neo4j answers. A paused or deleted free Aura instance fails here (its address no longer resolves)."""
+    try:
+        get_mesh().store.driver.verify_connectivity()
+        return True
+    except Exception:
+        return False
+
+
+if not database_is_up():
+    st.markdown("<p class='mm-title'>🧠 MemoryMesh</p>", unsafe_allow_html=True)
+    st.warning(
+        "**The demo database is paused right now.** MemoryMesh stores its memory in a free Neo4j cloud "
+        "database, which pauses itself after a few quiet days until it is restarted. "
+        "Please try again a little later."
+    )
+    st.caption("You can still read how it works, and the evaluation results, in the "
+               "[GitHub repository](https://github.com/ravicoder01/memorymesh).")
+    st.button("🔁 Try again")
+    st.stop()
+
 mesh = get_mesh()
 store = mesh.store
 st.session_state.setdefault("log", [])
