@@ -84,7 +84,17 @@ def summarize(rows: list[dict]) -> dict:
 
 
 def main():
-    store = GraphStore()
+    store = GraphStore(sandbox="test")
+    try:
+        evaluate(store)
+    finally:
+        try:
+            store.reset_graph()
+        finally:
+            store.close()
+
+
+def evaluate(store: GraphStore):
     store.setup()
     mesh = MemoryMesh(store)
     results = {}
@@ -117,9 +127,6 @@ def main():
         print(f"{name:5} {data['summary']}")
 
     RESULTS_FILE.write_text(json.dumps(results, indent=2, default=str))
-    store.close()
-    print("\nNote: the graph was reset per case. Run `python -m scripts.seed_demo` to restore the demo.")
-
 
 if __name__ == "__main__":
     main()

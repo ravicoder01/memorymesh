@@ -28,7 +28,7 @@ def load_demo(store: GraphStore) -> dict:
 
 
 def main():
-    store = GraphStore()
+    store = GraphStore(sandbox="demo")
     counts = load_demo(store)
     print(f"Loaded {counts['facts']} facts and {counts['dependencies']} dependencies.")
     print("Impacted if server_a changes:", store.get_impacted("server_a"))

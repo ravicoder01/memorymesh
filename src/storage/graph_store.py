@@ -1,4 +1,7 @@
 import os
+import re
+from copy import copy
+from uuid import uuid4
 from datetime import datetime
 from typing import Optional
 from src.schema import DecisionEvent, Fact, FactStatus
@@ -21,45 +24,142 @@ def _to_fact(subject: str, node) -> Fact:
 class GraphStore:
     """Every read and write to the Neo4j memory graph goes through this class."""
 
-    def __init__(self):
+    _tx = None
+    _scope = None
+    _ready = False
+
+    def __init__(self, *, sandbox=None):
+        prefix = "NEO4J"
+        if sandbox is not None:
+            if sandbox not in ("test", "demo"):
+                raise ValueError("Unknown sandbox")
+            prefix = f"MEMORYMESH_{sandbox.upper()}"
+            uri = os.environ.get(prefix + "_URI", "")
+            if (not re.fullmatch(r"bolt://127[.]0[.]0[.]1:[0-9]+", uri)
+                    or uri == os.getenv("NEO4J_URI")
+                    or os.getenv(prefix + "_DISPOSABLE") != "yes"):
+                raise PermissionError(f"Requires a dedicated disposable local {prefix}_URI")
+            self._scope = "demo" if sandbox == "demo" else uuid4().hex
         self.driver = GraphDatabase.driver(
-            os.getenv("NEO4J_URI"),
-            auth=(os.getenv("NEO4J_USERNAME"), os.getenv("NEO4J_PASSWORD")),
+            os.getenv(prefix + "_URI"),
+            auth=(os.getenv(prefix + "_USERNAME"), os.getenv(prefix + "_PASSWORD")),
             max_connection_lifetime=200,
         )
+        if self._scope:
+            try:
+                self._check_scope()
+            except Exception:
+                self.close()
+                raise
+
+    def _check_scope(self):
+        if not self._scope or self._run(
+            "MATCH (n) WHERE coalesce(n.mm_scope, '') <> $scope RETURN 1 LIMIT 1",
+            scope=self._scope,
+        ):
+            raise PermissionError("Reset requires an empty or exclusively owned sandbox")
+
+    @property
+    def can_reset(self):
+        return self._scope is not None
+
+    def atomic(self, callback):
+        """Bind all store operations to a single managed write transaction."""
+        if not self._ready:
+            self.setup()
+
+        def execute(tx):
+            bound = copy(self)
+            bound._tx = tx
+            return callback(bound)
+
+        with self.driver.session(
+            bookmark_manager=self.driver.execute_query_bookmark_manager
+        ) as session:
+            return session.execute_write(execute)
+
+    def lock_subject(self, subject):
+        # Serialize all contexts and dependency edges of this subject, including
+        # absent keys. A direct property increment takes a Neo4j write lock.
+        self._run("""
+            MERGE (e:Entity {name: $subject})
+            ON CREATE SET e.mm_scope = $scope
+            SET e.mm_revision = coalesce(e.mm_revision, 0) + 1
+        """, subject=subject, scope=self._scope)
+
+    @staticmethod
+    def _response(rows, payload):
+        if not rows:
+            return None
+        if rows[0]["payload"] != payload:
+            raise ValueError("request_id already used with different input")
+        return rows[0]["response"]
+
+    def lookup_request(self, key, payload):
+        rows = self._run("""
+            MATCH (r:MemoryRequest {id: $key})
+            RETURN r.payload AS payload, r.response AS response
+        """, key=key)
+        return self._response(rows, payload)
+
+    def claim_request(self, key, payload):
+        rows = self._run("""
+            MERGE (r:MemoryRequest {id: $key})
+            ON CREATE SET r.payload = $payload, r.mm_scope = $scope
+            RETURN r.payload AS payload, r.response AS response
+        """, key=key, payload=payload, scope=self._scope)
+        return self._response(rows, payload)
+
+    def save_request(self, key, payload, response):
+        rows = self._run("""
+            MATCH (r:MemoryRequest {id: $key, payload: $payload})
+            SET r.response = $response RETURN r.id
+        """, key=key, payload=payload, response=response)
+
+        if len(rows) != 1:
+            raise RuntimeError("Request disappeared before commit")
 
     def close(self) -> None:
         self.driver.close()
 
     def _run(self, query: str, **params):
+        if self._tx is not None:
+            return list(self._tx.run(query, params))
         records, _, _ = self.driver.execute_query(query, params)
         return records
 
     def setup(self) -> None:
         """Create constraints and indexes. Safe to run many times."""
-        self._run("CREATE CONSTRAINT entity_name IF NOT EXISTS "
+        self._run("CREATE CONSTRAINT IF NOT EXISTS "
                   "FOR (e:Entity) REQUIRE e.name IS UNIQUE")
-        self._run("CREATE CONSTRAINT fact_id IF NOT EXISTS "
+        self._run("CREATE CONSTRAINT IF NOT EXISTS "
                   "FOR (f:Fact) REQUIRE f.fact_id IS UNIQUE")
         self._run("CREATE INDEX fact_lookup IF NOT EXISTS "
                   "FOR (f:Fact) ON (f.attribute, f.status)")
 
+        self._run("CREATE CONSTRAINT IF NOT EXISTS "
+                  "FOR (r:MemoryRequest) REQUIRE r.id IS UNIQUE")
+        self._run("CREATE CONSTRAINT IF NOT EXISTS "
+                  "FOR (ev:Event) REQUIRE ev.event_id IS UNIQUE")
+        self._ready = True
+
     def reset_graph(self) -> None:
-        """Delete everything. Only for tests and demo resets."""
-        self._run("MATCH (n) DETACH DELETE n")
+        self._check_scope()
+        self._run("MATCH (n {mm_scope: $scope}) DETACH DELETE n", scope=self._scope)
 
     def add_fact(self, fact: Fact) -> None:
         self._run(
             """
             MERGE (e:Entity {name: $subject})
+            ON CREATE SET e.mm_scope = $scope
             CREATE (e)-[:HAS_FACT]->(:Fact {
-                fact_id: $fact_id, attribute: $attribute, value: $value,
+                mm_scope: $scope, fact_id: $fact_id, attribute: $attribute, value: $value,
                 context: $context, valid_from: $valid_from, valid_to: $valid_to,
                 status: $status, source: $source, source_detail: $source_detail,
                 confidence: $confidence
             })
             """,
-            subject=fact.subject,
+            subject=fact.subject, scope=self._scope,
             fact_id=fact.fact_id,
             attribute=fact.attribute,
             value=fact.value,
@@ -75,13 +175,17 @@ class GraphStore:
     def close_fact(self, fact_id: str, valid_to: datetime,
                    status: FactStatus = FactStatus.HISTORICAL) -> None:
         """Mark a fact as no longer current (used by REPLACE and MODIFY)."""
-        self._run(
+        rows = self._run(
             """
-            MATCH (f:Fact {fact_id: $fact_id})
-            SET f.status = $status, f.valid_to = $valid_to
+            MATCH (f:Fact {fact_id: $fact_id, status: "current"})
+            WHERE f.valid_from <= $valid_to
+            SET f.status = $status, f.valid_to = $valid_to RETURN f.fact_id
             """,
             fact_id=fact_id, status=status.value, valid_to=valid_to,
         )
+
+        if len(rows) != 1:
+            raise RuntimeError("Expected one current fact to close")
 
     def get_current(self, subject: str, attribute: Optional[str] = None) -> list[Fact]:
         records = self._run(
@@ -129,11 +233,13 @@ class GraphStore:
         self._run(
             """
             MERGE (a:Entity {name: $source})
+            ON CREATE SET a.mm_scope = $scope
             MERGE (b:Entity {name: $target})
+            ON CREATE SET b.mm_scope = $scope
             MERGE (a)-[r:DEPENDS_ON]->(b)
             SET r.relation = $relation
             """,
-            source=source, target=target, relation=relation,
+            source=source, target=target, relation=relation, scope=self._scope,
         )
 
     def get_impacted(self, target: str) -> list[dict]:
@@ -153,32 +259,37 @@ class GraphStore:
         self._run(
             """
             CREATE (:Event {
-                event_id: $event_id, time: $time, message: $message, source: $source,
+                mm_scope: $scope, event_id: $event_id, time: $time, message: $message, source: $source,
                 decision: $decision, reason: $reason, method: $method
             })
             """,
-            event_id= event.event_id, time= event.time, message= event.message,
+            scope=self._scope, event_id=event.event_id, time= event.time, message= event.message,
             source= event.source.value, decision= event.decision.value,
             reason= event.reason, method=event.method,
         )
         if event.new_fact_id:
-            self._run(
+            created = self._run(
                 """
                 MATCH (ev:Event {event_id: $event_id}), (f:Fact {fact_id: $fact_id})
-                MERGE (ev)-[:CREATED]->(f)
+                MERGE (ev)-[:CREATED]->(f) RETURN f.fact_id
                 """,
                 event_id=event.event_id, fact_id=event.new_fact_id,
             )
+            if len(created) != 1:
+                raise RuntimeError("Missing created fact in audit trail")
         if event.old_fact_ids:
-            self._run(
+            affected = self._run(
                 """
                 MATCH (ev:Event {event_id: $event_id})
                 UNWIND $fact_ids AS fid
                 MATCH (f:Fact {fact_id: fid})
-                MERGE (ev)-[:AFFECTED]->(f)
+                MERGE (ev)-[:AFFECTED]->(f) RETURN f.fact_id
                 """,
                 event_id=event.event_id, fact_ids=event.old_fact_ids,
             )
+
+            if len(affected) != len(event.old_fact_ids):
+                raise RuntimeError("Missing affected fact in audit trail")
 
     def get_events(self, limit: int = 50) -> list[DecisionEvent]:
         """Most recent decisions first."""
@@ -219,6 +330,10 @@ class GraphStore:
         self._run(
             """
             MATCH (:Entity {name: $source})-[r:DEPENDS_ON]->(:Entity {name: $target})
+            WHERE NOT EXISTS {
+                MATCH (:Entity {name: $source})-[:HAS_FACT]->(f:Fact {status: 'current', value: $target})
+                WHERE f.attribute IN ['runs_on','hosted_on','depends_on','uses']
+            }
             DELETE r
             """,
             source=source, target=target,

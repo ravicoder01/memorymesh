@@ -1,3 +1,4 @@
+import os
 import sys
 from pathlib import Path
 
@@ -16,6 +17,7 @@ import streamlit.components.v1 as components
 from pyvis.network import Network
 
 from scripts.seed_demo import load_demo
+from src.storage.graph_store import GraphStore
 from src.pipeline import MemoryMesh
 from src.schema import Decision, Fact, FactStatus, SourceType, now_utc
 
@@ -82,6 +84,8 @@ st.markdown("""
 @st.cache_resource
 def get_mesh() -> MemoryMesh:
     """One MemoryMesh (and one Neo4j connection) shared by the whole app."""
+    if os.getenv("MEMORYMESH_DEMO_URI"):
+        return MemoryMesh(GraphStore(sandbox="demo"))
     return MemoryMesh()
 
 
@@ -234,7 +238,7 @@ with st.sidebar:
         load_demo(store)
         st.session_state.log, st.session_state.answers = [], []
 
-    st.button("🔄 Reset demo memory", on_click=reset_demo)
+    st.button("🔄 Reset demo memory", on_click=reset_demo, disabled=not store.can_reset)
     st.caption("ShopKart is a made-up company used for the demo.")
 
 

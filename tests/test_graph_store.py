@@ -1,29 +1,10 @@
-import os
 from datetime import datetime, timezone
 
-import pytest
-
 from src.schema import Decision, DecisionEvent, Fact, FactStatus, SourceType
-from src.schema import Fact, FactStatus, SourceType
-from src.storage.graph_store import GraphStore
-
-pytestmark = pytest.mark.skipif(
-    not os.getenv("NEO4J_URI"), reason="Neo4j credentials not available"
-)
 
 
 def utc(*args) -> datetime:
     return datetime(*args, tzinfo=timezone.utc)
-
-
-@pytest.fixture
-def store():
-    s = GraphStore()
-    s.reset_graph()
-    s.setup()
-    yield s
-    s.reset_graph()
-    s.close()
 
 
 def make_fact(value: str, when: datetime) -> Fact:

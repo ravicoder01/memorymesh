@@ -11,7 +11,7 @@ MemoryMesh knows what is true now, what was true before, what to reject, and why
 
 | | |
 |---|---|
-| 🔴 **Live demo** | **[memorymesh-ravi.streamlit.app](https://memorymesh-ravi.streamlit.app/)** — click "Reset demo memory" (takes ~30 s), then the demo story buttons in order |
+| 🔴 **Live demo** | **[memorymesh-ravi.streamlit.app](https://memorymesh-ravi.streamlit.app/)** — reset is restricted to disposable local demo graphs |
 | 📊 **Headline result** | **98% decision accuracy on 50 fresh held-out cases**, frozen in git before the first run (100% on the 30-case test set) |
 
 ---
@@ -266,7 +266,7 @@ app/streamlit_app.py     UI: Teach, Ask, Memory graph, Time travel, Audit trail,
 data/                    demo seed + dev (20), test (30), stress (70) and fresh (50) cases
 evaluation/              extraction, decision and end-to-end evaluation scripts + results
 scripts/                 demo seeding and try-out scripts
-tests/                   51 pytest tests (run by GitHub Actions on every push)
+tests/                   pytest regressions with opt-in Neo4j integration tests
 ```
 
 ## Run it locally
@@ -279,17 +279,39 @@ pip install -r requirements.txt
 cp .env.example .env            # add your Groq key and Neo4j AuraDB credentials
 
 python -m scripts.check_connections   # Groq + Neo4j OK?
-python -m scripts.seed_demo           # load ShopKart demo memory
 streamlit run app/streamlit_app.py
 ```
 
-Tests and evaluation:
+### Concurrent ingestion
+
+Pass a stable, globally unique `request_id` to `MemoryMesh.process_message` for
+each logical delivery. Retries must reuse the message, source and explicit
+timestamp (or consistently omit the timestamp). Without an ID, each call is
+a new delivery. Replay responses are stored in the graph with no automatic expiry.
+The first write runs `GraphStore.setup()` and needs permission to create missing
+constraints and indexes. Run all writers on the same pipeline version.
+Direct store methods are for setup and do not implement the pipeline's concurrency protocol.
+
+### Tests and demo reset
+
+`python -m pytest -q` skips real graph tests by default. To enable them, use
+a dedicated empty disposable local Neo4j instance. Set the following variables
+in the test process, using its own credentials and port.
 
 ```bash
-python -m pytest -v                   # note: graph tests reset the database
-python -m evaluation.e2e_eval         # ~15 min, writes evaluation/results/e2e_v3.json
-python -m scripts.seed_demo           # restore the demo afterwards
+export MEMORYMESH_TEST_URI=bolt://127.0.0.1:17687
+export MEMORYMESH_TEST_USERNAME=neo4j
+export MEMORYMESH_TEST_PASSWORD='<disposable password>'
+export MEMORYMESH_TEST_DISPOSABLE=yes
+python -m pytest -q
+python -m evaluation.e2e_eval  # calls Groq and writes evaluation/results/e2e_v3.json
 ```
+
+Use a separate local instance and the equivalent `MEMORYMESH_DEMO_*`
+variables for `python -m scripts.seed_demo` and Streamlit demo mode.
+The normal store refuses reset. Sandbox resets delete only owned nodes and
+refuse graphs containing unrelated nodes. If a test process is killed, discard
+its disposable instance before starting a new run.
 
 ---
 
