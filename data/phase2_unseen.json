@@ -1,0 +1,498 @@
+[
+  {
+    "case_id": "add_blind0",
+    "description": "Nora owns Orchid.",
+    "new_message": "Nora owns Orchid.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-05-01T00:00:00Z",
+    "existing_facts": [],
+    "expected_fact": {
+      "subject": "orchid",
+      "attribute": "owner",
+      "value": "Nora"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "Nora"
+    ]
+  },
+  {
+    "case_id": "add_blind1",
+    "description": "Harbor listens on port 8443.",
+    "new_message": "Harbor listens on port 8443.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-05-01T00:00:00Z",
+    "existing_facts": [],
+    "expected_fact": {
+      "subject": "harbor",
+      "attribute": "port",
+      "value": "8443"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "8443"
+    ]
+  },
+  {
+    "case_id": "add_blind2",
+    "description": "Cedar runs on node 42.",
+    "new_message": "Cedar runs on node 42.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-05-01T00:00:00Z",
+    "existing_facts": [],
+    "expected_fact": {
+      "subject": "cedar",
+      "attribute": "runs_on",
+      "value": "node_42"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "node_42"
+    ]
+  },
+  {
+    "case_id": "add_blind3",
+    "description": "Raven uses Python 3.13.",
+    "new_message": "Raven uses Python 3.13.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-05-01T00:00:00Z",
+    "existing_facts": [],
+    "expected_fact": {
+      "subject": "raven",
+      "attribute": "python_version",
+      "value": "3.13"
+    },
+    "expected_decision": "add",
+    "expected_current_values": [
+      "3.13"
+    ]
+  },
+  {
+    "case_id": "replace_blind4",
+    "description": "Meera took over ownership of Falcon.",
+    "new_message": "Meera took over ownership of Falcon.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-05-01T00:00:00Z",
+    "existing_facts": [
+      {
+        "subject": "falcon",
+        "attribute": "owner",
+        "value": "Ian",
+        "source": "deploy_log",
+        "confidence": 0.95,
+        "valid_from": "2026-04-01T00:00:00Z"
+      }
+    ],
+    "expected_fact": {
+      "subject": "falcon",
+      "attribute": "owner",
+      "value": "Meera"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "Meera"
+    ]
+  },
+  {
+    "case_id": "replace_blind5",
+    "description": "The search database now listens on port 6433.",
+    "new_message": "The search database now listens on port 6433.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-05-01T00:00:00Z",
+    "existing_facts": [
+      {
+        "subject": "search_db",
+        "attribute": "port",
+        "value": "6432",
+        "source": "deploy_log",
+        "confidence": 0.95,
+        "valid_from": "2026-04-01T00:00:00Z"
+      }
+    ],
+    "expected_fact": {
+      "subject": "search_db",
+      "attribute": "port",
+      "value": "6433"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "6433"
+    ]
+  },
+  {
+    "case_id": "replace_blind6",
+    "description": "Birch timeout increased to 3500 ms.",
+    "new_message": "Birch timeout increased to 3500 ms.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-05-01T00:00:00Z",
+    "existing_facts": [
+      {
+        "subject": "birch",
+        "attribute": "timeout",
+        "value": "2 s",
+        "source": "deploy_log",
+        "confidence": 0.95,
+        "valid_from": "2026-04-01T00:00:00Z"
+      }
+    ],
+    "expected_fact": {
+      "subject": "birch",
+      "attribute": "timeout",
+      "value": "3500 ms"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "3500 ms"
+    ]
+  },
+  {
+    "case_id": "replace_blind7",
+    "description": "Worker 8 switched to Debian.",
+    "new_message": "Worker 8 switched to Debian.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-05-01T00:00:00Z",
+    "existing_facts": [
+      {
+        "subject": "worker_8",
+        "attribute": "os",
+        "value": "Fedora",
+        "source": "deploy_log",
+        "confidence": 0.95,
+        "valid_from": "2026-04-01T00:00:00Z"
+      }
+    ],
+    "expected_fact": {
+      "subject": "worker_8",
+      "attribute": "os",
+      "value": "Debian"
+    },
+    "expected_decision": "replace",
+    "expected_current_values": [
+      "Debian"
+    ]
+  },
+  {
+    "case_id": "modify_blind8",
+    "description": "Atlas uses MySQL 8.4.",
+    "new_message": "Atlas uses MySQL 8.4.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-05-01T00:00:00Z",
+    "existing_facts": [
+      {
+        "subject": "atlas",
+        "attribute": "database",
+        "value": "MySQL",
+        "source": "deploy_log",
+        "confidence": 0.95,
+        "valid_from": "2026-04-01T00:00:00Z"
+      }
+    ],
+    "expected_fact": {
+      "subject": "atlas",
+      "attribute": "database",
+      "value": "MySQL 8.4"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "MySQL 8.4"
+    ]
+  },
+  {
+    "case_id": "modify_blind9",
+    "description": "Iris runs Ubuntu 24.04 LTS.",
+    "new_message": "Iris runs Ubuntu 24.04 LTS.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-05-01T00:00:00Z",
+    "existing_facts": [
+      {
+        "subject": "iris",
+        "attribute": "os",
+        "value": "Ubuntu",
+        "source": "deploy_log",
+        "confidence": 0.95,
+        "valid_from": "2026-04-01T00:00:00Z"
+      }
+    ],
+    "expected_fact": {
+      "subject": "iris",
+      "attribute": "os",
+      "value": "Ubuntu 24.04 LTS"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "Ubuntu 24.04 LTS"
+    ]
+  },
+  {
+    "case_id": "modify_blind10",
+    "description": "Beacon's timeout is 1.5 seconds.",
+    "new_message": "Beacon's timeout is 1.5 seconds.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-05-01T00:00:00Z",
+    "existing_facts": [
+      {
+        "subject": "beacon",
+        "attribute": "timeout",
+        "value": "1500 ms",
+        "source": "deploy_log",
+        "confidence": 0.95,
+        "valid_from": "2026-04-01T00:00:00Z"
+      }
+    ],
+    "expected_fact": {
+      "subject": "beacon",
+      "attribute": "timeout",
+      "value": "1.5 seconds"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "1.5 seconds"
+    ]
+  },
+  {
+    "case_id": "modify_blind11",
+    "description": "Cove has 2048 MiB of memory.",
+    "new_message": "Cove has 2048 MiB of memory.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-05-01T00:00:00Z",
+    "existing_facts": [
+      {
+        "subject": "cove",
+        "attribute": "memory",
+        "value": "2 GiB",
+        "source": "deploy_log",
+        "confidence": 0.95,
+        "valid_from": "2026-04-01T00:00:00Z"
+      }
+    ],
+    "expected_fact": {
+      "subject": "cove",
+      "attribute": "memory",
+      "value": "2048 MiB"
+    },
+    "expected_decision": "modify",
+    "expected_current_values": [
+      "2048 MiB"
+    ]
+  },
+  {
+    "case_id": "coexist_blind12",
+    "description": "In staging Elm listens on port 8081.",
+    "new_message": "In staging Elm listens on port 8081.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-05-01T00:00:00Z",
+    "existing_facts": [
+      {
+        "subject": "elm",
+        "attribute": "port",
+        "value": "8080",
+        "source": "deploy_log",
+        "confidence": 0.95,
+        "valid_from": "2026-04-01T00:00:00Z",
+        "context": "production"
+      }
+    ],
+    "expected_fact": {
+      "subject": "elm",
+      "attribute": "port",
+      "value": "8081",
+      "context": "staging"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "8080",
+      "8081"
+    ]
+  },
+  {
+    "case_id": "coexist_blind13",
+    "description": "Leo owns Swift in staging.",
+    "new_message": "Leo owns Swift in staging.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-05-01T00:00:00Z",
+    "existing_facts": [
+      {
+        "subject": "swift",
+        "attribute": "owner",
+        "value": "June",
+        "source": "deploy_log",
+        "confidence": 0.95,
+        "valid_from": "2026-04-01T00:00:00Z",
+        "context": "production"
+      }
+    ],
+    "expected_fact": {
+      "subject": "swift",
+      "attribute": "owner",
+      "value": "Leo",
+      "context": "staging"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "June",
+      "Leo"
+    ]
+  },
+  {
+    "case_id": "coexist_blind14",
+    "description": "Heron uses Python 3.11 in staging.",
+    "new_message": "Heron uses Python 3.11 in staging.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-05-01T00:00:00Z",
+    "existing_facts": [
+      {
+        "subject": "heron",
+        "attribute": "python_version",
+        "value": "3.10",
+        "source": "deploy_log",
+        "confidence": 0.95,
+        "valid_from": "2026-04-01T00:00:00Z",
+        "context": "production"
+      }
+    ],
+    "expected_fact": {
+      "subject": "heron",
+      "attribute": "python_version",
+      "value": "3.11",
+      "context": "staging"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "3.10",
+      "3.11"
+    ]
+  },
+  {
+    "case_id": "coexist_blind15",
+    "description": "In staging Tulip runs on node 5.",
+    "new_message": "In staging Tulip runs on node 5.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-05-01T00:00:00Z",
+    "existing_facts": [
+      {
+        "subject": "tulip",
+        "attribute": "runs_on",
+        "value": "node_4",
+        "source": "deploy_log",
+        "confidence": 0.95,
+        "valid_from": "2026-04-01T00:00:00Z",
+        "context": "production"
+      }
+    ],
+    "expected_fact": {
+      "subject": "tulip",
+      "attribute": "runs_on",
+      "value": "node_5",
+      "context": "staging"
+    },
+    "expected_decision": "coexist",
+    "expected_current_values": [
+      "node_4",
+      "node_5"
+    ]
+  },
+  {
+    "case_id": "reject_blind16",
+    "description": "Maple listens on port 9091.",
+    "new_message": "Maple listens on port 9091.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-03-01T00:00:00Z",
+    "existing_facts": [
+      {
+        "subject": "maple",
+        "attribute": "port",
+        "value": "9090",
+        "source": "deploy_log",
+        "confidence": 0.95,
+        "valid_from": "2026-04-01T00:00:00Z"
+      }
+    ],
+    "expected_fact": {
+      "subject": "maple",
+      "attribute": "port",
+      "value": "9091"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "9090"
+    ]
+  },
+  {
+    "case_id": "reject_blind17",
+    "description": "Lisa owns Eagle.",
+    "new_message": "Lisa owns Eagle.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-03-01T00:00:00Z",
+    "existing_facts": [
+      {
+        "subject": "eagle",
+        "attribute": "owner",
+        "value": "Jon",
+        "source": "deploy_log",
+        "confidence": 0.95,
+        "valid_from": "2026-04-01T00:00:00Z"
+      }
+    ],
+    "expected_fact": {
+      "subject": "eagle",
+      "attribute": "owner",
+      "value": "Lisa"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "Jon"
+    ]
+  },
+  {
+    "case_id": "reject_blind18",
+    "description": "Violet uses Python 3.9.",
+    "new_message": "Violet uses Python 3.9.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-03-01T00:00:00Z",
+    "existing_facts": [
+      {
+        "subject": "violet",
+        "attribute": "python_version",
+        "value": "3.11",
+        "source": "deploy_log",
+        "confidence": 0.95,
+        "valid_from": "2026-04-01T00:00:00Z"
+      }
+    ],
+    "expected_fact": {
+      "subject": "violet",
+      "attribute": "python_version",
+      "value": "3.9"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "3.11"
+    ]
+  },
+  {
+    "case_id": "reject_blind19",
+    "description": "Jade runs on node 3.",
+    "new_message": "Jade runs on node 3.",
+    "new_message_source": "deploy_log",
+    "new_message_time": "2026-03-01T00:00:00Z",
+    "existing_facts": [
+      {
+        "subject": "jade",
+        "attribute": "runs_on",
+        "value": "node_9",
+        "source": "deploy_log",
+        "confidence": 0.95,
+        "valid_from": "2026-04-01T00:00:00Z"
+      }
+    ],
+    "expected_fact": {
+      "subject": "jade",
+      "attribute": "runs_on",
+      "value": "node_3"
+    },
+    "expected_decision": "reject",
+    "expected_current_values": [
+      "node_9"
+    ]
+  }
+]
