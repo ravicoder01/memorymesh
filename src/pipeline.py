@@ -6,9 +6,10 @@ from typing import Optional
 from pydantic import BaseModel, Field, TypeAdapter
 
 from src.ingestion.extractor import extract_facts
+from src.ingestion.semantic import recover_qualifiers
 from src.ingestion.resolver import resolve_fact, resolve_name
 from src.reasoning.engine import decide
-from src.reasoning.rules import DecisionResult
+from src.reasoning.rules import DecisionResult, norm, refines
 from src.retrieval import Answer, answer_question
 from src.schema import Decision, DecisionEvent, Fact, FactStatus, SourceType, normalize_key, now_utc
 from src.storage.graph_store import GraphStore
@@ -39,6 +40,11 @@ def _version(current):
 def _stored(fact, result):
     if result.decision == Decision.REJECT:
         return fact.model_copy(update={"status": FactStatus.REJECTED})
+    if result.decision == Decision.MODIFY and len(result.affected) == 1:
+        old = result.affected[0]
+        # A partial confirmation must not erase a previously recorded qualifier.
+        if old.key == fact.key and refines(norm(fact.value), norm(old.value)):
+            fact = fact.model_copy(update={"value": old.value})
     if result.rule == "same_value":
         best = max([fact.confidence] + [f.confidence for f in result.affected])
         return fact.model_copy(update={"confidence": best})
@@ -66,14 +72,18 @@ class MemoryMesh:
 
         when = when or now_utc()
         names = self.store.get_known_names()
+        by_subject = self.store.get_facts_by_subject()
         extracted = extract_facts(
             message, source, when, known_subjects=names["subjects"],
             known_attributes=names["attributes"],
-            known_facts_by_subject=self.store.get_facts_by_subject(),
+            known_facts_by_subject=by_subject,
         )
         facts = []
         for raw in extracted:
-            fact = resolve_fact(raw, names["subjects"], names["attributes"], names["contexts"])
+            if len(extracted) == 1:
+                raw = recover_qualifiers(raw, message)
+            subject = resolve_name(raw.subject, names["subjects"])
+            fact = resolve_fact(raw, names["subjects"], by_subject.get(subject, []), names["contexts"])
             if fact.attribute in DEPENDENCY_ATTRIBUTES:
                 target = resolve_name(normalize_key(fact.value), names["subjects"])
                 fact = fact.model_copy(update={"value": target})

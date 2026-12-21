@@ -1,3 +1,4 @@
+from src.ingestion.semantic import explicit_fact
 from src.llm import MODEL, client
 from datetime import datetime
 from typing import Optional
@@ -29,6 +30,12 @@ Naming rules:
 - Switching from one tool, product or provider to another is NOT "runs_on". Keep the existing attribute for that kind of thing (e.g. "tool", "platform", "provider").
 - If a service uses or calls another service or database, use attribute "uses" with that service as the value.
 - Use the list of existing subjects with their attributes to find the owner. If the message describes an attribute that an existing subject already has, that subject is usually the owner.
+
+- Preserve the complete noun phrase identifying the resource, including its type.
+- Keep qualifiers intrinsic to the value together (edition, zone, transport and port,
+  team location, bucket type, schedule and timezone). Do not discard the base value.
+- Explicit dependency uses depends_on, hosting uses hosted_on and built with uses tool.
+- Reuse a known attribute only for the same property on the same subject.
 
 Other rules:
 - Extract the stated value even if the message sounds unsure or wrong. Judging it is not your job.
@@ -82,6 +89,9 @@ def extract_facts(
     max_retries: int= 2,
 ) -> list[Fact]:
     """Turn one message into a list of validated Facts."""
+    explicit = explicit_fact(message, source, message_time, known_subjects or [], known_facts_by_subject)
+    if explicit:
+        return [explicit]
     user_prompt = f"Message: {message}"
     if known_subjects:
         user_prompt += f"\nExisting subject names: {', '.join(sorted(set(known_subjects)))}"

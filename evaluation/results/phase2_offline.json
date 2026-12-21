@@ -1,0 +1,4509 @@
+{
+  "dev": {
+    "summary": {
+      "decision_ok": 18,
+      "legacy_state_ok": 18,
+      "state_ok": 16,
+      "cases": 20,
+      "unavailable": 2,
+      "replayed": 19
+    },
+    "cases": [
+      {
+        "case_id": "replace_01",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "server_a | python_version = 3.12 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_a",
+            "python_version",
+            null,
+            "3.12"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "3.12"
+        ],
+        "latency_s": 0.12,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_02",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "payments_db | postgres_version = 16 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "payments_db",
+            "postgres_version",
+            null,
+            "16"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "16"
+        ],
+        "latency_s": 0.21,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_03",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+        "extracted": "auth_service | owner = rahul [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "auth_service",
+            "owner",
+            null,
+            "rahul"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "rahul"
+        ],
+        "latency_s": 0.17,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_04",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "ci_pipeline | tool = github actions [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "ci_pipeline",
+            "tool",
+            null,
+            "github actions"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "github actions"
+        ],
+        "latency_s": 0.07,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_05",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs monitoring 0.9).",
+        "extracted": "server_c | status = decommissioned [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_c",
+            "status",
+            null,
+            "decommissioned"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "decommissioned"
+        ],
+        "latency_s": 0.06,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_01",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'andheri data center in mumbai' adds detail to 'mumbai'.",
+        "extracted": "server_a | location = andheri data center in mumbai [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_graph": [
+          [
+            "server_a",
+            "location",
+            null,
+            "andheri data center in mumbai"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "andheri data center in mumbai"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_02",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'daily 2 am ist' adds detail to 'daily'.",
+        "extracted": "payments_db | backup_schedule = daily 2 am ist [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_graph": [
+          [
+            "payments_db",
+            "backup_schedule",
+            null,
+            "daily 2 am ist"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "daily 2 am ist"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_03",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'srv-c.prod.internal' adds detail to 'srv-c'.",
+        "extracted": "server_c | hostname = srv-c.prod.internal [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_c",
+            "hostname",
+            null,
+            "srv-c.prod.internal"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "srv-c.prod.internal"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_04",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'3.12.4' adds detail to '3.12'.",
+        "extracted": "web_app | python_version = 3.12.4 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "web_app",
+            "python_version",
+            null,
+            "3.12.4"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "3.12.4"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_05",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'500gb nvme ssd' adds detail to '500gb'.",
+        "extracted": "server_d | disk = 500gb nvme ssd [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_d",
+            "disk",
+            null,
+            "500gb nvme ssd"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "500gb nvme ssd"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_01",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'production', existing facts are for: staging.",
+        "extracted": "web_app | db_host = db-prod-1 [production]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "web_app",
+            "db_host",
+            "production",
+            "db-prod-1"
+          ],
+          [
+            "web_app",
+            "db_host",
+            "staging",
+            "db-staging"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "db-prod-1",
+          "db-staging"
+        ],
+        "latency_s": 0.08,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_02",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'file_uploads', existing facts are for: default.",
+        "extracted": "api_gateway | timeout = 120s [file_uploads]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "api_gateway",
+            "timeout",
+            "default",
+            "30s"
+          ],
+          [
+            "api_gateway",
+            "timeout",
+            "file_uploads",
+            "120s"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "30s",
+          "120s"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_03",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'mobile', existing facts are for: web.",
+        "extracted": "auth_service | token_expiry = 30 days [mobile]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "auth_service",
+            "token_expiry",
+            "mobile",
+            "30 days"
+          ],
+          [
+            "auth_service",
+            "token_expiry",
+            "web",
+            "15 min"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "30 days",
+          "15 min"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_04",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'staging', existing facts are for: production.",
+        "extracted": "billing_service | log_level = debug [staging]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "billing_service",
+            "log_level",
+            "production",
+            "info"
+          ],
+          [
+            "billing_service",
+            "log_level",
+            "staging",
+            "debug"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "info",
+          "debug"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_05",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'upi', existing facts are for: card.",
+        "extracted": "fraud_model | threshold = 0.7 [upi]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "fraud_model",
+            "threshold",
+            "card",
+            "0.8"
+          ],
+          [
+            "fraud_model",
+            "threshold",
+            "upi",
+            "0.7"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "0.8",
+          "0.7"
+        ],
+        "latency_s": 0.03,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_01",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.3 is far below memory's 0.95 (deploy_log).",
+        "extracted": "server_a | python_version = 2.7 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_a",
+            "python_version",
+            null,
+            "3.12"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "3.12"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_02",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_03",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "local"
+      },
+      {
+        "case_id": "reject_04",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2015-04-01, but memory has newer info from 2026-08-20.",
+        "extracted": "web_app | django_version = 1.0 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "web_app",
+            "django_version",
+            null,
+            "5.1"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "5.1"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_05",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2026-11-16, but memory has newer info from 2026-11-28.",
+        "extracted": "team_platform | oncall_primary = amit [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "team_platform",
+            "oncall_primary",
+            null,
+            "neha"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "neha"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      }
+    ]
+  },
+  "test": {
+    "summary": {
+      "decision_ok": 27,
+      "legacy_state_ok": 27,
+      "state_ok": 26,
+      "cases": 30,
+      "unavailable": 3,
+      "replayed": 26
+    },
+    "cases": [
+      {
+        "case_id": "replace_t01",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (monitoring 0.9 vs monitoring 0.9).",
+        "extracted": "k8s_cluster | node_count = 20 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "k8s_cluster",
+            "node_count",
+            null,
+            "20"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "20"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_t02",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+        "extracted": "search_service | owner = meera's team [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "search_service",
+            "owner",
+            null,
+            "meera's team"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "meera's team"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_t03",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "api_gateway | rate_limit = 5000 requests per minute [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "api_gateway",
+            "rate_limit",
+            null,
+            "5000 requests per minute"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "5000 requests per minute"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_t04",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "mobile_app | min_ios_version = ios 17 [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_graph": [
+          [
+            "mobile_app",
+            "min_ios_version",
+            null,
+            "ios 17"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "ios 17"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_t05",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs deploy_log 0.95).",
+        "extracted": "payments_db | region = ap-south-1 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "payments_db",
+            "region",
+            null,
+            "ap-south-1"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "ap-south-1"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_t06",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "email_service | provider = amazon ses [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "email_service",
+            "provider",
+            null,
+            "amazon ses"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "amazon ses"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_t07",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "frontend | node_version = 22 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "frontend",
+            "node_version",
+            null,
+            "22"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "22"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_t01",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'ubuntu 24.04 lts' adds detail to 'ubuntu'.",
+        "extracted": "server_d | os = ubuntu 24.04 lts [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_d",
+            "os",
+            null,
+            "ubuntu 24.04 lts"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "ubuntu 24.04 lts"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_t02",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'meera iyer' adds detail to 'meera'.",
+        "extracted": "search_service | owner = meera iyer [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "search_service",
+            "owner",
+            null,
+            "meera iyer"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "meera iyer"
+        ],
+        "latency_s": 0.07,
+        "extraction": "local"
+      },
+      {
+        "case_id": "modify_t03",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'weekly on sunday at 3 am' adds detail to 'weekly'.",
+        "extracted": "backup_job | schedule = weekly on sunday at 3 am [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "backup_job",
+            "schedule",
+            null,
+            "weekly on sunday at 3 am"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "weekly on sunday at 3 am"
+        ],
+        "latency_s": 0.06,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_t04",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'1.29.4' adds detail to '1.29'.",
+        "extracted": "k8s_cluster | kubernetes_version = 1.29.4 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "k8s_cluster",
+            "kubernetes_version",
+            null,
+            "1.29.4"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "1.29.4"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_t05",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'cloudflare enterprise' adds detail to 'cloudflare'.",
+        "extracted": "cdn | provider = cloudflare enterprise [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "cdn",
+            "provider",
+            null,
+            "cloudflare enterprise"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "cloudflare enterprise"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_t06",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'frankfurt, eu-central-1' adds detail to 'frankfurt'.",
+        "extracted": "vpn_gateway | location = frankfurt, eu-central-1 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "vpn_gateway",
+            "location",
+            null,
+            "frankfurt, eu-central-1"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "frankfurt, eu-central-1"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "modify_t07",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'https://status.example.com/incidents' adds detail to 'status.example.com'.",
+        "extracted": "status_page | url = https://status.example.com/incidents [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "status_page",
+            "url",
+            null,
+            "https://status.example.com/incidents"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "https://status.example.com/incidents"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_t01",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'mobile', existing facts are for: web.",
+        "extracted": "checkout_service | timeout = 20s [mobile]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "checkout_service",
+            "timeout",
+            "mobile",
+            "20s"
+          ],
+          [
+            "checkout_service",
+            "timeout",
+            "web",
+            "10s"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "20s",
+          "10s"
+        ],
+        "latency_s": 0.03,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_t02",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'production', existing facts are for: staging.",
+        "extracted": "search_service | replicas = 12 [production]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "search_service",
+            "replicas",
+            "production",
+            "12"
+          ],
+          [
+            "search_service",
+            "replicas",
+            "staging",
+            "3"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "12",
+          "3"
+        ],
+        "latency_s": 0.03,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_t03",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'ios', existing facts are for: android.",
+        "extracted": "mobile_app | dark_mode = enabled [ios]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "mobile_app",
+            "dark_mode",
+            "android",
+            "disabled"
+          ],
+          [
+            "mobile_app",
+            "dark_mode",
+            "ios",
+            "enabled"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "disabled",
+          "enabled"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_t04",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'premium', existing facts are for: free_tier.",
+        "extracted": "api_gateway | rate_limit = 10000 requests per minute [premium]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "api_gateway",
+            "rate_limit",
+            "free_tier",
+            "1000 req/min"
+          ],
+          [
+            "api_gateway",
+            "rate_limit",
+            "premium",
+            "10000 requests per minute"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "1000 req/min",
+          "10000 requests per minute"
+        ],
+        "latency_s": 0.09,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_t05",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'read_replica', existing facts are for: primary.",
+        "extracted": "payments_db | max_connections = 500 [read_replica]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "payments_db",
+            "max_connections",
+            "primary",
+            "200"
+          ],
+          [
+            "payments_db",
+            "max_connections",
+            "read_replica",
+            "500"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "200",
+          "500"
+        ],
+        "latency_s": 0.12,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_t06",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'sms', existing facts are for: email.",
+        "extracted": "notification_service | retry_limit = 5 [sms]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "notification_service",
+            "retry_limit",
+            "email",
+            "3"
+          ],
+          [
+            "notification_service",
+            "retry_limit",
+            "sms",
+            "5"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "3",
+          "5"
+        ],
+        "latency_s": 0.07,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_t07",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'home_page', existing facts are for: product_pages.",
+        "extracted": "web_app | cache_ttl = 1 hour [home_page]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "web_app",
+            "cache_ttl",
+            "home_page",
+            "1 hour"
+          ],
+          [
+            "web_app",
+            "cache_ttl",
+            "product_pages",
+            "5 min"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "1 hour",
+          "5 min"
+        ],
+        "latency_s": 0.14,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_t01",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.3 is far below memory's 0.9 (monitoring).",
+        "extracted": "k8s_cluster | node_count = 2 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "k8s_cluster",
+            "node_count",
+            null,
+            "20"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "20"
+        ],
+        "latency_s": 0.06,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_t02",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_t03",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2021-03-01, but memory has newer info from 2026-11-15.",
+        "extracted": "frontend | node_version = 12 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "frontend",
+            "node_version",
+            null,
+            "22"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "22"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_t04",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_t05",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2026-11-01, but memory has newer info from 2026-11-20.",
+        "extracted": "payments_db | region = us-east-1 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "payments_db",
+            "region",
+            null,
+            "ap-south-1"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "ap-south-1"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_t06",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "add_t01",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "server_d | ram = 64gb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_d",
+            "os",
+            null,
+            "ubuntu 24.04"
+          ],
+          [
+            "server_d",
+            "ram",
+            null,
+            "64gb"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "64gb"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "add_t02",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "analytics_service | owner = farah [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "analytics_service",
+            "owner",
+            null,
+            "farah"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "farah"
+        ],
+        "latency_s": 0.03,
+        "extraction": "local"
+      },
+      {
+        "case_id": "add_t03",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "web_app | uses = kafka [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "web_app",
+            "uses",
+            null,
+            "kafka"
+          ],
+          [
+            "web_app",
+            "uses",
+            null,
+            "payments_db"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "kafka",
+          "payments_db"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      }
+    ]
+  },
+  "stress": {
+    "summary": {
+      "decision_ok": 60,
+      "legacy_state_ok": 60,
+      "state_ok": 57,
+      "cases": 70,
+      "unavailable": 10,
+      "replayed": 60
+    },
+    "cases": [
+      {
+        "case_id": "replace_s01",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (monitoring 0.9 vs monitoring 0.9).",
+        "extracted": "server_c | kernel_version = 6.8 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_c",
+            "kernel_version",
+            null,
+            "6.8"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "6.8"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_s02",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "search_service | language = go [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "search_service",
+            "language",
+            null,
+            "go"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "go"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_s03",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "payments_db | backup_retention = 30 days [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "payments_db",
+            "backup_retention",
+            null,
+            "30 days"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "30 days"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_s04",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "ci_pipeline | runner = github-hosted runners [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_graph": [
+          [
+            "ci_pipeline",
+            "runner",
+            null,
+            "github-hosted runners"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "github-hosted runners"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_s05",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+        "extracted": "team_security | lead = kavya [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "team_security",
+            "lead",
+            null,
+            "kavya"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "kavya"
+        ],
+        "latency_s": 0.06,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_s06",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "api_gateway | tls_version = 1.3 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "api_gateway",
+            "tls_version",
+            null,
+            "1.3"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "1.3"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_s07",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (monitoring 0.9 vs monitoring 0.9).",
+        "extracted": "mobile_app | crash_rate = 0.5% [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "mobile_app",
+            "crash_rate",
+            null,
+            "0.5%"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "0.5%"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_s08",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "data_warehouse | vendor = snowflake [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "data_warehouse",
+            "vendor",
+            null,
+            "snowflake"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "snowflake"
+        ],
+        "latency_s": 0.06,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_s01",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'intel xeon gold 6338' adds detail to 'intel xeon'.",
+        "extracted": "server_c | cpu = intel xeon gold 6338 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_c",
+            "cpu",
+            null,
+            "intel xeon gold 6338"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "intel xeon gold 6338"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_s02",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'dba team in bengaluru' adds detail to 'dba team'.",
+        "extracted": "payments_db | owner = dba team in bengaluru [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "payments_db",
+            "owner",
+            null,
+            "dba team in bengaluru"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "dba team in bengaluru"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "modify_s03",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'nginx 1.25.3' adds detail to 'nginx'.",
+        "extracted": "api_gateway | software = nginx 1.25.3 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "api_gateway",
+            "software",
+            null,
+            "nginx 1.25.3"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "nginx 1.25.3"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_s04",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'react 18' adds detail to 'react'.",
+        "extracted": "web_app | framework = react 18 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "web_app",
+            "framework",
+            null,
+            "react 18"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "react 18"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "modify_s05",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'s3 bucket shopkart-backups' adds detail to 's3'.",
+        "extracted": "backup_job | destination = s3 bucket shopkart-backups [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "backup_job",
+            "destination",
+            null,
+            "s3 bucket shopkart-backups"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "s3 bucket shopkart-backups"
+        ],
+        "latency_s": 0.06,
+        "extraction": "local"
+      },
+      {
+        "case_id": "modify_s06",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'prometheus and grafana dashboards' adds detail to 'prometheus'.",
+        "extracted": "monitoring_stack | tool = prometheus and grafana dashboards [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_graph": [
+          [
+            "monitoring_stack",
+            "tool",
+            null,
+            "prometheus and grafana dashboards"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "prometheus and grafana dashboards"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_s07",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'wireguard on udp port 51820' adds detail to 'wireguard'.",
+        "extracted": "vpn_gateway | protocol = wireguard on udp port 51820 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "vpn_gateway",
+            "protocol",
+            null,
+            "wireguard on udp port 51820"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "wireguard on udp port 51820"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "modify_s08",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'gpt-oss-120b' adds detail to 'gpt-oss'.",
+        "extracted": "support_bot | model = gpt-oss-120b [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "support_bot",
+            "model",
+            null,
+            "gpt-oss-120b"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "gpt-oss-120b"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_s01",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'mobile', existing facts are for: web.",
+        "extracted": "search_service | timeout = 5 seconds [mobile]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "search_service",
+            "timeout",
+            "mobile",
+            "5 seconds"
+          ],
+          [
+            "search_service",
+            "timeout",
+            "web",
+            "2s"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "5 seconds",
+          "2s"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_s02",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'staging', existing facts are for: production.",
+        "extracted": "payments_db | backup_schedule = weekly [staging]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "payments_db",
+            "backup_schedule",
+            "production",
+            "daily"
+          ],
+          [
+            "payments_db",
+            "backup_schedule",
+            "staging",
+            "weekly"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "daily",
+          "weekly"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_s03",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'eu', existing facts are for: india.",
+        "extracted": "web_app | new_checkout = disabled [eu]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "web_app",
+            "new_checkout",
+            "eu",
+            "disabled"
+          ],
+          [
+            "web_app",
+            "new_checkout",
+            "india",
+            "enabled"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "disabled",
+          "enabled"
+        ],
+        "latency_s": 0.06,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_s04",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'external_partners', existing facts are for: internal.",
+        "extracted": "api_gateway | rate_limit = 20 requests per second [external_partners]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "api_gateway",
+            "rate_limit",
+            "external_partners",
+            "20 requests per second"
+          ],
+          [
+            "api_gateway",
+            "rate_limit",
+            "internal",
+            "100 req/s"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "20 requests per second",
+          "100 req/s"
+        ],
+        "latency_s": 0.15,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_s05",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'email', existing facts are for: sms.",
+        "extracted": "notification_service | provider = amazon ses [email]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "notification_service",
+            "provider",
+            "email",
+            "amazon ses"
+          ],
+          [
+            "notification_service",
+            "provider",
+            "sms",
+            "twilio"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "amazon ses",
+          "twilio"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_s06",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'production', existing facts are for: staging.",
+        "extracted": "k8s_cluster | node_count = 40 [production]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "k8s_cluster",
+            "node_count",
+            "production",
+            "40"
+          ],
+          [
+            "k8s_cluster",
+            "node_count",
+            "staging",
+            "3"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "40",
+          "3"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_s07",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'admin_portal', existing facts are for: web.",
+        "extracted": "auth_service | session_timeout = 10 minutes [admin_portal]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "auth_service",
+            "session_timeout",
+            "admin_portal",
+            "10 minutes"
+          ],
+          [
+            "auth_service",
+            "session_timeout",
+            "web",
+            "30 min"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "10 minutes",
+          "30 min"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_s08",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'net_banking', existing facts are for: card.",
+        "extracted": "fraud_model | threshold = 0.75 [net_banking]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "fraud_model",
+            "threshold",
+            "card",
+            "0.8"
+          ],
+          [
+            "fraud_model",
+            "threshold",
+            "net_banking",
+            "0.75"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "0.8",
+          "0.75"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_s01",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.3 is far below memory's 0.9 (monitoring).",
+        "extracted": "server_c | kernel_version = 4.x [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_c",
+            "kernel_version",
+            null,
+            "6.8"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "6.8"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_s02",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_s03",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2019-05-01, but memory has newer info from 2026-11-20.",
+        "extracted": "api_gateway | tls_version = 1.0 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "api_gateway",
+            "tls_version",
+            null,
+            "1.3"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "1.3"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_s04",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_s05",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_s06",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_s07",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2026-11-20, but memory has newer info from 2026-12-01.",
+        "extracted": "team_platform | oncall_primary = rohan [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "team_platform",
+            "oncall_primary",
+            null,
+            "neha"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "neha"
+        ],
+        "latency_s": 0.06,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_s08",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "add_s01",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "server_c | ram = 128gb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_c",
+            "kernel_version",
+            null,
+            "6.8"
+          ],
+          [
+            "server_c",
+            "ram",
+            null,
+            "128gb"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "128gb"
+        ],
+        "latency_s": 0.05,
+        "extraction": "local"
+      },
+      {
+        "case_id": "add_s02",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "recommendation_service | owner = ishaan [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "recommendation_service",
+            "owner",
+            null,
+            "ishaan"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "ishaan"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "add_s03",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "analytics_dashboard | tool = metabase [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "analytics_dashboard",
+            "tool",
+            null,
+            "metabase"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "metabase"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "add_s04",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "web_app | uses = elasticsearch [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "web_app",
+            "uses",
+            null,
+            "elasticsearch"
+          ],
+          [
+            "web_app",
+            "uses",
+            null,
+            "payments_db"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "elasticsearch",
+          "payments_db"
+        ],
+        "latency_s": 0.07,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "add_s05",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "payments_db | region = ap-south-1 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "payments_db",
+            "postgres_version",
+            null,
+            "16"
+          ],
+          [
+            "payments_db",
+            "region",
+            null,
+            "ap-south-1"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "ap-south-1"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "add_s06",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "inventory_service | runs_on = server_d [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "inventory_service",
+            "runs_on",
+            null,
+            "server_d"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "server_d"
+        ],
+        "latency_s": 0.06,
+        "extraction": "local"
+      },
+      {
+        "case_id": "add_s07",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "auth_service | language = rust [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "auth_service",
+            "language",
+            null,
+            "rust"
+          ],
+          [
+            "auth_service",
+            "owner",
+            null,
+            "rahul"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "rust"
+        ],
+        "latency_s": 0.03,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "add_s08",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "team_payments | slack_channel = #payments-eng [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "team_payments",
+            "slack_channel",
+            null,
+            "#payments-eng"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "#payments-eng"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "replace_h01",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "server_a | python_version = 3.13 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_a",
+            "python_version",
+            null,
+            "3.13"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "3.13"
+        ],
+        "latency_s": 0.1,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "add_h02",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "server_b | ram = 64gb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_b",
+            "python_version",
+            null,
+            "3.11"
+          ],
+          [
+            "server_b",
+            "ram",
+            null,
+            "64gb"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "64gb"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_h03",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'mobile', existing facts are for: web.",
+        "extracted": "checkout_service | timeout = 20s [mobile]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "checkout_service",
+            "timeout",
+            "mobile",
+            "20s"
+          ],
+          [
+            "checkout_service",
+            "timeout",
+            "web",
+            "10s"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "20s",
+          "10s"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_h04",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_h05",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'ubuntu 24.04 lts' adds detail to 'ubuntu'.",
+        "extracted": "server_d | os = ubuntu 24.04 lts [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_d",
+            "os",
+            null,
+            "ubuntu 24.04 lts"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "ubuntu 24.04 lts"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_h06",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "ci_pipeline | tool = gitlab ci [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "ci_pipeline",
+            "tool",
+            null,
+            "gitlab ci"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "gitlab ci"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_h07",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'smart_tv', existing facts are for: web.",
+        "extracted": "auth_service | token_expiry = 7 days [smart_tv]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "auth_service",
+            "token_expiry",
+            "smart_tv",
+            "7 days"
+          ],
+          [
+            "auth_service",
+            "token_expiry",
+            "web",
+            "15 min"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "7 days",
+          "15 min"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_h08",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "payments_db | postgres_version = 17 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "payments_db",
+            "postgres_version",
+            null,
+            "17"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "17"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_h09",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+        "extracted": "team_platform | oncall_primary = vikram [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "team_platform",
+            "oncall_primary",
+            null,
+            "vikram"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "vikram"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_h10",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'allkeys-lru' adds detail to 'lru'.",
+        "extracted": "redis_cache | eviction_policy = allkeys-lru [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "redis_cache",
+            "eviction_policy",
+            null,
+            "allkeys-lru"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "allkeys-lru"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_h11",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.3 is far below memory's 0.95 (deploy_log).",
+        "extracted": "web_app | runs_on = server_a [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "web_app",
+            "runs_on",
+            null,
+            "server_b"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "server_b"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "add_h12",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "ssl_certificate | issuer = let's encrypt [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "ssl_certificate",
+            "expiry_date",
+            null,
+            "2027-03-01"
+          ],
+          [
+            "ssl_certificate",
+            "issuer",
+            null,
+            "let's encrypt"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "let's encrypt"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_h13",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "server_a | python_version = 3.13 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_a",
+            "python_version",
+            null,
+            "3.13"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "3.13"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "add_h14",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "web_app | uses = kafka_4_events [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_graph": [
+          [
+            "web_app",
+            "uses",
+            null,
+            "kafka_4_events"
+          ],
+          [
+            "web_app",
+            "uses",
+            null,
+            "payments_db"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "kafka_4_events",
+          "payments_db"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_h15",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.3 is far below memory's 0.95 (deploy_log).",
+        "extracted": "payments_db | postgres_version = 9 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "payments_db",
+            "postgres_version",
+            null,
+            "16"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "16"
+        ],
+        "latency_s": 0.06,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_h16",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'rahul sharma' adds detail to 'rahul'.",
+        "extracted": "auth_service | owner = rahul sharma [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "auth_service",
+            "owner",
+            null,
+            "rahul sharma"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "rahul sharma"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_h17",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'uploads', existing facts are for: default.",
+        "extracted": "api_gateway | timeout = 2 min [uploads]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "api_gateway",
+            "timeout",
+            "default",
+            "30s"
+          ],
+          [
+            "api_gateway",
+            "timeout",
+            "uploads",
+            "2 min"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "30s",
+          "2 min"
+        ],
+        "latency_s": 0.03,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_h18",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+        "extracted": "ci_pipeline | tool = circleci [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "ci_pipeline",
+            "tool",
+            null,
+            "circleci"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "circleci"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_h19",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "frontend | node_version = 20.11 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "frontend",
+            "node_version",
+            null,
+            "20.11"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "20.11"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_h20",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (monitoring 0.9 vs monitoring 0.9).",
+        "extracted": "server_c | kernel_version = 6.10 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_c",
+            "kernel_version",
+            null,
+            "6.10"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "6.10"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_h21",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'m5.2xlarge' adds detail to 'm5'.",
+        "extracted": "k8s_cluster | node_type = m5.2xlarge [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "k8s_cluster",
+            "node_type",
+            null,
+            "m5.2xlarge"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "m5.2xlarge"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_h22",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs user 0.75).",
+        "extracted": "team_security | lead = aditya [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "team_security",
+            "lead",
+            null,
+            "aditya"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "aditya"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_h23",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'ap-south-1' adds detail to 'ap-south'.",
+        "extracted": "payments_db | region = ap-south-1 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "payments_db",
+            "region",
+            null,
+            "ap-south-1"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "ap-south-1"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_h24",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "web_app | domain = shop.example.in [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "web_app",
+            "domain",
+            null,
+            "shop.example.in"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "shop.example.in"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_h25",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "local"
+      },
+      {
+        "case_id": "reject_h26",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_h27",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "mobile_app | version = 4.3 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "mobile_app",
+            "version",
+            null,
+            "4.3"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "4.3"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_h28",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_h29",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_h30",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.6 is far below memory's 0.9 (monitoring).",
+        "extracted": "server_a | os = windows xp [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "server_a",
+            "os",
+            null,
+            "ubuntu 22.04"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "ubuntu 22.04"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      }
+    ]
+  },
+  "fresh": {
+    "summary": {
+      "decision_ok": 42,
+      "legacy_state_ok": 42,
+      "state_ok": 40,
+      "cases": 50,
+      "unavailable": 8,
+      "replayed": 38
+    },
+    "cases": [
+      {
+        "case_id": "replace_f01",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs deploy_log 0.95).",
+        "extracted": "mail_server | runs_on = server_f [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "mail_server",
+            "runs_on",
+            null,
+            "server_f"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "server_f"
+        ],
+        "latency_s": 0.05,
+        "extraction": "local"
+      },
+      {
+        "case_id": "replace_f02",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs deploy_log 0.95).",
+        "extracted": "admin_api | port = 8443 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "admin_api",
+            "port",
+            null,
+            "8443"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "8443"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "replace_f03",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "invoice_service | owner = finance platform team [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "invoice_service",
+            "owner",
+            null,
+            "finance platform team"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "finance platform team"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "replace_f04",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "android_app | ci_tool = github actions [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "android_app",
+            "ci_tool",
+            null,
+            "github actions"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "github actions"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_f05",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs deploy_log 0.95).",
+        "extracted": "orders_db | replicas = 4 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "orders_db",
+            "replicas",
+            null,
+            "4"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "4"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_f06",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (user 0.75 vs document 0.6).",
+        "extracted": "company_domain | dns_provider = cloudflare [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "company_domain",
+            "dns_provider",
+            null,
+            "cloudflare"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "cloudflare"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_f07",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (monitoring 0.9 vs monitoring 0.9).",
+        "extracted": "cache_node | memory = 64gb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "cache_node",
+            "memory",
+            null,
+            "64gb"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "64gb"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_fh08",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs document 0.6).",
+        "extracted": "build_server | go_version = 1.22 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "build_server",
+            "go_version",
+            null,
+            "1.22"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "1.22"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_fh09",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "replace_fh10",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs deploy_log 0.95).",
+        "extracted": "search_api | runs_on = server_h [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "search_api",
+            "runs_on",
+            null,
+            "server_h"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "server_h"
+        ],
+        "latency_s": 0.14,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_f01",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'pune, hinjewadi data center' adds detail to 'pune'.",
+        "extracted": "backup_server | location = pune, hinjewadi data center [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "backup_server",
+            "location",
+            null,
+            "pune, hinjewadi data center"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "pune, hinjewadi data center"
+        ],
+        "latency_s": 0.08,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_f02",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'weekly sunday 03:00' adds detail to 'weekly'.",
+        "extracted": "log_rotation | schedule = weekly sunday 03:00 [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_graph": [
+          [
+            "log_rotation",
+            "schedule",
+            null,
+            "weekly sunday 03:00"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "weekly sunday 03:00"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_f03",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'db-2.prod.internal' adds detail to 'db-2'.",
+        "extracted": "orders_db | hostname = db-2.prod.internal [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "orders_db",
+            "hostname",
+            null,
+            "db-2.prod.internal"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "db-2.prod.internal"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_f04",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'3.11.9' adds detail to '3.11'.",
+        "extracted": "etl_service | python_version = 3.11.9 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "etl_service",
+            "python_version",
+            null,
+            "3.11.9"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "3.11.9"
+        ],
+        "latency_s": 0.12,
+        "extraction": "local"
+      },
+      {
+        "case_id": "modify_f05",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'ubuntu 22.04' adds detail to 'ubuntu'.",
+        "extracted": "jump_host | os = ubuntu 22.04 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "jump_host",
+            "os",
+            null,
+            "ubuntu 22.04"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "ubuntu 22.04"
+        ],
+        "latency_s": 0.06,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_f06",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'2tb nvme ssd' adds detail to '2tb'.",
+        "extracted": "media_server | disk = 2tb nvme ssd [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "media_server",
+            "disk",
+            null,
+            "2tb nvme ssd"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "2tb nvme ssd"
+        ],
+        "latency_s": 0.09,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_f07",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'r6g.large' adds detail to 'r6g'.",
+        "extracted": "worker_pool | instance_type = r6g.large [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "worker_pool",
+            "instance_type",
+            null,
+            "r6g.large"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "r6g.large"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_fh08",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'ap-south-1' adds detail to 'ap-south'.",
+        "extracted": "object_storage | region = ap-south-1 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "object_storage",
+            "region",
+            null,
+            "ap-south-1"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "ap-south-1"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_fh09",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'postgres 16' adds detail to 'postgres'.",
+        "extracted": "reports_db | engine = postgres 16 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "reports_db",
+            "engine",
+            null,
+            "postgres 16"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "postgres 16"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "modify_fh10",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "'rabbitmq 3.13' adds detail to 'rabbitmq'.",
+        "extracted": "payment_queue | broker = rabbitmq 3.13 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "payment_queue",
+            "broker",
+            null,
+            "rabbitmq 3.13"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "rabbitmq 3.13"
+        ],
+        "latency_s": 0.07,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_f01",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'staging', existing facts are for: production.",
+        "extracted": "analytics_api | database = db-stage-1 [staging]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "analytics_api",
+            "database",
+            "production",
+            "db-prod-3"
+          ],
+          [
+            "analytics_api",
+            "database",
+            "staging",
+            "db-stage-1"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "db-prod-3",
+          "db-stage-1"
+        ],
+        "latency_s": 0.03,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_f02",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'international', existing facts are for: domestic.",
+        "extracted": "payment_gateway | provider = stripe [international]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "payment_gateway",
+            "provider",
+            "domestic",
+            "razorpay"
+          ],
+          [
+            "payment_gateway",
+            "provider",
+            "international",
+            "stripe"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "razorpay",
+          "stripe"
+        ],
+        "latency_s": 0.03,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_f03",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'general', existing facts are for: images.",
+        "extracted": "media_cdn | provider = akamai [None]",
+        "decision_ok": true,
+        "state_ok": false,
+        "current_graph": [
+          [
+            "media_cdn",
+            "provider",
+            "images",
+            "cloudfront"
+          ],
+          [
+            "media_cdn",
+            "provider",
+            null,
+            "akamai"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "cloudfront",
+          "akamai"
+        ],
+        "latency_s": 0.03,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_f04",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'mobile', existing facts are for: web.",
+        "extracted": "login_api | timeout = 60s [mobile]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "login_api",
+            "timeout",
+            "mobile",
+            "60s"
+          ],
+          [
+            "login_api",
+            "timeout",
+            "web",
+            "30s"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "60s",
+          "30s"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_f05",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'disaster_recovery', existing facts are for: primary.",
+        "extracted": "core_db | region = hyderabad [disaster_recovery]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "core_db",
+            "region",
+            "disaster_recovery",
+            "hyderabad"
+          ],
+          [
+            "core_db",
+            "region",
+            "primary",
+            "mumbai"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "hyderabad",
+          "mumbai"
+        ],
+        "latency_s": 0.06,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_f06",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'staging', existing facts are for: production.",
+        "extracted": "checkout_api | log_level = debug [staging]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "checkout_api",
+            "log_level",
+            "production",
+            "info"
+          ],
+          [
+            "checkout_api",
+            "log_level",
+            "staging",
+            "debug"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "info",
+          "debug"
+        ],
+        "latency_s": 0.05,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_f07",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'marketing', existing facts are for: transactional.",
+        "extracted": "mailer | provider = sendgrid [marketing]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "mailer",
+            "provider",
+            "marketing",
+            "sendgrid"
+          ],
+          [
+            "mailer",
+            "provider",
+            "transactional",
+            "amazon ses"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "sendgrid",
+          "amazon ses"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_fh08",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'peak_hours', existing facts are for: general.",
+        "extracted": "web_frontend | replicas = 10 [peak_hours]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "web_frontend",
+            "replicas",
+            "peak_hours",
+            "10"
+          ],
+          [
+            "web_frontend",
+            "replicas",
+            null,
+            "3"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "10",
+          "3"
+        ],
+        "latency_s": 0.03,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_fh09",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'weekends', existing facts are for: general.",
+        "extracted": "sync_job | schedule = 06:00 [weekends]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "sync_job",
+            "schedule",
+            "weekends",
+            "06:00"
+          ],
+          [
+            "sync_job",
+            "schedule",
+            null,
+            "daily at 02:00"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "06:00",
+          "daily at 02:00"
+        ],
+        "latency_s": 0.03,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "coexist_fh10",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'admin_panel', existing facts are for: customer_app.",
+        "extracted": "login_service | auth_method = okta sso [admin_panel]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "login_service",
+            "auth_method",
+            "admin_panel",
+            "okta sso"
+          ],
+          [
+            "login_service",
+            "auth_method",
+            "customer_app",
+            "otp"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "okta sso",
+          "otp"
+        ],
+        "latency_s": 0.03,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_f01",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2024-03-01, but memory has newer info from 2026-10-01.",
+        "extracted": "billing_api | runs_on = server_c [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "billing_api",
+            "runs_on",
+            null,
+            "server_j"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "server_j"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "reject_f02",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Source trust 0.3 is far below memory's 0.95 (deploy_log).",
+        "extracted": "chat_service | runs_on = server_z [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "chat_service",
+            "runs_on",
+            null,
+            "server_k"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "server_k"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_f03",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "local"
+      },
+      {
+        "case_id": "reject_f04",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_f05",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_f06",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_f07",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_fh08",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_fh09",
+        "unavailable": "judge",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "reject_fh10",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Extreme RAM jump on constrained hardware requires verification.",
+        "extracted": "pi_monitor | memory = 2tb [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "pi_monitor",
+            "memory",
+            null,
+            "8gb"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "8gb"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "add_f01",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "hr_portal | runs_on = server_h [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "hr_portal",
+            "runs_on",
+            null,
+            "server_h"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "server_h"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "add_f02",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "billing_worker | uses = kafka [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "billing_worker",
+            "uses",
+            null,
+            "kafka"
+          ],
+          [
+            "billing_worker",
+            "uses",
+            null,
+            "redis"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "kafka",
+          "redis"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "add_f03",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "vpn_server | admin_contact = priya [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "vpn_server",
+            "admin_contact",
+            null,
+            "priya"
+          ],
+          [
+            "vpn_server",
+            "location",
+            null,
+            "delhi"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "priya"
+        ],
+        "latency_s": 0.08,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "add_f04",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "docs_site | hosted_on = netlify [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "docs_site",
+            "hosted_on",
+            null,
+            "netlify"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "netlify"
+        ],
+        "latency_s": 0.03,
+        "extraction": "local"
+      },
+      {
+        "case_id": "add_f05",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "database_backups | encryption = aes-256 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "database_backups",
+            "encryption",
+            null,
+            "aes-256"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "aes-256"
+        ],
+        "latency_s": 0.03,
+        "extraction": "local"
+      },
+      {
+        "case_id": "add_f06",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "chat_service | depends_on = notification_service [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "chat_service",
+            "depends_on",
+            null,
+            "notification_service"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "notification_service"
+        ],
+        "latency_s": 0.03,
+        "extraction": "local"
+      },
+      {
+        "case_id": "add_f07",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "grafana_dashboards | refresh_interval = 30 seconds [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "grafana_dashboards",
+            "refresh_interval",
+            null,
+            "30 seconds"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "30 seconds"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "add_fh08",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "recommendations_api | runs_on = server_k [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "recommendations_api",
+            "runs_on",
+            null,
+            "server_k"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "server_k"
+        ],
+        "latency_s": 0.04,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "add_fh09",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "intranet_wiki | platform = confluence [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "intranet_wiki",
+            "platform",
+            null,
+            "confluence"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "confluence"
+        ],
+        "latency_s": 0.03,
+        "extraction": "v3_extraction"
+      },
+      {
+        "case_id": "add_fh10",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "ml_inference | runs_on = gpu_server_2 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "ml_inference",
+            "framework",
+            null,
+            "pytorch"
+          ],
+          [
+            "ml_inference",
+            "runs_on",
+            null,
+            "gpu_server_2"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "gpu_server_2"
+        ],
+        "latency_s": 0.03,
+        "extraction": "v3_extraction"
+      }
+    ]
+  },
+  "unseen": {
+    "summary": {
+      "decision_ok": 15,
+      "legacy_state_ok": 15,
+      "state_ok": 15,
+      "cases": 20,
+      "unavailable": 5,
+      "replayed": 0
+    },
+    "cases": [
+      {
+        "case_id": "add_blind0",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "orchid | owner = nora [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "orchid",
+            "owner",
+            null,
+            "nora"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "nora"
+        ],
+        "latency_s": 0.03,
+        "extraction": "local"
+      },
+      {
+        "case_id": "add_blind1",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "harbor | port = 8443 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "harbor",
+            "port",
+            null,
+            "8443"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "8443"
+        ],
+        "latency_s": 0.03,
+        "extraction": "local"
+      },
+      {
+        "case_id": "add_blind2",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "cedar | runs_on = node_42 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "cedar",
+            "runs_on",
+            null,
+            "node_42"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "node_42"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "add_blind3",
+        "expected": "add",
+        "got": "add",
+        "method": "rule",
+        "reason": "No existing fact for this subject and attribute.",
+        "extracted": "raven | python_version = 3.13 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "raven",
+            "python_version",
+            null,
+            "3.13"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "3.13"
+        ],
+        "latency_s": 0.03,
+        "extraction": "local"
+      },
+      {
+        "case_id": "replace_blind4",
+        "unavailable": "extraction",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": null
+      },
+      {
+        "case_id": "replace_blind5",
+        "expected": "replace",
+        "got": "replace",
+        "method": "rule",
+        "reason": "Newer value from an equally or more trusted source (deploy_log 0.95 vs deploy_log 0.95).",
+        "extracted": "search_db | port = 6433 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "search_db",
+            "port",
+            null,
+            "6433"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "6433"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "replace_blind6",
+        "unavailable": "extraction",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": null
+      },
+      {
+        "case_id": "replace_blind7",
+        "unavailable": "extraction",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": null
+      },
+      {
+        "case_id": "modify_blind8",
+        "unavailable": "extraction",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": null
+      },
+      {
+        "case_id": "modify_blind9",
+        "unavailable": "extraction",
+        "decision_ok": false,
+        "state_ok": false,
+        "legacy_state_ok": false,
+        "extraction": null
+      },
+      {
+        "case_id": "modify_blind10",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "Same value confirmed by another message.",
+        "extracted": "beacon | timeout = 1.5 seconds [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "beacon",
+            "timeout",
+            null,
+            "1.5 seconds"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "1.5 seconds"
+        ],
+        "latency_s": 0.15,
+        "extraction": "local"
+      },
+      {
+        "case_id": "modify_blind11",
+        "expected": "modify",
+        "got": "modify",
+        "method": "rule",
+        "reason": "Same value confirmed by another message.",
+        "extracted": "cove | memory = 2048 mib [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "cove",
+            "memory",
+            null,
+            "2048 mib"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "2048 mib"
+        ],
+        "latency_s": 0.05,
+        "extraction": "local"
+      },
+      {
+        "case_id": "coexist_blind12",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'staging', existing facts are for: production.",
+        "extracted": "elm | port = 8081 [staging]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "elm",
+            "port",
+            "production",
+            "8080"
+          ],
+          [
+            "elm",
+            "port",
+            "staging",
+            "8081"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "8080",
+          "8081"
+        ],
+        "latency_s": 0.09,
+        "extraction": "local"
+      },
+      {
+        "case_id": "coexist_blind13",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'staging', existing facts are for: production.",
+        "extracted": "swift | owner = leo [staging]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "swift",
+            "owner",
+            "production",
+            "June"
+          ],
+          [
+            "swift",
+            "owner",
+            "staging",
+            "leo"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "June",
+          "leo"
+        ],
+        "latency_s": 0.03,
+        "extraction": "local"
+      },
+      {
+        "case_id": "coexist_blind14",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'staging', existing facts are for: production.",
+        "extracted": "heron | python_version = 3.11 [staging]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "heron",
+            "python_version",
+            "production",
+            "3.10"
+          ],
+          [
+            "heron",
+            "python_version",
+            "staging",
+            "3.11"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "3.10",
+          "3.11"
+        ],
+        "latency_s": 0.03,
+        "extraction": "local"
+      },
+      {
+        "case_id": "coexist_blind15",
+        "expected": "coexist",
+        "got": "coexist",
+        "method": "rule",
+        "reason": "Holds in 'staging', existing facts are for: production.",
+        "extracted": "tulip | runs_on = node_5 [staging]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "tulip",
+            "runs_on",
+            "production",
+            "node_4"
+          ],
+          [
+            "tulip",
+            "runs_on",
+            "staging",
+            "node_5"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "node_4",
+          "node_5"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "reject_blind16",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2026-03-01, but memory has newer info from 2026-04-01.",
+        "extracted": "maple | port = 9091 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "maple",
+            "port",
+            null,
+            "9090"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "9090"
+        ],
+        "latency_s": 0.05,
+        "extraction": "local"
+      },
+      {
+        "case_id": "reject_blind17",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2026-03-01, but memory has newer info from 2026-04-01.",
+        "extracted": "eagle | owner = lisa [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "eagle",
+            "owner",
+            null,
+            "Jon"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "Jon"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "reject_blind18",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2026-03-01, but memory has newer info from 2026-04-01.",
+        "extracted": "violet | python_version = 3.9 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "violet",
+            "python_version",
+            null,
+            "3.11"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "3.11"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      },
+      {
+        "case_id": "reject_blind19",
+        "expected": "reject",
+        "got": "reject",
+        "method": "rule",
+        "reason": "Message is dated 2026-03-01, but memory has newer info from 2026-04-01.",
+        "extracted": "jade | runs_on = node_3 [None]",
+        "decision_ok": true,
+        "state_ok": true,
+        "current_graph": [
+          [
+            "jade",
+            "runs_on",
+            null,
+            "node_9"
+          ]
+        ],
+        "legacy_state_ok": true,
+        "current_values": [
+          "node_9"
+        ],
+        "latency_s": 0.04,
+        "extraction": "local"
+      }
+    ]
+  }
+}

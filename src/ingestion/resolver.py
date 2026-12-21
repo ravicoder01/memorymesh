@@ -17,6 +17,16 @@ def resolve_name(name: Optional[str], known: list[str], min_similarity: float= 0
     if name is None or not known or name in known:
         return name
 
+    def canonical(key):
+        return tuple(sorted("db" if part == "database" else part for part in key.split("_")))
+
+    exact = [key for key in known if canonical(key) == canonical(name)]
+    if exact:
+        return exact[0] if len(exact) == 1 else name
+    # Drop hardware descriptors only when the remaining identifier is known.
+    short = name.removeprefix("raspberry_").removesuffix("_node")
+    if name.startswith("raspberry_pi_") and short in known:
+        return short
     name_tokens = tokens(name)
     candidates = []
 
@@ -32,11 +42,12 @@ def resolve_name(name: Optional[str], known: list[str], min_similarity: float= 0
             return existing
 
         # Rule 3: all words of one name appear in the other (ci -> ci_pipeline)
-        if name_tokens <= existing_tokens or existing_tokens <= name_tokens:
+        if name_tokens < existing_tokens:
             candidates.append(existing)
 
         # Rule 4: almost the same spelling (payment_db -> payments_db)
-        elif SequenceMatcher(None, name, existing).ratio() >= min_similarity:
+        elif (len(name_tokens) == len(existing_tokens)
+              and SequenceMatcher(None, name, existing).ratio() >= max(min_similarity, 0.9)):
             candidates.append(existing)
 
         # Only accept a match if exactly one candidate fits, guessing is worse than missing
@@ -52,6 +63,18 @@ def resolve_fact(
     """Return a copy of the fact with names mapped to existing names where possible."""
     return fact.model_copy(update={
         "subject": resolve_name(fact.subject, known_subjects),
-        "attribute": resolve_name(fact.attribute, known_attributes),
-        "context": resolve_name(fact.context, known_contexts),
+        "attribute": alias(fact.attribute, known_attributes, ATTRIBUTES),
+        "context": alias(fact.context, known_contexts, CONTEXTS, canonicalize=True),
     })
+
+
+ATTRIBUTES = {"ram": "memory", "ram_size": "memory", "operating_system": "os"}
+CONTEXTS = {"prod": "production", "stg": "staging", "dev": "development"}
+
+
+def alias(name, known, aliases, canonicalize=False):
+    if name is None or name in known:
+        return name
+    canonical = aliases.get(name, name)
+    matches = [k for k in known if aliases.get(k, k) == canonical]
+    return matches[0] if len(matches) == 1 else (canonical if canonicalize else name)

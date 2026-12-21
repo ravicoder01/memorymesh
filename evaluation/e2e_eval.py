@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 
 from src.pipeline import MemoryMesh
+from src.quantities import quantity
 from src.schema import ConflictCase, Decision
 from src.storage.graph_store import GraphStore
 
@@ -15,8 +16,9 @@ DATASETS = {
     "stress": ROOT / "data" / "stress_cases.json",
     # Written after the v2 engine changes and frozen in git before the first run
     "fresh": ROOT / "data" / "fresh_cases.json",
+    "unseen": ROOT / "data" / "phase2_unseen.json",
 }
-RESULTS_FILE = ROOT / "evaluation" / "results" / "e2e_v3.json"
+RESULTS_FILE = ROOT / "evaluation" / "results" / "phase2_live.json"
 
 
 def norm(text) -> str:
@@ -33,6 +35,26 @@ def state_ok(decision: Decision, old_values: list[str], current_values: list[str
         return len(cur) == 1 and not set(old) & set(cur)
     # COEXIST and ADD: everything old is still there, plus exactly one new value
     return all(v in cur for v in old) and len(cur) == len(old) + 1
+
+
+def strict_state(case, current):
+    """Compare complete graph contents including key, context and multiplicity."""
+    exp = case.expected_fact
+    def entry(f):
+        value = " ".join(f.value.casefold().split())
+        if f.attribute in {"uses", "runs_on", "hosted_on", "depends_on"}:
+            value = re.sub(r"[ -]+", "_", value)
+        return (*f.key, quantity(value) or value)
+
+    expected = list(case.existing_facts)
+    if case.expected_decision in (Decision.MODIFY, Decision.REPLACE):
+        expected = [f for f in expected if f.key != exp.key]
+    if case.expected_decision != Decision.REJECT:
+        expected.append(exp)
+    actual_values = Counter(entry(f)[-1] for f in current if f.key[:2] == exp.key[:2])
+    target = Counter(entry(exp.model_copy(update={"value": v}))[-1]
+                     for v in case.expected_current_values)
+    return actual_values == target and Counter(map(entry, expected)) == Counter(map(entry, current))
 
 
 def run_case(store: GraphStore, mesh: MemoryMesh, case: ConflictCase) -> dict:
@@ -53,6 +75,7 @@ def run_case(store: GraphStore, mesh: MemoryMesh, case: ConflictCase) -> dict:
                   if f.subject == exp.subject and f.attribute == exp.attribute]
     current_values = [f.value for f in store.get_current(exp.subject, exp.attribute)]
 
+    current = [f for subject in store.get_facts_by_subject() for f in store.get_current(subject)]
     got = pick.result.decision if pick else None
     return {
         "case_id": case.case_id,
@@ -63,7 +86,9 @@ def run_case(store: GraphStore, mesh: MemoryMesh, case: ConflictCase) -> dict:
         "extracted": (f"{pick.fact.subject} | {pick.fact.attribute} = {pick.fact.value}"
                       f" [{pick.fact.context}]") if pick else "",
         "decision_ok": got == case.expected_decision,
-        "state_ok": state_ok(case.expected_decision, old_values, current_values),
+        "state_ok": strict_state(case, current),
+        "current_graph": [(*f.key, f.value) for f in current],
+        "legacy_state_ok": state_ok(case.expected_decision, old_values, current_values),
         "current_values": current_values,
         "latency_s": latency,
     }
@@ -75,6 +100,7 @@ def summarize(rows: list[dict]) -> dict:
     return {
         "cases": n,
         "decision_accuracy_pct": round(100 * sum(r["decision_ok"] for r in rows) / n, 1),
+        "legacy_state_accuracy_pct": round(100 * sum(r["legacy_state_ok"] for r in rows) / n, 1),
         "state_accuracy_pct": round(100 * sum(r["state_ok"] for r in rows) / n, 1),
         "by_rules": methods["rule"],
         "by_llm_judge": methods["llm_judge"],

@@ -1,9 +1,10 @@
-import re 
+import re
 from typing import Optional
 
 from pydantic import BaseModel, Field
 
-from src.reasoning.plausibility import check_plausibility
+from src.reasoning.plausibility import check_plausibility, suspicious_device_memory
+from src.quantities import quantity
 from src.schema import Decision, Fact
 
 TRUST_GAP = 0.3
@@ -61,7 +62,13 @@ def decide_by_rules(new: Fact, existing: list[Fact]) -> Optional[DecisionResult]
                                      f"from {old.valid_from.date()}.")
 
     # Rule 4: same value again
-    if norm(new.value) == norm(old.value):
+    if suspicious_device_memory(new, old):
+        return DecisionResult(decision=Decision.REJECT, rule="device_memory_jump", affected=[old],
+                              reason="Extreme RAM jump on constrained hardware requires verification.")
+    amount = quantity(new.value)
+    if (amount and amount == quantity(old.value)) or (
+            not amount and not quantity(old.value) and norm(new.value) == norm(old.value)):
+
         return DecisionResult(decision=Decision.MODIFY, rule="same_value", affected=[old],
                               reason="Same value confirmed by another message.")
 

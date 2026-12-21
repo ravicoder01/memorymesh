@@ -58,3 +58,18 @@ def check_plausibility(attribute: str, value: str) -> Optional[str]:
             return f"'{match.group(0)}' is not a real calendar date."
 
     return None
+
+
+def suspicious_device_memory(new, old):
+    """Quarantine extreme per-device RAM jumps on constrained hardware."""
+    from src.quantities import quantity
+
+    if new.attribute not in {"memory", "ram", "ram_size"}:
+        return False
+    description = new.subject.replace("_", " ") + " " + (new.source_detail or "")
+    if not re.search(r"\b(raspberry pi|microcontroller|single.board computer|smartwatch)\b",
+                     description, re.I) or re.search(r"\b(cluster|fleet|aggregate)\b", description, re.I):
+        return False
+    before, after = quantity(old.value), quantity(new.value)
+    return bool(before and after and before[0] == after[0] == "bytes"
+                and after[1] >= 10**12 and after[1] >= 64 * before[1] > 0)
