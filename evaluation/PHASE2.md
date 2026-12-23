@@ -7,8 +7,10 @@ model judge. Neither run measures fresh Groq performance.
 | Metric | 0df0856 | Phase 2 |
 |---|---:|---:|
 | Decision | 145/147 (98.6%) | 147/147 (100%) |
-| Legacy state | 137/147 (93.2%) | 147/147 (100%) |
+| Legacy state | Unavailable | 147/147 (100%) |
 | Strict state | 113/147 (76.9%) | 139/147 (94.6%) |
+
+The paired comparison records only decision and strict-state outcomes. The baseline legacy score cannot be verified from it.
 
 Strict state compares the multiset of current subject, attribute, context and
 value tuples against the seeded facts and expected change. It also verifies

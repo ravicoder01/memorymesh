@@ -246,23 +246,10 @@ with st.sidebar:
 now = now_utc()
 current_facts = store.get_all_as_of(now)
 events = store.get_events(500)
-e2e = load_result("e2e_v3.json") or load_result("e2e_v2.json")
-e2e_v1 = load_result("e2e_v2.json")  # results of the v1 decision engine
-
-
-def headline(results):
-    """The fresh held-out set (written for v2, frozen before the first run) is the headline number."""
-    if not results:
-        return None
-    for name in ("fresh", "test"):
-        if name in results:
-            return results[name]["summary"]
-    return None
-
-
-heldout = headline(e2e)
-heldout_pct = heldout["decision_accuracy_pct"] if heldout else None
-heldout_label = f"decision accuracy on {heldout['cases']} fresh held-out cases" if heldout else "held-out accuracy"
+# Published snapshot at 9d3c809 (docs/evaluation-report.md). Raw live outputs stay local.
+phase2_decisions = "190/190"
+e2e_v1 = load_result("e2e_v2.json")
+e2e = load_result("e2e_v3.json") or e2e_v1
 
 st.markdown("<div style='font-size:2.4rem;font-weight:700;line-height:1.2'>🧠 MemoryMesh</div>"
             "<div style='color:#9AA4B2;font-size:1.05rem;margin:0.3rem 0 1.2rem 0'>Memory that knows "
@@ -273,7 +260,7 @@ tiles = [
     (len(current_facts), "facts believed now"),
     (len({f.subject for f in current_facts}), "entities"),
     (len(events), "decisions logged"),
-    (f"{heldout_pct:.0f}%" if heldout_pct is not None else "–", heldout_label),
+    (phase2_decisions, "Phase 2 live decision accuracy"),
 ]
 for col, (value, label) in zip(st.columns(4), tiles):
     col.markdown(f"<div class='mm-tile'><div class='v'>{value}</div><div class='l'>{label}</div></div>",
@@ -426,9 +413,17 @@ with tab_audit:
 
 # ---------------- Evaluation ----------------
 with tab_eval:
-    st.markdown("All numbers come from real runs of the scripts in `evaluation/`.")
+    st.markdown("#### Phase 2 live evaluation · `9d3c809`")
+    st.markdown(
+        f"**Decision accuracy** {phase2_decisions} (100%) · "
+        "**Strict state accuracy** 174/190 (91.6%) · "
+        "**Independent unseen holdout** 20/20 (100% on both metrics)"
+    )
+    st.caption("Decision accuracy checks the action label. Strict state compares all current facts, "
+               "including context and duplicate counts. The 20 author-written holdout cases were "
+               "frozen before Phase 2 and are included in the 190 cases.")
     if e2e:
-        st.markdown("#### End-to-end accuracy (extract → resolve → decide → graph)")
+        st.markdown("#### Historical end-to-end results")
         rows = []
         sets = [("dev", "Dev set (used to build the rules)"), ("test", "Held-out test set"),
                 ("fresh", "Fresh held-out set (written for v2)"), ("fresh_normal", "  · fresh: normal (35)"),
@@ -439,15 +434,14 @@ with tab_eval:
                 continue
             s = e2e[name]["summary"]
             rows.append({"set": label, "cases": s["cases"], "decision accuracy %": s["decision_accuracy_pct"],
-                         "state accuracy %": s["state_accuracy_pct"], "by rules": s["by_rules"],
+                         "legacy state accuracy %": s["state_accuracy_pct"], "by rules": s["by_rules"],
                          "by LLM judge": s["by_llm_judge"], "avg latency (s)": s["avg_latency_s"]})
         st.dataframe(pd.DataFrame(rows), hide_index=True)
-        st.caption("State accuracy checks the memory itself after each decision, not only the decision label. "
-                   "The fresh set was committed to git before its first run. See the README for the "
-                   "remaining failure categories.")
+        st.caption("Legacy state checks changes in values for the target subject and attribute. "
+                   "It does not check the complete current fact set.")
 
         if e2e_v1 and e2e is not e2e_v1:
-            st.markdown("#### v1 → v2 (decision accuracy %)")
+            st.markdown("#### Historical engine v1 → v2 (decision accuracy %)")
             compare = []
             for name, label in [("test", "Test (30, held out)"), ("stress", "Stress (70)"),
                                 ("fresh", "Fresh (50, held out)")]:
@@ -467,7 +461,7 @@ with tab_eval:
         if data:
             versions.append({"version": v, "key accuracy %": data["summary"]["key_ok"]})
     if versions:
-        st.markdown("#### Extraction key accuracy by version")
+        st.markdown("#### Historical extraction key accuracy by version")
         st.caption("v1 baseline · v2 subject/context rules · v3 entity resolver · v4 schema-aware prompt")
         st.bar_chart(pd.DataFrame(versions).set_index("version"))
 
@@ -475,7 +469,8 @@ with tab_eval:
         for name, title in [("fresh", "Fresh held-out cases"), ("test", "Held-out test cases"),
                             ("stress", "Stress test cases")]:
             if name in e2e:
-                st.markdown(f"#### {title}")
+                st.markdown(f"#### Historical · {title}")
                 st.dataframe(pd.DataFrame(e2e[name]["cases"])[
-                    ["case_id", "expected", "got", "method", "decision_ok", "state_ok", "reason"]],
+                    ["case_id", "expected", "got", "method", "decision_ok", "state_ok", "reason"]]
+                    .rename(columns={"state_ok": "legacy_state_ok"}),
                     hide_index=True)

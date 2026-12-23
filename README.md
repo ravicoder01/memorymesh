@@ -72,7 +72,7 @@ python -m pip install -r requirements.txt
 cp -n .env.example .env
 ```
 
-Set `GROQ_API_KEY` and `GROQ_MODEL` in the ignored `.env` file. The recorded run used `openai/gpt-oss-120b`. Set `NEO4J_URI`, `NEO4J_USERNAME` and `NEO4J_PASSWORD` for an isolated development graph. The first write needs permission to create missing indexes and uniqueness constraints. Keep credentials local. Model requests can send messages and graph context to Groq and may incur charges.
+Set `GROQ_API_KEY` in the ignored `.env` file. The template defaults to `GROQ_MODEL=openai/gpt-oss-120b`, the model used for Phase 2. If you already have a `.env` file, update that setting manually. Set `NEO4J_URI`, `NEO4J_USERNAME` and `NEO4J_PASSWORD` for an isolated development graph. The first write needs permission to create missing indexes and uniqueness constraints. Keep credentials local. Model requests can send messages and graph context to Groq and may incur charges.
 
 Start the UI with `streamlit run app/streamlit_app.py`, or run this Python example on an empty development graph.
 

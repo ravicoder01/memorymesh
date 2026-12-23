@@ -53,7 +53,7 @@ sequenceDiagram
 
 If Carol wins first, the retry sees Bob's older effective date and records a rejection. Both schedules leave Carol current. Their histories legitimately differ. With two different `uses` targets, the second decision instead preserves the first target. The engine compares only matching normalized values for `uses` and `depends_on`.
 
-## Verification evidence
+## Historically reported results
 
 The regression harness pauses two threads after both initial decisions. Each has a separate `MemoryMesh` instance. A shared store supplies independent transaction sessions on the real backend. Synthetic extraction removes model variability. The assertions require Carol alone to be current, three decisions including one replan, and two matching event IDs.
 
@@ -64,18 +64,27 @@ The regression harness pauses two threads after both initial decisions. Each has
 | Disposable Neo4j 5.26, Phase 1 | 19/19 integration tests passed | Graph behavior, rollback, links, duplicate delivery and multi-value writes |
 | Disposable Neo4j 5.26, repeated verification | 100/100 runs, 400/400 concurrency test executions passed | Repeated checks against the database backend |
 
-The Phase 1 verification record at `0df0856` reports 419 passing database test executions including repeats. These counts are historical. The simulation uses an in-process lock and copied state. Only the database run exercises Cypher and driver transactions. The separate [live evaluation](evaluation-report.md) runs isolated cases sequentially.
+`0df0856` identifies the implementation and tests. The separate Phase 1 completion summary reported 19 integration passes and 400 repeated database test passes (419 executions including repeats). No raw Neo4j run log is available in the repository to independently verify those counts. The simulation uses an in-process lock and copied state. Only the database run exercises Cypher and driver transactions. The separate [live evaluation](evaluation-report.md) runs isolated cases sequentially.
 
 Failure injection covers closing a version, removing a dependency, inserting a fact, adding an edge, logging an event and persisting the response. The tests check prior state and retry the same ID. A database-only case interrupts the `CREATED` link and checks for residual nodes.
 
 ## Reproduce the tests
 
-Use the [installation instructions](../README.md#install-and-run). For the original verification revision, use a separate checkout of `0df0856`. Run commands at the repository root in Bash with the virtual environment active.
+Use the [installation instructions](../README.md#install-and-run). For the Phase 1 implementation, use a separate checkout of `0df0856`. The linked files above follow the current branch. Run commands at the repository root in Bash with the virtual environment active.
 
 ```bash
 export PYTHON_DOTENV_DISABLED=1 GROQ_API_KEY=offline
 export MEMORYMESH_TEST_DISPOSABLE=no
 python -m pytest -q tests/test_concurrent_writes.py -k simulated
+files=()
+for i in {1..50}; do files+=(tests/test_concurrent_writes.py); done
+python -m pytest -q --keep-duplicates -k 'simulated and two_writers' "${files[@]}"
+```
+
+**Release correction check (offline).** With the tests and pipeline from `ed4e27f`, the repeated simulation above produced this sanitized pytest summary. Each copy selects one first insertion and one replacement. No Neo4j server or model was involved.
+
+```text
+100 passed, 1150 deselected in 0.81s
 ```
 
 ### Disposable Neo4j

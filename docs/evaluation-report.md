@@ -74,8 +74,10 @@ A local runner saved 103 cases after 100 requests, then resumed the remaining 87
 | Evidence | Decision | Legacy state | Strict state |
 |---|---:|---:|---:|
 | [Earlier live run, v3](../evaluation/results/e2e_v3.json) | 168/170 | 160/170 | Unmeasured |
-| [Offline baseline, 0df0856](../evaluation/results/phase2_comparison.json) | 145/147 | 137/147 | 113/147 |
+| [Offline baseline, 0df0856](../evaluation/results/phase2_comparison.json) | 145/147 | Unavailable | 113/147 |
 | [Offline Phase 2](../evaluation/results/phase2_offline.json) | 147/147 | 147/147 | 139/147 |
+
+The paired comparison records only decision and strict-state outcomes. The baseline legacy score cannot be verified from it.
 
 The [offline procedure](../evaluation/PHASE2.md) used 147 paired cases that could finish without a live judge. Phase 2 used 24 local extractions and 123 previously recorded single facts. Replay misses additional facts omitted by older logs. The 23 unavailable cases are outside that paired denominator. The separate offline unseen set completed 15/20 without model extraction. The [concurrency experiments](concurrency-case-study.md) test a different property and contribute no cases to these scores.
 
