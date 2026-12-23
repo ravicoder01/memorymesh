@@ -1,8 +1,9 @@
 # Python virtual environment
 .venv/
 
-# Secrets 
+# Secrets
 .env
+.streamlit/secrets.toml
 
 # Python cache files
 __pycache__/
@@ -13,3 +14,9 @@ __pycache__/
 
 # Test / tool cache
 .pytest_cache/
+
+# Local live evaluation outputs, including in-flight model responses
+/evaluation/results/phase2_live.json
+/evaluation/results/phase2_live_progress.json
+/evaluation/results/phase2_live_progress.tmp
+/evaluation/results/phase2_live_report.md
