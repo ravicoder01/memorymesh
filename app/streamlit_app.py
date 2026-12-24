@@ -247,6 +247,8 @@ now = now_utc()
 current_facts = store.get_all_as_of(now)
 events = store.get_events(500)
 # Published snapshot at 9d3c809 (docs/evaluation-report.md). Raw live outputs stay local.
+phase2_strict = "174/190"
+phase2_strict_pct = "91.6%"
 phase2_decisions = "190/190"
 e2e_v1 = load_result("e2e_v2.json")
 e2e = load_result("e2e_v3.json") or e2e_v1
@@ -260,7 +262,7 @@ tiles = [
     (len(current_facts), "facts believed now"),
     (len({f.subject for f in current_facts}), "entities"),
     (len(events), "decisions logged"),
-    (phase2_decisions, "Phase 2 live decision accuracy"),
+    (f"{phase2_strict} ({phase2_strict_pct})", f"strict memory state · {phase2_decisions} decisions"),
 ]
 for col, (value, label) in zip(st.columns(4), tiles):
     col.markdown(f"<div class='mm-tile'><div class='v'>{value}</div><div class='l'>{label}</div></div>",
